@@ -1,12 +1,71 @@
 // Rutas de conciertos: definira los endpoints del CRUD y los conectara con el servicio.
 const express = require('express');
 const router = express.Router();
-const {listarConciertos} = require('../datos/conciertos');
+const {listarConciertos, obtenerConciertoPorId, crearConcierto, modificarConcierto, eliminarConcierto} = require('../datos/conciertos');
 
 
-router.get('/', async (req, res) => {
+router.get('/', async (req, res, next) => {
+    try{
     const conciertos = await listarConciertos();
     res.json(conciertos);
+    }catch(error){
+        next(error);
+    }
 });
+
+router.get('/:id', async (req, res, next) => {
+    try{
+        const concierto = await obtenerConciertoPorId(req.params.id);
+        if(concierto != null) res.json(concierto);
+        else {
+            res.status(404).json({mensaje:'Ese concierto no existe'});
+        }
+    }catch(error){
+        next(error);
+    }
+});
+
+router.post('/', async (req, res, next) => {
+    try{
+    const creado = await crearConcierto(req.body);
+    if(creado!=null){
+        res.status(201).json({mensaje: 'Concierto creado con id: ', creado});
+    }else{
+        res.status(400).json({mensaje: 'Error al crear el concierto'});
+    }
+    }catch(error){
+        next(error);
+    }
+});
+
+router.put('/:id', async (req, res, next) => {
+    try{
+    const modificado = await modificarConcierto(req.params.id, req.body);
+    if(modificado){
+        res.json({mensaje: 'Concierto modificado con exito ', modificado});
+    }else{
+        res.status(404).json({mensaje: 'Error al modificar el concierto, no existe'});
+    }
+    }catch(error){
+        next(error);
+    }
+});
+
+router.delete('/:id', async (req, res, next) => {
+    try{
+    const borrado = await eliminarConcierto(req.params.id);
+    if(borrado){
+        res.json({mensaje: 'Concierto eliminado con exito ', borrado});
+    }else{
+        res.status(404).json({mensaje: 'Error al eliminar el concierto, no existe'});
+    }
+    }catch(error){
+        next(error);
+    }
+});
+
+
+
+
 
 module.exports = router;

@@ -11,7 +11,6 @@ USE chiringuito_cid;
 
 -- borro las tablas para poder relanzar el script desde cero
 -- (productos era la tabla de la version anterior)
-DROP TABLE IF EXISTS productos;
 DROP TABLE IF EXISTS conciertos;
 
 CREATE TABLE conciertos (
