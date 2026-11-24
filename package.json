@@ -1,0 +1,14 @@
+{
+  "name": "chiringuito-cid",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node --watch --env-file=.env index.js",
+    "start": "node --env-file=.env index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "morgan": "^1.10.0",
+    "mysql2": "^3.14.0"
+  }
+}
