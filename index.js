@@ -12,7 +12,6 @@ const app = express();
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/api/conciertos', rutasConciertos);
-app.use('/api/conciertos/:id', rutasConciertos);
 
 
 /*pool.query('SELECT 1')
