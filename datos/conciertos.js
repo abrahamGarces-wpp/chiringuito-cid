@@ -16,8 +16,8 @@ async function crearConcierto(concierto){
     const [resultado] = await pool.query(`INSERT INTO conciertos (artista, fecha, hora, descripcion, estilo, precio,
         imagen_url, instagram, facebook, youtube, destacado)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, [concierto.artista, concierto.fecha, concierto.hora,
-            concierto.descripcion, concierto.estilo, concierto.precio, concierto.imagen_url, concierto.instagram,
-            concierto.facebook, concierto.youtube, concierto.destacado]);
+            concierto.descripcion, concierto.estilo, concierto.precio ?? 0, concierto.imagen_url, concierto.instagram,
+            concierto.facebook, concierto.youtube, concierto.destacado ?? false]);
     return resultado.insertId;
 }
 
@@ -25,8 +25,8 @@ async function modificarConcierto(id, concierto){
     const [resultado] = await pool.query(`UPDATE conciertos SET artista = ?, fecha = ?, hora = ?, descripcion = ?,
          estilo = ?, precio = ?, imagen_url = ?, instagram = ?, facebook = ?, youtube = ?, destacado = ?
          WHERE id = ?`, [concierto.artista, concierto.fecha, concierto.hora, concierto.descripcion,
-            concierto.estilo, concierto.precio, concierto.imagen_url, concierto.instagram, concierto.facebook,
-            concierto.youtube, concierto.destacado, id]);
+            concierto.estilo, concierto.precio ?? 0, concierto.imagen_url, concierto.instagram, concierto.facebook,
+            concierto.youtube, concierto.destacado ?? false, id]);
     return resultado.affectedRows > 0;
 }
 

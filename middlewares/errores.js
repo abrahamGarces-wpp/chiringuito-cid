@@ -4,7 +4,7 @@
 
 function errores(error, req, res, next){
     console.error(error);
-    res.status(500).json({mensaje: "Error interno"});
+    res.status(error.status || 500).json({mensaje: "Error interno"});
 }
 
 module.exports = errores;
