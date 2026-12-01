@@ -1,11 +1,18 @@
 <!-- Componente navbar: se inserta en el <header id="navbar"> de cada pagina publica -->
-<nav class="navbar">
-  <a href="index.html" class="navbar-logo">
-    <img src="img/logo.svg" alt="Chiringuito CID">
-  </a>
-  <ul class="navbar-enlaces">
-    <li><a href="index.html">Inicio</a></li>
-    <li><a href="index.html#proximos">Conciertos</a></li>
-    <li><a href="https://wa.me/34910000000" target="_blank" rel="noopener">Reservas</a></li>
-  </ul>
+<nav class="navbar navbar-expand-md navbar-dark bg-dark">
+  <div class="container">
+    <a href="index.html" class="navbar-logo navbar-brand">
+      <img src="img/logo.svg" alt="Chiringuito CID" height="40">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-menu" aria-controls="navbar-menu" aria-expanded="false" aria-label="Abrir menú">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbar-menu">
+      <ul class="navbar-enlaces navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#proximos">Conciertos</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://wa.me/34910000000" target="_blank" rel="noopener">Reservas</a></li>
+      </ul>
+    </div>
+  </div>
 </nav>

@@ -1,1 +1,63 @@
 /* Estilos de la carta del chiringuito. */
+
+/* Provisional: la maquetacion base es Bootstrap. Aqui solo lo que Bootstrap no cubre */
+
+/* Ventanas emergentes (<dialog> nativo) */
+.dialogo {
+  border: 0;
+  border-radius: var(--bs-border-radius-lg);
+  box-shadow: var(--bs-box-shadow-lg);
+  padding: 1.5rem;
+  width: min(640px, calc(100% - 2rem));
+  max-height: calc(100vh - 2rem);
+}
+
+.dialogo::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+.alerta {
+  width: min(420px, calc(100% - 2rem));
+}
+
+.alerta-error .alerta-mensaje {
+  color: var(--bs-danger);
+}
+
+.alerta-exito .alerta-mensaje {
+  color: var(--bs-success);
+}
+
+/* Carrusel: degradado para que el texto se lea sobre la imagen */
+.diapositiva-texto {
+  background: linear-gradient(to top, rgb(0 0 0 / 0.85), transparent);
+}
+
+.carrusel .ratio {
+  max-height: 70vh;
+}
+
+.carrusel-boton {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* Vista previa de la imagen en el formulario */
+.vista-previa {
+  max-height: 160px;
+}
+
+/* Avisos de exito: encima de todo, sin oscurecer la pagina */
+.avisos {
+  z-index: 1080;
+  pointer-events: none;
+}
+
+.aviso {
+  transition: opacity 0.4s, transform 0.4s;
+}
+
+.aviso-saliendo {
+  opacity: 0;
+  transform: translateY(-1rem);
+}

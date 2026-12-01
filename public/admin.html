@@ -4,49 +4,58 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chiringuito CID - Panel de conciertos</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
   <link rel="stylesheet" href="css/estilos.css">
   <script src="js/conciertos.js" defer></script>
 </head>
-<body>
+<body class="bg-body-tertiary">
 
   <!-- Cabecera: logo, titulo, boton para crear un concierto y sesion del admin -->
-  <header class="cabecera">
-    <img src="img/logo.svg" alt="Chiringuito CID" class="cabecera-logo">
-    <h1>Panel de administración</h1>
-    <button type="button" id="boton-nuevo" class="boton boton-principal">+ Nuevo concierto</button>
-    <div class="sesion">
-      <span id="usuario-sesion" class="sesion-usuario"></span>
-      <button type="button" id="boton-cerrar-sesion" class="boton">Cerrar sesión</button>
+  <header class="cabecera navbar bg-dark navbar-dark sticky-top">
+    <div class="container d-flex flex-wrap align-items-center gap-3">
+      <a href="index.html"><img src="img/logo.svg" alt="Chiringuito CID" class="cabecera-logo" height="40"></a>
+      <h1 class="h5 text-light mb-0 me-auto">Panel de administración</h1>
+      <button type="button" id="boton-nuevo" class="boton boton-principal btn btn-primary">+ Nuevo concierto</button>
+      <div class="sesion">
+        <span id="usuario-sesion" class="sesion-usuario text-light me-2"></span>
+        <button type="button" id="boton-cerrar-sesion" class="boton btn btn-outline-light btn-sm">Cerrar sesión</button>
+      </div>
     </div>
   </header>
 
-  <main>
+  <main class="container py-4">
 
     <!-- Contadores: los numeros los rellena el JS -->
-    <section class="contadores" aria-label="Resumen">
-      <article class="contador">
-        <p class="contador-titulo">Total</p>
-        <p class="contador-numero" id="contador-total">0</p>
-      </article>
-      <article class="contador">
-        <p class="contador-titulo">Próximos</p>
-        <p class="contador-numero" id="contador-proximos">0</p>
-      </article>
-      <article class="contador">
-        <p class="contador-titulo">Pasados</p>
-        <p class="contador-numero" id="contador-pasados">0</p>
-      </article>
+    <section class="contadores row g-3 mb-4" aria-label="Resumen">
+      <div class="col-4">
+        <article class="contador card text-center h-100"><div class="card-body">
+          <p class="contador-titulo text-body-secondary mb-1">Total</p>
+          <p class="contador-numero display-6 mb-0" id="contador-total">0</p>
+        </div></article>
+      </div>
+      <div class="col-4">
+        <article class="contador card text-center h-100"><div class="card-body">
+          <p class="contador-titulo text-body-secondary mb-1">Próximos</p>
+          <p class="contador-numero display-6 mb-0" id="contador-proximos">0</p>
+        </div></article>
+      </div>
+      <div class="col-4">
+        <article class="contador card text-center h-100"><div class="card-body">
+          <p class="contador-titulo text-body-secondary mb-1">Pasados</p>
+          <p class="contador-numero display-6 mb-0" id="contador-pasados">0</p>
+        </div></article>
+      </div>
     </section>
 
     <!-- Buscador y filtros -->
-    <section class="herramientas" aria-label="Buscar y filtrar">
-      <input type="search" id="buscador" placeholder="Buscar por artista o género...">
-      <div class="filtros">
-        <button type="button" class="filtro filtro-activo" data-filtro="todos">Todos</button>
-        <button type="button" class="filtro" data-filtro="proximos">Próximos</button>
-        <button type="button" class="filtro" data-filtro="pasados">Pasados</button>
+    <section class="herramientas d-flex flex-column flex-md-row gap-3 mb-4" aria-label="Buscar y filtrar">
+      <input type="search" id="buscador" class="form-control" placeholder="Buscar por artista o género...">
+      <div class="filtros btn-group" role="group">
+        <button type="button" class="filtro filtro-activo btn btn-outline-primary active" data-filtro="todos">Todos</button>
+        <button type="button" class="filtro btn btn-outline-primary" data-filtro="proximos">Próximos</button>
+        <button type="button" class="filtro btn btn-outline-primary" data-filtro="pasados">Pasados</button>
       </div>
-      <select id="orden" aria-label="Ordenar conciertos">
+      <select id="orden" class="form-select w-auto" aria-label="Ordenar conciertos">
         <option value="fecha-asc">Fecha: más próxima primero</option>
         <option value="fecha-desc">Fecha: más lejana primero</option>
         <option value="precio-asc">Precio: más barato primero</option>
@@ -57,103 +66,109 @@
     </section>
 
     <!-- Aqui el JS pinta una tarjeta por cada concierto -->
-    <section id="lista-conciertos" class="lista-conciertos" aria-label="Conciertos"></section>
+    <section id="lista-conciertos" class="lista-conciertos row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3" aria-label="Conciertos"></section>
 
   </main>
 
   <!-- Formulario de crear / editar concierto (ventana emergente) -->
   <dialog id="dialogo-formulario" class="dialogo">
     <form id="formulario-concierto" class="formulario" novalidate>
-      <h2 id="titulo-formulario">Nuevo concierto</h2>
+      <h2 id="titulo-formulario" class="h4 mb-3">Nuevo concierto</h2>
 
       <!-- Oculto: vacio al crear, con el id del concierto al editar -->
       <input type="hidden" id="id" name="id">
 
-      <label for="artista">Nombre del artista/banda</label>
-      <input type="text" id="artista" name="artista" maxlength="100" required>
-      <p class="campo-error-mensaje" id="error-artista"></p>
+      <div class="mb-3">
+        <label for="artista" class="form-label">Nombre del artista/banda</label>
+        <input type="text" id="artista" name="artista" class="form-control" maxlength="100" required>
+        <div class="campo-error-mensaje invalid-feedback" id="error-artista"></div>
+      </div>
 
-      <div class="formulario-fila">
-        <div>
-          <label for="fecha">Fecha</label>
-          <input type="date" id="fecha" name="fecha" required>
-      <p class="campo-error-mensaje" id="error-fecha"></p>
+      <div class="formulario-fila row g-3 mb-3">
+        <div class="col-sm-6">
+          <label for="fecha" class="form-label">Fecha</label>
+          <input type="date" id="fecha" name="fecha" class="form-control" required>
+        <div class="campo-error-mensaje invalid-feedback" id="error-fecha"></div>
         </div>
-        <div>
-          <label for="hora">Hora</label>
-          <input type="time" id="hora" name="hora" required>
-      <p class="campo-error-mensaje" id="error-hora"></p>
+        <div class="col-sm-6">
+          <label for="hora" class="form-label">Hora</label>
+          <input type="time" id="hora" name="hora" class="form-control" required>
+        <div class="campo-error-mensaje invalid-feedback" id="error-hora"></div>
         </div>
       </div>
 
-      <label for="descripcion">Descripción</label>
-      <textarea id="descripcion" name="descripcion" maxlength="250" rows="3" required></textarea>
-      <p class="campo-error-mensaje" id="error-descripcion"></p>
-      <p id="contador-descripcion" class="contador-descripcion">0/250</p>
+      <div class="mb-3">
+        <label for="descripcion" class="form-label">Descripción</label>
+        <textarea id="descripcion" name="descripcion" class="form-control" maxlength="250" rows="3" required></textarea>
+        <div class="campo-error-mensaje invalid-feedback" id="error-descripcion"></div>
+        <div id="contador-descripcion" class="contador-descripcion form-text text-end">0/250</div>
+      </div>
 
-      <div class="formulario-fila">
-        <div>
-          <label for="estilo">Estilo musical</label>
-          <input type="text" id="estilo" name="estilo" maxlength="50" placeholder="Rock, Jazz, Flamenco..." required>
-      <p class="campo-error-mensaje" id="error-estilo"></p>
+      <div class="formulario-fila row g-3 mb-3">
+        <div class="col-sm-6">
+          <label for="estilo" class="form-label">Estilo musical</label>
+          <input type="text" id="estilo" name="estilo" class="form-control" maxlength="50" placeholder="Rock, Jazz, Flamenco..." required>
+        <div class="campo-error-mensaje invalid-feedback" id="error-estilo"></div>
         </div>
-        <div>
-          <label for="precio">Precio (€)</label>
-          <input type="number" id="precio" name="precio" min="0" step="0.01" placeholder="0 = entrada libre" required>
-      <p class="campo-error-mensaje" id="error-precio"></p>
+        <div class="col-sm-6">
+          <label for="precio" class="form-label">Precio (€)</label>
+          <input type="number" id="precio" name="precio" class="form-control" min="0" step="0.01" placeholder="0 = entrada libre" required>
+        <div class="campo-error-mensaje invalid-feedback" id="error-precio"></div>
         </div>
       </div>
 
-      <label for="imagen_url">URL de la imagen</label>
-      <input type="url" id="imagen_url" name="imagen_url" maxlength="255" required>
-      <img id="vista-previa" class="vista-previa" alt="Vista previa de la imagen" hidden>
-      <p class="campo-error-mensaje" id="error-imagen_url"></p>
+      <div class="mb-3">
+        <label for="imagen_url" class="form-label">URL de la imagen</label>
+        <input type="url" id="imagen_url" name="imagen_url" class="form-control" maxlength="255" required>
+        <img id="vista-previa" class="vista-previa img-thumbnail mt-2" alt="Vista previa de la imagen" hidden>
+        <div class="campo-error-mensaje invalid-feedback" id="error-imagen_url"></div>
+      </div>
 
-      <fieldset>
-        <legend>Redes sociales (opcional)</legend>
-        <label for="instagram">Instagram</label>
-        <input type="url" id="instagram" name="instagram" maxlength="255">
-      <p class="campo-error-mensaje" id="error-instagram"></p>
-        <label for="facebook">Facebook</label>
-        <input type="url" id="facebook" name="facebook" maxlength="255">
-      <p class="campo-error-mensaje" id="error-facebook"></p>
-        <label for="youtube">YouTube</label>
-        <input type="url" id="youtube" name="youtube" maxlength="255">
-      <p class="campo-error-mensaje" id="error-youtube"></p>
+      <fieldset class="border rounded p-3 mb-3">
+        <legend class="float-none w-auto px-2 fs-6">Redes sociales (opcional)</legend>
+        <label for="instagram" class="form-label">Instagram</label>
+        <input type="url" id="instagram" name="instagram" class="form-control" maxlength="255">
+        <div class="campo-error-mensaje invalid-feedback" id="error-instagram"></div>
+        <label for="facebook" class="form-label mt-2">Facebook</label>
+        <input type="url" id="facebook" name="facebook" class="form-control" maxlength="255">
+        <div class="campo-error-mensaje invalid-feedback" id="error-facebook"></div>
+        <label for="youtube" class="form-label mt-2">YouTube</label>
+        <input type="url" id="youtube" name="youtube" class="form-control" maxlength="255">
+        <div class="campo-error-mensaje invalid-feedback" id="error-youtube"></div>
       </fieldset>
 
-      <div class="formulario-check">
-        <input type="checkbox" id="destacado" name="destacado">
-        <label for="destacado">Concierto destacado</label>
+      <div class="formulario-check form-check mb-3">
+        <input type="checkbox" id="destacado" name="destacado" class="form-check-input">
+        <label for="destacado" class="form-check-label">Concierto destacado</label>
       </div>
 
-      <div class="formulario-botones">
-        <button type="button" id="boton-cancelar" class="boton">Cancelar</button>
-        <button type="submit" class="boton boton-principal">Guardar</button>
+      <div class="formulario-botones d-flex justify-content-end gap-2">
+        <button type="button" id="boton-cancelar" class="boton btn btn-secondary">Cancelar</button>
+        <button type="submit" class="boton boton-principal btn btn-primary">Guardar</button>
       </div>
     </form>
   </dialog>
 
   <!-- Confirmacion antes de eliminar (ventana emergente) -->
   <dialog id="dialogo-eliminar" class="dialogo">
-    <h2>¿Eliminar concierto?</h2>
+    <h2 class="h4">¿Eliminar concierto?</h2>
     <p>Esta acción no se puede deshacer. El concierto será eliminado permanentemente de la base de datos.</p>
-    <div class="formulario-botones">
-      <button type="button" id="boton-cancelar-eliminar" class="boton">Cancelar</button>
-      <button type="button" id="boton-confirmar-eliminar" class="boton boton-peligro">Eliminar</button>
+    <div class="formulario-botones d-flex justify-content-end gap-2">
+      <button type="button" id="boton-cancelar-eliminar" class="boton btn btn-secondary">Cancelar</button>
+      <button type="button" id="boton-confirmar-eliminar" class="boton boton-peligro btn btn-danger">Eliminar</button>
     </div>
   </dialog>
 
   <!-- Avisos de exito: salen arriba y se van solos a los 3 segundos -->
-  <div id="avisos" class="avisos" aria-live="polite"></div>
+  <div id="avisos" class="avisos position-fixed top-0 start-50 translate-middle-x pt-3" aria-live="polite"></div>
 
   <!-- Aviso de error, sustituye al alert del navegador -->
   <dialog id="dialogo-alerta" class="dialogo alerta">
     <div id="alerta-mensaje" class="alerta-mensaje"></div>
     <!-- Enlace opcional del aviso, por ejemplo "¿Quieres volver a iniciar sesión?" -->
-    <button type="button" id="alerta-enlace" class="alerta-enlace" hidden></button>
-    <div class="formulario-botones">
-      <button type="button" id="boton-alerta-aceptar" class="boton boton-principal">Aceptar</button>
+    <button type="button" id="alerta-enlace" class="alerta-enlace btn btn-link p-0 mb-3" hidden></button>
+    <div class="formulario-botones d-flex justify-content-end">
+      <button type="button" id="boton-alerta-aceptar" class="boton boton-principal btn btn-primary">Aceptar</button>
     </div>
   </dialog>
 

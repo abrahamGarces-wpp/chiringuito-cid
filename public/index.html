@@ -4,34 +4,36 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chiringuito CID - Conciertos</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
   <link rel="stylesheet" href="css/estilos.css">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
   <script src="js/componentes.js" defer></script>
   <script src="js/publico.js" defer></script>
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
 
   <!-- Hueco para el componente navbar (components/navbar.html) -->
-  <header id="navbar" class="cabecera-publica"></header>
+  <header id="navbar" class="cabecera-publica sticky-top"></header>
 
-  <main>
+  <main class="flex-grow-1">
 
     <!-- Carrusel de conciertos destacados: el JS pinta una diapositiva por cada uno -->
-    <section class="destacados" aria-label="Conciertos destacados">
+    <section class="destacados position-relative bg-dark" aria-label="Conciertos destacados">
       <div id="carrusel-destacados" class="carrusel"></div>
-      <button type="button" id="carrusel-anterior" class="carrusel-boton" aria-label="Anterior">‹</button>
-      <button type="button" id="carrusel-siguiente" class="carrusel-boton" aria-label="Siguiente">›</button>
+      <button type="button" id="carrusel-anterior" class="carrusel-boton btn btn-light rounded-circle position-absolute top-50 start-0 translate-middle-y ms-3" aria-label="Anterior">‹</button>
+      <button type="button" id="carrusel-siguiente" class="carrusel-boton btn btn-light rounded-circle position-absolute top-50 end-0 translate-middle-y me-3" aria-label="Siguiente">›</button>
     </section>
 
     <!-- Proximos eventos: el JS pinta una tarjeta por cada concierto -->
-    <section id="proximos" class="proximos">
-      <h2>Próximos eventos</h2>
-      <div id="lista-proximos" class="lista-proximos"></div>
+    <section id="proximos" class="proximos container py-5">
+      <h2 class="mb-4">Próximos eventos</h2>
+      <div id="lista-proximos" class="lista-proximos row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4"></div>
     </section>
 
   </main>
 
   <!-- Hueco para el componente footer (components/footer.html) -->
-  <footer id="footer" class="pie"></footer>
+  <footer id="footer" class="pie bg-dark text-light py-4 mt-auto"></footer>
 
 </body>
 </html>
