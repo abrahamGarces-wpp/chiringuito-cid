@@ -3,10 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chiringuito CID</title>
+  <title>Chiringuito CID - Conciertos</title>
   <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/componentes.js" defer></script>
+  <script src="js/publico.js" defer></script>
 </head>
 <body>
-  <main></main>
+
+  <!-- Hueco para el componente navbar (components/navbar.html) -->
+  <header id="navbar" class="cabecera-publica"></header>
+
+  <main>
+
+    <!-- Carrusel de conciertos destacados: el JS pinta una diapositiva por cada uno -->
+    <section class="destacados" aria-label="Conciertos destacados">
+      <div id="carrusel-destacados" class="carrusel"></div>
+      <button type="button" id="carrusel-anterior" class="carrusel-boton" aria-label="Anterior">‹</button>
+      <button type="button" id="carrusel-siguiente" class="carrusel-boton" aria-label="Siguiente">›</button>
+    </section>
+
+    <!-- Proximos eventos: el JS pinta una tarjeta por cada concierto -->
+    <section id="proximos" class="proximos">
+      <h2>Próximos eventos</h2>
+      <div id="lista-proximos" class="lista-proximos"></div>
+    </section>
+
+  </main>
+
+  <!-- Hueco para el componente footer (components/footer.html) -->
+  <footer id="footer" class="pie"></footer>
+
 </body>
 </html>
