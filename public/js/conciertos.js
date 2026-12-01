@@ -8,13 +8,21 @@ const dialogoFormulario = document.getElementById('dialogo-formulario');
 const formulario = document.getElementById('formulario-concierto');
 const dialogoAlerta = document.getElementById('dialogo-alerta');
 
+function fechaDeHoy() {
+    const hoy = new Date();
+    const mes = String(hoy.getMonth() + 1).padStart(2, '0');
+    const dia = String(hoy.getDate()).padStart(2, '0');
+    return `${hoy.getFullYear()}-${mes}-${dia}`;
+}
+
 function pintarConciertos(conciertos) {
     const listaConciertos = document.getElementById('lista-conciertos');
     listaConciertos.innerHTML = '';
     for (const concierto of conciertos) {
         const tarjeta = document.createElement('article');
         tarjeta.classList.add('tarjeta-concierto');
-        const fecha = new Date(concierto.fecha).toLocaleDateString('es-ES');
+        const [anio, mes, dia] = concierto.fecha.split('-');
+        const fecha = `${dia}/${mes}/${anio}`;
         const precio = Number(concierto.precio) === 0 ? 'Entrada libre' : `${concierto.precio} €`;
         tarjeta.innerHTML = `
             <h3>${concierto.artista}</h3>
@@ -40,10 +48,9 @@ function pintarConciertos(conciertos) {
 }
 
 function pintarContadores(conciertos) {
-    const hoy = new Date();
-    hoy.setHours(0, 0, 0, 0);
+    const hoy = fechaDeHoy();
 
-    const proximos = conciertos.filter(concierto => new Date(concierto.fecha) >= hoy);
+    const proximos = conciertos.filter(concierto => concierto.fecha >= hoy);
 
     document.getElementById('contador-total').textContent = conciertos.length;
     document.getElementById('contador-proximos').textContent = proximos.length;
@@ -52,14 +59,13 @@ function pintarContadores(conciertos) {
 
 function aplicarFiltros() {
     const texto = document.getElementById('buscador').value.toLowerCase();
-    const hoy = new Date();
-    hoy.setHours(0, 0, 0, 0);
+    const hoy = fechaDeHoy();
 
     const resultado = todosLosConciertos.filter(concierto => {
         const coincideTexto = concierto.artista.toLowerCase().includes(texto)
             || concierto.estilo.toLowerCase().includes(texto);
 
-        const fecha = new Date(concierto.fecha);
+        const fecha = concierto.fecha;
         let coincideFiltro;
         switch (filtroActivo) {
             case 'proximos':
@@ -134,7 +140,7 @@ function abrirFormulario(concierto) {
         titulo.textContent = 'Editar concierto';
         document.getElementById('id').value = concierto.id;
         document.getElementById('artista').value = concierto.artista;
-        document.getElementById('fecha').value = new Date(concierto.fecha).toLocaleDateString('en-CA');
+        document.getElementById('fecha').value = concierto.fecha;
         document.getElementById('hora').value = concierto.hora.slice(0, 5);
         document.getElementById('descripcion').value = concierto.descripcion;
         document.getElementById('estilo').value = concierto.estilo;

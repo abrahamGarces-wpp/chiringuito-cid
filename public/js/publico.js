@@ -2,8 +2,16 @@
 
 let diapositivaActual = 0;
 
+function fechaDeHoy() {
+    const hoy = new Date();
+    const mes = String(hoy.getMonth() + 1).padStart(2, '0');
+    const dia = String(hoy.getDate()).padStart(2, '0');
+    return `${hoy.getFullYear()}-${mes}-${dia}`;
+}
+
 function formatearFecha(concierto) {
-    return new Date(concierto.fecha).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    const [anio, mes, dia] = concierto.fecha.split('-').map(Number);
+    return new Date(anio, mes - 1, dia).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 }
 
 function formatearPrecio(concierto) {
@@ -93,9 +101,8 @@ async function cargarPagina() {
     const respuesta = await fetch('/api/conciertos');
     const conciertos = await respuesta.json();
 
-    const hoy = new Date();
-    hoy.setHours(0, 0, 0, 0);
-    const proximos = conciertos.filter(concierto => new Date(concierto.fecha) >= hoy);
+    const hoy = fechaDeHoy();
+    const proximos = conciertos.filter(concierto => concierto.fecha >= hoy);
     const destacados = proximos.filter(concierto => concierto.destacado);
 
     pintarCarrusel(destacados);
