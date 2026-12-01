@@ -3,7 +3,7 @@
 const pool = require('../config/database');
 
 async function listarConciertos(){
-    const [filas] = await pool.query('SELECT * FROM conciertos');
+    const [filas] = await pool.query('SELECT * FROM conciertos ORDER BY fecha, hora');
     return filas;
 }
 
