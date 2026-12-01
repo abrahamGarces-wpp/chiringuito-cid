@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chiringuito CID - Panel de conciertos</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/conciertos.js" defer></script>
+</head>
+<body>
+
+  <!-- Cabecera: logo, titulo y boton para crear un concierto -->
+  <header class="cabecera">
+    <img src="img/logo.svg" alt="Chiringuito CID" class="cabecera-logo">
+    <h1>Panel de administración</h1>
+    <button type="button" id="boton-nuevo" class="boton boton-principal">+ Nuevo concierto</button>
+  </header>
+
+  <main>
+
+    <!-- Contadores: los numeros los rellena el JS -->
+    <section class="contadores" aria-label="Resumen">
+      <article class="contador">
+        <p class="contador-titulo">Total</p>
+        <p class="contador-numero" id="contador-total">0</p>
+      </article>
+      <article class="contador">
+        <p class="contador-titulo">Próximos</p>
+        <p class="contador-numero" id="contador-proximos">0</p>
+      </article>
+      <article class="contador">
+        <p class="contador-titulo">Pasados</p>
+        <p class="contador-numero" id="contador-pasados">0</p>
+      </article>
+    </section>
+
+    <!-- Buscador y filtros -->
+    <section class="herramientas" aria-label="Buscar y filtrar">
+      <input type="search" id="buscador" placeholder="Buscar por artista o género...">
+      <div class="filtros">
+        <button type="button" class="filtro filtro-activo" data-filtro="todos">Todos</button>
+        <button type="button" class="filtro" data-filtro="proximos">Próximos</button>
+        <button type="button" class="filtro" data-filtro="pasados">Pasados</button>
+      </div>
+    </section>
+
+    <!-- Aqui el JS pinta una tarjeta por cada concierto -->
+    <section id="lista-conciertos" class="lista-conciertos" aria-label="Conciertos"></section>
+
+  </main>
+
+  <!-- Formulario de crear / editar concierto (ventana emergente) -->
+  <dialog id="dialogo-formulario" class="dialogo">
+    <form id="formulario-concierto" class="formulario">
+      <h2 id="titulo-formulario">Nuevo concierto</h2>
+
+      <!-- Oculto: vacio al crear, con el id del concierto al editar -->
+      <input type="hidden" id="id" name="id">
+
+      <label for="artista">Nombre del artista/banda</label>
+      <input type="text" id="artista" name="artista" maxlength="100" required>
+
+      <div class="formulario-fila">
+        <div>
+          <label for="fecha">Fecha</label>
+          <input type="date" id="fecha" name="fecha" required>
+        </div>
+        <div>
+          <label for="hora">Hora</label>
+          <input type="time" id="hora" name="hora" required>
+        </div>
+      </div>
+
+      <label for="descripcion">Descripción</label>
+      <textarea id="descripcion" name="descripcion" maxlength="255" rows="3" required></textarea>
+
+      <div class="formulario-fila">
+        <div>
+          <label for="estilo">Estilo musical</label>
+          <input type="text" id="estilo" name="estilo" maxlength="50" placeholder="Rock, Jazz, Flamenco..." required>
+        </div>
+        <div>
+          <label for="precio">Precio (€)</label>
+          <input type="number" id="precio" name="precio" min="0" step="0.01" placeholder="0 = entrada libre" required>
+        </div>
+      </div>
+
+      <label for="imagen_url">URL de la imagen</label>
+      <input type="url" id="imagen_url" name="imagen_url" maxlength="255" required>
+
+      <fieldset>
+        <legend>Redes sociales (opcional)</legend>
+        <label for="instagram">Instagram</label>
+        <input type="url" id="instagram" name="instagram" maxlength="255">
+        <label for="facebook">Facebook</label>
+        <input type="url" id="facebook" name="facebook" maxlength="255">
+        <label for="youtube">YouTube</label>
+        <input type="url" id="youtube" name="youtube" maxlength="255">
+      </fieldset>
+
+      <div class="formulario-check">
+        <input type="checkbox" id="destacado" name="destacado">
+        <label for="destacado">Concierto destacado</label>
+      </div>
+
+      <div class="formulario-botones">
+        <button type="button" id="boton-cancelar" class="boton">Cancelar</button>
+        <button type="submit" class="boton boton-principal">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Confirmacion antes de eliminar (ventana emergente) -->
+  <dialog id="dialogo-eliminar" class="dialogo">
+    <h2>¿Eliminar concierto?</h2>
+    <p>Esta acción no se puede deshacer. El concierto será eliminado permanentemente de la base de datos.</p>
+    <div class="formulario-botones">
+      <button type="button" id="boton-cancelar-eliminar" class="boton">Cancelar</button>
+      <button type="button" id="boton-confirmar-eliminar" class="boton boton-peligro">Eliminar</button>
+    </div>
+  </dialog>
+
+  <!-- Aviso propio (errores y confirmaciones), sustituye al alert del navegador -->
+  <dialog id="dialogo-alerta" class="dialogo alerta">
+    <div id="alerta-mensaje" class="alerta-mensaje"></div>
+    <div class="formulario-botones">
+      <button type="button" id="boton-alerta-aceptar" class="boton boton-principal">Aceptar</button>
+    </div>
+  </dialog>
+
+</body>
+</html>
