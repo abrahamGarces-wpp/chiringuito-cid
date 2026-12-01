@@ -1,6 +1,15 @@
 // Servicio de conciertos: contendra la logica de negocio (validaciones, reglas)
 // entre las rutas y la capa de datos.
 
+const DESCRIPCION_MINIMA = 10;
+const FORMATO_NOMBRE = /^[\p{L}\p{M}0-9 \-—&/'.,!()]+$/u;
+const PRECIO_MAXIMO = 9999.99;
+const DOMINIOS_REDES = {
+    instagram: ['instagram.com'],
+    facebook: ['facebook.com', 'fb.com'],
+    youtube: ['youtube.com', 'youtu.be']
+};
+
 const camposTexto = ['artista', 'fecha', 'hora', 'descripcion', 'estilo', 'imagen_url', 'instagram', 'facebook', 'youtube'];
 
 // Comprueba que una fecha AAAA-MM-DD existe en el calendario (rechaza el 31 de febrero).
@@ -27,7 +36,16 @@ function limpiarConcierto(concierto){
     return limpio;
 }
 
-function validarConcierto(concierto){
+// Fecha de hoy en AAAA-MM-DD, en la hora local del servidor
+function fechaDeHoy(){
+    const hoy = new Date();
+    const mes = String(hoy.getMonth() + 1).padStart(2, '0');
+    const dia = String(hoy.getDate()).padStart(2, '0');
+    return `${hoy.getFullYear()}-${mes}-${dia}`;
+}
+
+// fechaAnterior: la que ya tenia el concierto al editar. Se puede dejar aunque sea pasada, pero no cambiar a otra pasada
+function validarConcierto(concierto, fechaAnterior = null){
     // Si algun campo de texto no es texto (123, [], {}) se para aqui: el resto de comprobaciones
     // usan metodos de texto (split, trim, length) y fallarian
     const erroresTipo = validarTipos(concierto);
@@ -49,6 +67,7 @@ function validarConcierto(concierto){
         if(!formatoFecha.test(fecha)){
             errores.push('Formato de fecha incorrecto (AAAA-MM-DD)');
         }else if(!fechaExiste(fecha)) errores.push('La fecha no existe');
+        else if(fecha < fechaDeHoy() && fecha !== fechaAnterior) errores.push('La fecha no puede ser anterior a hoy');
     }
 
     const hora = concierto.hora;
@@ -59,10 +78,22 @@ function validarConcierto(concierto){
     const longitudes = validarLongitudes(concierto);
     errores.push(...longitudes);
 
-    if(!validarPrecio(concierto.precio)) errores.push('El precio tiene que ser un numero mayor o igual que 0');
+    // Letras, numeros, espacios y signos de nombres ("AC/DC", "Rock & Blues", "Blink-182"), con al menos una letra
+    for(const campo of ['artista', 'estilo']){
+        const valor = concierto[campo];
+        if(valor && (!FORMATO_NOMBRE.test(valor) || !/\p{L}/u.test(valor))){
+            errores.push(`El campo ${campo} solo puede contener letras, numeros, espacios y - — & / ' . , ! ( )`);
+        }
+    }
+    if(concierto.descripcion && concierto.descripcion.length < DESCRIPCION_MINIMA){
+        errores.push(`La descripcion tiene que tener al menos ${DESCRIPCION_MINIMA} caracteres`);
+    }
+
+    if(!validarPrecio(concierto.precio)) errores.push(`El precio tiene que ser entre 0 y ${PRECIO_MAXIMO} (maximo 2 decimales)`);
 
     for(const campo of ['imagen_url', 'instagram', 'facebook', 'youtube']){
         if(!validarEnlace(concierto[campo])) errores.push(`El campo ${campo} tiene que empezar por http:// o https://`);
+        else if(!validarRed(campo, concierto[campo])) errores.push(`El enlace de ${campo} tiene que ser de ${DOMINIOS_REDES[campo].join(' o ')}`);
     }
 
     if(!validarDestacado(concierto.destacado)) errores.push('El campo destacado tiene que ser true o false');
@@ -72,10 +103,21 @@ function validarConcierto(concierto){
 
 
 // Si no llega precio vale: se guarda 0 (entrada libre). Si llega, tiene que ser un numero de verdad
-// (no un texto como '5') y no negativo
+// (no un texto como '5'), no negativo y que quepa en la columna DECIMAL(6, 2)
 function validarPrecio(precio){
     if(precio == null) return true;
-    return typeof precio === 'number' && precio >= 0;
+    return typeof precio === 'number' && precio >= 0 && precio <= PRECIO_MAXIMO && Number.isInteger(Math.round(precio * 100 * 1e6) / 1e6);
+}
+
+// Cada red tiene que ser de su web (tambien con www. o m. delante)
+function validarRed(campo, enlace){
+    if(!enlace || !DOMINIOS_REDES[campo]) return true;
+    try{
+        const dominio = new URL(enlace).hostname.replace(/^(www|m)\./, '');
+        return DOMINIOS_REDES[campo].includes(dominio);
+    }catch{
+        return false;
+    }
 }
 
 // Si el enlace no llega vale: las redes son opcionales, y si falta la imagen ya lo dice "Falta el campo"
@@ -89,7 +131,7 @@ function validarLongitudes(concierto){
     const longitudes = {
         artista: 100,
         estilo: 50,
-        descripcion: 255,
+        descripcion: 250,
         imagen_url: 255,
         instagram: 255,
         facebook: 255,

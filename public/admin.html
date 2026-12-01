@@ -46,6 +46,14 @@
         <button type="button" class="filtro" data-filtro="proximos">Próximos</button>
         <button type="button" class="filtro" data-filtro="pasados">Pasados</button>
       </div>
+      <select id="orden" aria-label="Ordenar conciertos">
+        <option value="fecha-asc">Fecha: más próxima primero</option>
+        <option value="fecha-desc">Fecha: más lejana primero</option>
+        <option value="precio-asc">Precio: más barato primero</option>
+        <option value="precio-desc">Precio: más caro primero</option>
+        <option value="artista-asc">Artista: A-Z</option>
+        <option value="artista-desc">Artista: Z-A</option>
+      </select>
     </section>
 
     <!-- Aqui el JS pinta una tarjeta por cada concierto -->
@@ -55,7 +63,7 @@
 
   <!-- Formulario de crear / editar concierto (ventana emergente) -->
   <dialog id="dialogo-formulario" class="dialogo">
-    <form id="formulario-concierto" class="formulario">
+    <form id="formulario-concierto" class="formulario" novalidate>
       <h2 id="titulo-formulario">Nuevo concierto</h2>
 
       <!-- Oculto: vacio al crear, con el id del concierto al editar -->
@@ -63,43 +71,55 @@
 
       <label for="artista">Nombre del artista/banda</label>
       <input type="text" id="artista" name="artista" maxlength="100" required>
+      <p class="campo-error-mensaje" id="error-artista"></p>
 
       <div class="formulario-fila">
         <div>
           <label for="fecha">Fecha</label>
           <input type="date" id="fecha" name="fecha" required>
+      <p class="campo-error-mensaje" id="error-fecha"></p>
         </div>
         <div>
           <label for="hora">Hora</label>
           <input type="time" id="hora" name="hora" required>
+      <p class="campo-error-mensaje" id="error-hora"></p>
         </div>
       </div>
 
       <label for="descripcion">Descripción</label>
-      <textarea id="descripcion" name="descripcion" maxlength="255" rows="3" required></textarea>
+      <textarea id="descripcion" name="descripcion" maxlength="250" rows="3" required></textarea>
+      <p class="campo-error-mensaje" id="error-descripcion"></p>
+      <p id="contador-descripcion" class="contador-descripcion">0/250</p>
 
       <div class="formulario-fila">
         <div>
           <label for="estilo">Estilo musical</label>
           <input type="text" id="estilo" name="estilo" maxlength="50" placeholder="Rock, Jazz, Flamenco..." required>
+      <p class="campo-error-mensaje" id="error-estilo"></p>
         </div>
         <div>
           <label for="precio">Precio (€)</label>
           <input type="number" id="precio" name="precio" min="0" step="0.01" placeholder="0 = entrada libre" required>
+      <p class="campo-error-mensaje" id="error-precio"></p>
         </div>
       </div>
 
       <label for="imagen_url">URL de la imagen</label>
       <input type="url" id="imagen_url" name="imagen_url" maxlength="255" required>
+      <img id="vista-previa" class="vista-previa" alt="Vista previa de la imagen" hidden>
+      <p class="campo-error-mensaje" id="error-imagen_url"></p>
 
       <fieldset>
         <legend>Redes sociales (opcional)</legend>
         <label for="instagram">Instagram</label>
         <input type="url" id="instagram" name="instagram" maxlength="255">
+      <p class="campo-error-mensaje" id="error-instagram"></p>
         <label for="facebook">Facebook</label>
         <input type="url" id="facebook" name="facebook" maxlength="255">
+      <p class="campo-error-mensaje" id="error-facebook"></p>
         <label for="youtube">YouTube</label>
         <input type="url" id="youtube" name="youtube" maxlength="255">
+      <p class="campo-error-mensaje" id="error-youtube"></p>
       </fieldset>
 
       <div class="formulario-check">
@@ -124,7 +144,10 @@
     </div>
   </dialog>
 
-  <!-- Aviso propio (errores y confirmaciones), sustituye al alert del navegador -->
+  <!-- Avisos de exito: salen arriba y se van solos a los 3 segundos -->
+  <div id="avisos" class="avisos" aria-live="polite"></div>
+
+  <!-- Aviso de error, sustituye al alert del navegador -->
   <dialog id="dialogo-alerta" class="dialogo alerta">
     <div id="alerta-mensaje" class="alerta-mensaje"></div>
     <!-- Enlace opcional del aviso, por ejemplo "¿Quieres volver a iniciar sesión?" -->

@@ -42,8 +42,11 @@ router.post('/', requiereSesion, async (req, res, next) => {
 
 router.put('/:id', requiereSesion, async (req, res, next) => {
     try{
+    const anterior = await obtenerConciertoPorId(req.params.id);
+    if(!anterior) return res.status(404).json({mensaje: 'Error al modificar el concierto, no existe'});
+
     const concierto = limpiarConcierto(req.body);
-    const listaErrores = validarConcierto(concierto);
+    const listaErrores = validarConcierto(concierto, anterior.fecha);
     if(listaErrores.length != 0) return res.status(400).json({errores: listaErrores});
 
     const modificado = await modificarConcierto(req.params.id, concierto);
