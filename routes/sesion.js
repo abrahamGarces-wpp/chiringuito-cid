@@ -1,0 +1,61 @@
+// Rutas de sesion: iniciar, consultar, renovar y cerrar la sesion del admin.
+
+const express = require('express');
+const router = express.Router();
+const {INACTIVIDAD_MS, estadoSesion, tiempoRestante, renovarSesion, requiereSesion} = require('../middlewares/sesion');
+const {comprobarCredenciales, tiempoBloqueo, registrarFallo, limpiarFallos} = require('../servicios/sesion');
+
+// Consulta el estado sin contar como actividad, para que el panel pueda preguntar sin alargar la sesion
+router.get('/', (req, res) => {
+    const estado = estadoSesion(req);
+    if(estado !== 'ACTIVA') return res.json({estado});
+    res.json({estado, usuario: req.session.usuario, restanteMs: tiempoRestante(req)});
+});
+
+router.post('/', async (req, res, next) => {
+    try{
+    if(estadoSesion(req) === 'ACTIVA') return res.status(409).json({codigo: 'SESION_YA_INICIADA', mensaje: 'Ya has iniciado sesión'});
+
+    const espera = tiempoBloqueo(req.ip);
+    if(espera > 0){
+        const minutos = Math.ceil(espera / 60000);
+        return res.status(429).json({codigo: 'DEMASIADOS_INTENTOS', mensaje: `Demasiados intentos fallidos. Prueba de nuevo en ${minutos} min`, reintentarEnMs: espera});
+    }
+
+    const {usuario, contrasena} = req.body ?? {};
+    if(typeof usuario !== 'string' || typeof contrasena !== 'string' || !usuario.trim() || !contrasena){
+        return res.status(400).json({codigo: 'DATOS_INCOMPLETOS', mensaje: 'Escribe el usuario y la contraseña'});
+    }
+
+    if(!await comprobarCredenciales(usuario.trim(), contrasena)){
+        registrarFallo(req.ip);
+        return res.status(401).json({codigo: 'CREDENCIALES_INCORRECTAS', mensaje: 'Usuario o contraseña incorrectos'});
+    }
+    limpiarFallos(req.ip);
+
+    // Sesion nueva (con id nuevo) para que nadie pueda reutilizar un id de antes del login
+    req.session.regenerate(error => {
+        if(error) return next(error);
+        req.session.usuario = usuario.trim();
+        renovarSesion(req, res);
+        res.json({usuario: req.session.usuario, restanteMs: INACTIVIDAD_MS});
+    });
+    }catch(error){
+        next(error);
+    }
+});
+
+// Avisa de que el admin sigue usando el panel (escribiendo, haciendo clic...)
+router.post('/actividad', requiereSesion, (req, res) => {
+    res.status(204).end();
+});
+
+router.delete('/', requiereSesion, (req, res, next) => {
+    req.session.destroy(error => {
+        if(error) return next(error);
+        res.clearCookie('chiringuito.sid');
+        res.json({mensaje: 'Has cerrado sesión'});
+    });
+});
+
+module.exports = router;

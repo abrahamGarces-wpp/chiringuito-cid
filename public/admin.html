@@ -9,11 +9,15 @@
 </head>
 <body>
 
-  <!-- Cabecera: logo, titulo y boton para crear un concierto -->
+  <!-- Cabecera: logo, titulo, boton para crear un concierto y sesion del admin -->
   <header class="cabecera">
     <img src="img/logo.svg" alt="Chiringuito CID" class="cabecera-logo">
     <h1>Panel de administración</h1>
     <button type="button" id="boton-nuevo" class="boton boton-principal">+ Nuevo concierto</button>
+    <div class="sesion">
+      <span id="usuario-sesion" class="sesion-usuario"></span>
+      <button type="button" id="boton-cerrar-sesion" class="boton">Cerrar sesión</button>
+    </div>
   </header>
 
   <main>
@@ -123,6 +127,8 @@
   <!-- Aviso propio (errores y confirmaciones), sustituye al alert del navegador -->
   <dialog id="dialogo-alerta" class="dialogo alerta">
     <div id="alerta-mensaje" class="alerta-mensaje"></div>
+    <!-- Enlace opcional del aviso, por ejemplo "¿Quieres volver a iniciar sesión?" -->
+    <button type="button" id="alerta-enlace" class="alerta-enlace" hidden></button>
     <div class="formulario-botones">
       <button type="button" id="boton-alerta-aceptar" class="boton boton-principal">Aceptar</button>
     </div>
