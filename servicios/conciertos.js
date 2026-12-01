@@ -1,6 +1,8 @@
 // Servicio de conciertos: contendra la logica de negocio (validaciones, reglas)
 // entre las rutas y la capa de datos.
 
+const camposTexto = ['artista', 'fecha', 'hora', 'descripcion', 'estilo', 'imagen_url', 'instagram', 'facebook', 'youtube'];
+
 // Comprueba que una fecha AAAA-MM-DD existe en el calendario (rechaza el 31 de febrero).
 // JavaScript no da error con una fecha imposible: la pasa al mes siguiente.
 // Si al crearla el dia o el mes cambian, es que no existia.
@@ -15,9 +17,8 @@ function fechaExiste(texto){
 // y convierte las redes vacias ('') en null, que es como se guarda "no tiene"
 function limpiarConcierto(concierto){
     const limpio = {...concierto};
-    const textos = ['artista', 'fecha', 'hora', 'descripcion', 'estilo', 'imagen_url', 'instagram', 'facebook', 'youtube'];
 
-    for(const campo of textos){
+    for(const campo of camposTexto){
         if(typeof limpio[campo] === 'string') limpio[campo] = limpio[campo].trim();
     }
     for(const campo of ['instagram', 'facebook', 'youtube']){
@@ -27,6 +28,11 @@ function limpiarConcierto(concierto){
 }
 
 function validarConcierto(concierto){
+    // Si algun campo de texto no es texto (123, [], {}) se para aqui: el resto de comprobaciones
+    // usan metodos de texto (split, trim, length) y fallarian
+    const erroresTipo = validarTipos(concierto);
+    if(erroresTipo.length != 0) return erroresTipo;
+
     const errores = [];
     const obligatorios = ['artista', 'fecha', 'hora', 'descripcion', 'estilo', 'imagen_url'];
     const formatoFecha = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
@@ -97,6 +103,15 @@ function validarLongitudes(concierto){
         if(valor && valor.length > maximo){
             errores.push(`Longitud maxima de ${campo} es ${maximo}`);
         }
+    }
+    return errores;
+}
+// Si no llega vale: los que faltan ya los dice "Falta el campo" o son opcionales
+function validarTipos(concierto){
+    const errores = [];
+    for(const campo of camposTexto){
+        const valor = concierto[campo];
+        if(valor != null && typeof valor !== 'string') errores.push(`El campo ${campo} tiene que ser texto`);
     }
     return errores;
 }
