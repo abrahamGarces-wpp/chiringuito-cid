@@ -2,7 +2,7 @@
 const express = require('express');
 const router = express.Router();
 const {listarConciertos, obtenerConciertoPorId, crearConcierto, modificarConcierto, eliminarConcierto} = require('../datos/conciertos');
-const {validarConcierto} = require('../servicios/conciertos')
+const {limpiarConcierto, validarConcierto} = require('../servicios/conciertos')
 
 router.get('/', async (req, res, next) => {
     try{
@@ -27,10 +27,11 @@ router.get('/:id', async (req, res, next) => {
 
 router.post('/', async (req, res, next) => {
     try{
-    const listaErrores = validarConcierto(req.body);
+    const concierto = limpiarConcierto(req.body);
+    const listaErrores = validarConcierto(concierto);
     if(listaErrores.length != 0) return res.status(400).json({errores: listaErrores});
 
-    const creado = await crearConcierto(req.body);
+    const creado = await crearConcierto(concierto);
     res.status(201).json({mensaje: `Concierto creado con id: ${creado}`, creado});
 
     }catch(error){
@@ -40,10 +41,11 @@ router.post('/', async (req, res, next) => {
 
 router.put('/:id', async (req, res, next) => {
     try{
-    const listaErrores = validarConcierto(req.body);
+    const concierto = limpiarConcierto(req.body);
+    const listaErrores = validarConcierto(concierto);
     if(listaErrores.length != 0) return res.status(400).json({errores: listaErrores});
 
-    const modificado = await modificarConcierto(req.params.id, req.body);
+    const modificado = await modificarConcierto(req.params.id, concierto);
     if(modificado){
         res.json({mensaje: 'Concierto modificado con exito ', modificado});
     }else{

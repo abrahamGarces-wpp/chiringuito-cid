@@ -10,6 +10,22 @@ function fechaExiste(texto){
     return fecha.getUTCMonth() === mes - 1 && fecha.getUTCDate() === dia;
 }
 
+// Devuelve una copia de los datos lista para validar y guardar:
+// quita los espacios de los extremos (asi '   ' cuenta como vacio)
+// y convierte las redes vacias ('') en null, que es como se guarda "no tiene"
+function limpiarConcierto(concierto){
+    const limpio = {...concierto};
+    const textos = ['artista', 'fecha', 'hora', 'descripcion', 'estilo', 'imagen_url', 'instagram', 'facebook', 'youtube'];
+
+    for(const campo of textos){
+        if(typeof limpio[campo] === 'string') limpio[campo] = limpio[campo].trim();
+    }
+    for(const campo of ['instagram', 'facebook', 'youtube']){
+        if(limpio[campo] === '') limpio[campo] = null;
+    }
+    return limpio;
+}
+
 function validarConcierto(concierto){
     const errores = [];
     const obligatorios = ['artista', 'fecha', 'hora', 'descripcion', 'estilo', 'imagen_url'];
@@ -91,4 +107,4 @@ function validarDestacado(destacado){
 }
 
 
-module.exports = {validarConcierto};
+module.exports = {limpiarConcierto, validarConcierto};
