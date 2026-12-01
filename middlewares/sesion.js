@@ -32,9 +32,19 @@ function requiereSesion(req, res, next){
 }
 
 // Solo acepta rutas de esta web ("/admin.html"), no "//otra-web.com" ni "https://..."
-function volverSeguro(volver){
-    if(typeof volver !== 'string' || !volver.startsWith('/') || volver.startsWith('//') || volver.startsWith('/\\')) return '/admin.html';
-    return volver;
+function esRutaPropia(ruta){
+    return typeof ruta === 'string' && ruta.startsWith('/') && !ruta.startsWith('//') && !ruta.startsWith('/\\');
+}
+
+// Pagina desde la que se llega al login: la de "volver", si no la anterior (Referer) y si no la home
+function paginaDeOrigen(req){
+    if(esRutaPropia(req.query.volver)) return req.query.volver;
+    try{
+        const anterior = new URL(req.get('Referer'));
+        const ruta = anterior.pathname + anterior.search;
+        if(anterior.host === req.get('Host') && anterior.pathname !== '/login.html') return ruta;
+    }catch{}
+    return '/';
 }
 
 // Sin sesion activa, /admin.html manda al login. Con no-store el navegador no la guarda para el boton "atras"
@@ -49,10 +59,10 @@ function protegerAdmin(req, res, next){
     next();
 }
 
-// Con sesion activa no tiene sentido ver el login: vuelve a donde estabas
+// Con sesion activa no tiene sentido ver el login: vuelve a la pagina de la que venias
 function redirigirSiHaySesion(req, res, next){
-    if(estadoSesion(req) === 'ACTIVA') return res.redirect(volverSeguro(req.query.volver));
+    if(estadoSesion(req) === 'ACTIVA') return res.redirect(paginaDeOrigen(req));
     next();
 }
 
-module.exports = {INACTIVIDAD_MS, estadoSesion, tiempoRestante, renovarSesion, requiereSesion, volverSeguro, protegerAdmin, redirigirSiHaySesion};
+module.exports = {INACTIVIDAD_MS, estadoSesion, tiempoRestante, renovarSesion, requiereSesion, protegerAdmin, redirigirSiHaySesion};

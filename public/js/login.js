@@ -9,10 +9,19 @@ const MOTIVOS = {
 };
 
 // Solo rutas de esta web, igual que en el servidor
+function esRutaPropia(ruta) {
+    return typeof ruta === 'string' && ruta.startsWith('/') && !ruta.startsWith('//') && !ruta.startsWith('/\\');
+}
+
+// Pagina de la que se viene: la de "volver", si no la anterior y si no la home
 function volverSeguro() {
     const volver = parametros.get('volver');
-    if (!volver || !volver.startsWith('/') || volver.startsWith('//') || volver.startsWith('/\\')) return '/admin.html';
-    return volver;
+    if (esRutaPropia(volver)) return volver;
+    if (document.referrer) {
+        const anterior = new URL(document.referrer);
+        if (anterior.origin === location.origin && anterior.pathname !== '/login.html') return anterior.pathname + anterior.search;
+    }
+    return '/';
 }
 
 function mostrarAviso(texto, tipo) {
