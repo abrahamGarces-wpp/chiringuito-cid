@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chiringuito CID - Iniciar sesión</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/login.js" defer></script>
+</head>
+<body>
+
+  <main class="login">
+    <img src="img/logo.svg" alt="Chiringuito CID" class="login-logo">
+    <h1>Panel de administración</h1>
+
+    <!-- Avisos: sesion caducada, sesion cerrada o error al entrar. Los rellena el JS -->
+    <p id="login-aviso" class="login-aviso" role="alert" hidden></p>
+
+    <form id="formulario-login" class="formulario">
+      <label for="usuario">Usuario</label>
+      <input type="text" id="usuario" name="usuario" autocomplete="username" required>
+
+      <label for="contrasena">Contraseña</label>
+      <input type="password" id="contrasena" name="contrasena" autocomplete="current-password" required>
+
+      <button type="submit" class="boton boton-principal">Entrar</button>
+    </form>
+
+    <a href="index.html" class="login-volver">Volver a la web</a>
+  </main>
+
+</body>
+</html>

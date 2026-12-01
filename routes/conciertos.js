@@ -3,6 +3,7 @@ const express = require('express');
 const router = express.Router();
 const {listarConciertos, obtenerConciertoPorId, crearConcierto, modificarConcierto, eliminarConcierto} = require('../datos/conciertos');
 const {limpiarConcierto, validarConcierto} = require('../servicios/conciertos')
+const {requiereSesion} = require('../middlewares/sesion');
 
 router.get('/', async (req, res, next) => {
     try{
@@ -25,7 +26,7 @@ router.get('/:id', async (req, res, next) => {
     }
 });
 
-router.post('/', async (req, res, next) => {
+router.post('/', requiereSesion, async (req, res, next) => {
     try{
     const concierto = limpiarConcierto(req.body);
     const listaErrores = validarConcierto(concierto);
@@ -39,7 +40,7 @@ router.post('/', async (req, res, next) => {
     }
 });
 
-router.put('/:id', async (req, res, next) => {
+router.put('/:id', requiereSesion, async (req, res, next) => {
     try{
     const concierto = limpiarConcierto(req.body);
     const listaErrores = validarConcierto(concierto);
@@ -56,7 +57,7 @@ router.put('/:id', async (req, res, next) => {
     }
 });
 
-router.delete('/:id', async (req, res, next) => {
+router.delete('/:id', requiereSesion, async (req, res, next) => {
     try{
     const borrado = await eliminarConcierto(req.params.id);
     if(borrado){
