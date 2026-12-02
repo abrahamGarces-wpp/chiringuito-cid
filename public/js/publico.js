@@ -79,7 +79,7 @@ function pintarCarrusel(destacados) {
                 <div class="flex flex-wrap items-center gap-m fs-sm mt-xs">
                     <span class="dato capitalizar"><svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#calendario"/></svg>${escapar(formatearFecha(original))}</span>
                     <span class="dato"><svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#reloj"/></svg>${concierto.hora.slice(0, 5)} h</span>
-                    <span class="fs-lg fw-bold">${formatearPrecio(original)}</span>
+                    <span class="etiqueta-precio">${formatearPrecio(original)}</span>
                 </div>
                 <a href="${escapar(enlaceReserva(original))}" target="_blank" rel="noopener" class="boton boton-acento w-ajustado mt-s">
                     Reservar para este concierto
@@ -115,7 +115,7 @@ function crearTarjeta(original) {
         <div class="tarjeta-evento-imagen">
             <img src="${concierto.imagen_url}" alt="" loading="lazy" width="600" height="375">
             <div class="tarjeta-evento-insignias">
-                <span class="etiqueta etiqueta-precio">${formatearPrecio(original)}</span>
+                <span class="etiqueta-precio">${formatearPrecio(original)}</span>
             </div>
         </div>
         <div class="tarjeta-evento-texto">

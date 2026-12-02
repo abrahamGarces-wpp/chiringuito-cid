@@ -926,16 +926,19 @@ em {
 
 .etiqueta-acento   { background-color: var(--c-acento); color: var(--negro); }
 
-/* Precio sobre la foto: cinta verde oliva en la esquina, con la cifra en negrita */
+/* Precio: recuadro con borde verde oliva y un fondo oscuro translucido; se lee sobre cualquier foto */
 .etiqueta-precio {
-  padding: 0.5rem 0.875rem;
-  border-radius: 0 0 0 var(--radio-tarjeta);
-  background-color: var(--verde);
-  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--oliva-claro);
+  border-radius: var(--radio);
+  background-color: rgba(13, 13, 12, 0.62);
+  color: var(--oliva-claro);
   font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
 }
 .etiqueta-primario { background-color: var(--c-primario); color: var(--c-sobre-primario); }
 .etiqueta-cristal  { background-color: rgba(13, 13, 12, 0.6); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.25); }
@@ -1082,8 +1085,8 @@ em {
 .tarjeta-evento-insignias {
   position: absolute;
   z-index: 1;
-  top: 0;
-  right: 0;
+  top: 0.875rem;
+  right: 0.875rem;
 }
 
 .tarjeta-evento-texto {
