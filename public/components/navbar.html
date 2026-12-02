@@ -1,11 +1,40 @@
 <!-- Componente navbar: se inserta en el <header id="navbar"> de cada pagina publica -->
-<nav class="navbar">
-  <a href="index.html" class="navbar-logo">
-    <img src="img/logo.svg" alt="Chiringuito CID">
+<nav class="navbar" aria-label="Navegación principal">
+  <!-- Zona izquierda: el logo, pegado a la esquina -->
+  <a href="index.html" class="logo" aria-label="El CiD, inicio">
+    <span class="logo-nombre">el CiD</span>
+    <span class="logo-lema">la buena vida</span>
   </a>
-  <ul class="navbar-enlaces">
-    <li><a href="index.html">Inicio</a></li>
-    <li><a href="index.html#proximos">Conciertos</a></li>
-    <li><a href="https://wa.me/34910000000" target="_blank" rel="noopener">Reservas</a></li>
-  </ul>
+
+  <!-- Boton de hamburguesa: solo se ve en el movil y abre el panel -->
+  <button type="button" id="navbar-menu" class="navbar-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="navbar-enlaces">
+    <svg class="icono" aria-hidden="true"><use href="img/iconos.svg#menu"/></svg>
+  </button>
+
+  <!-- En ordenador este panel "desaparece" (display: contents) y sus dos hijos se colocan en el centro y a la derecha.
+       En el movil es el menu a pantalla completa. -->
+  <div id="navbar-enlaces" class="navbar-panel">
+    <!-- Zona central: las paginas y el boton de reservar -->
+    <ul class="navbar-enlaces">
+      <li><a href="index.html" class="navbar-enlace">Inicio</a></li>
+      <li><a href="conciertos.html" class="navbar-enlace">Conciertos</a></li>
+      <li class="navbar-reservar-item"><a href="https://wa.me/34910000000" target="_blank" rel="noopener" class="navbar-reservas">Reservar</a></li>
+    </ul>
+
+    <!-- Zona derecha: el tema. En el movil lleva delante la palabra "Tema" -->
+    <div class="navbar-acciones">
+      <span class="solo-movil fw-medio">Tema</span>
+    <!-- Tema: un boton con el icono del tema elegido; al pulsarlo se despliega el menu. Lo maneja js/preferencias.js -->
+    <div class="selector-tema">
+      <button type="button" class="selector-tema-boton" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-tema" aria-label="Cambiar tema">
+        <svg class="icono" aria-hidden="true"><use href="img/iconos.svg#pantalla"/></svg>
+      </button>
+      <div id="menu-tema" class="menu-tema" role="menu" aria-label="Tema de color">
+        <button type="button" role="menuitemradio" aria-checked="false" data-tema="claro"><svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#sol"/></svg>Claro</button>
+        <button type="button" role="menuitemradio" aria-checked="false" data-tema="oscuro"><svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#luna"/></svg>Oscuro</button>
+        <button type="button" role="menuitemradio" aria-checked="false" data-tema="sistema"><svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#pantalla"/></svg>Sistema</button>
+      </div>
+    </div>
+    </div>
+  </div>
 </nav>

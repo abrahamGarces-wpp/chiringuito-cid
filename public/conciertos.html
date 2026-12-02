@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <title>Conciertos | El CiD, Mojácar Playa</title>
+  <meta name="description" content="Agenda de conciertos en El CiD, Mojácar Playa: directos cada semana frente al mar.">
+
+  <!-- Preferencias guardadas (tema, contraste, letra): van antes que nada para que la pagina no parpadee -->
+  <script src="js/preferencias-inicio.js"></script>
+
+  <!-- Letras: Playfair Display para titulos y Poppins para el texto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap">
+
+  <!-- Swiper (carrusel): su CSS va antes del nuestro para que el nuestro pueda cambiarlo -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css" integrity="sha384-gAPqlBuTCdtVcYt9ocMOYWrnBZ4XSL6q+4eXqwNycOr4iFczhNKtnYhF3NEXJM51" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/estilos.css">
+
+  <!-- Librerias: Swiper para el carrusel, GSAP + ScrollTrigger para las animaciones al hacer scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js" integrity="sha384-2UI1PfnXFjVMQ7/ZDEF70CR943oH3v6uZrFQGGqJYlvhh4g6z6uVktxYbOlAczav" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous" defer></script>
+
+  <script src="js/preferencias.js" defer></script>
+  <script src="js/componentes.js" defer></script>
+  <script src="js/animaciones.js" defer></script>
+  <script src="js/seguro.js" defer></script>
+  <script src="js/publico.js" defer></script>
+</head>
+<body>
+
+  <a href="#contenido" class="saltar">Saltar al contenido</a>
+
+  <!-- Hueco para el componente navbar (components/navbar.html) -->
+  <header id="navbar" class="cabecera-publica"></header>
+
+  <main id="contenido">
+
+    <!-- Portada de la agenda -->
+    <section class="banner banner-conciertos py-l">
+      <div class="contenedor contenedor-l flex flex-col gap-s">
+        <p class="dato-foto antetitulo fs-xs hero-entrada">
+          <svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#musica"/></svg>
+          Agenda de verano
+        </p>
+        <h1 class="titulo-banner hero-entrada">Conciertos <em>junto al mar</em></h1>
+        <p class="entradilla sin-limite texto-banner hero-entrada">Un directo distinto cada semana en la terraza del CiD. Pide algo, busca sitio y deja que suene.</p>
+      </div>
+    </section>
+
+    <!-- Carrusel de conciertos destacados (Swiper): el JS pinta una diapositiva por cada uno -->
+    <section class="bg-oscuro c-sobre-oscuro py-l" aria-labelledby="titulo-destacados">
+      <div class="contenedor contenedor-l">
+        <div class="flex items-end justify-between gap-m mb-m columna-movil revelar">
+          <div>
+            <p class="antetitulo c-acento mb-xs">Destacados</p>
+            <h2 id="titulo-destacados" class="titulo-seccion">Los imprescindibles <em>del verano</em></h2>
+          </div>
+        </div>
+
+        <div class="relativo revelar">
+          <div class="swiper carrusel" aria-label="Conciertos destacados">
+            <div id="carrusel-destacados" class="swiper-wrapper"></div>
+            <div class="swiper-pagination"></div>
+          </div>
+          <button type="button" class="carrusel-boton carrusel-anterior" aria-label="Concierto anterior">
+            <svg class="icono" aria-hidden="true"><use href="img/iconos.svg#flecha"/></svg>
+          </button>
+          <button type="button" class="carrusel-boton carrusel-siguiente" aria-label="Concierto siguiente">
+            <svg class="icono" aria-hidden="true"><use href="img/iconos.svg#flecha"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proximos eventos: el JS pinta una tarjeta por cada concierto -->
+    <section id="proximos" class="bg-fondo py-l" aria-labelledby="titulo-proximos">
+      <div class="contenedor contenedor-l">
+        <div class="flex items-end justify-between gap-m mb-m columna-movil revelar">
+          <div>
+            <p class="antetitulo c-primario mb-xs">Agenda</p>
+            <h2 id="titulo-proximos" class="titulo-seccion">Próximos <em>conciertos</em></h2>
+          </div>
+          <div class="filtros-publicos" role="group" aria-label="Filtrar conciertos">
+            <button type="button" class="chip" data-filtro="todos" aria-pressed="true">Todos</button>
+            <button type="button" class="chip" data-filtro="gratis" aria-pressed="false">Entrada libre</button>
+            <button type="button" class="chip" data-filtro="destacados" aria-pressed="false">Destacados</button>
+          </div>
+        </div>
+
+        <!-- Mientras llegan los conciertos se ve la forma de las tarjetas (esqueleto), asi nada salta al cargar -->
+        <div id="lista-proximos" class="rejilla-conciertos" aria-live="polite" aria-busy="true">
+          <div class="esqueleto" aria-hidden="true"><div class="esqueleto-imagen"></div><div class="esqueleto-linea"></div><div class="esqueleto-linea"></div></div>
+          <div class="esqueleto" aria-hidden="true"><div class="esqueleto-imagen"></div><div class="esqueleto-linea"></div><div class="esqueleto-linea"></div></div>
+          <div class="esqueleto" aria-hidden="true"><div class="esqueleto-imagen"></div><div class="esqueleto-linea"></div><div class="esqueleto-linea"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Suscripcion a la agenda -->
+    <section class="bg-primario c-sobre-primario py-m">
+      <div class="contenedor contenedor-s centrado revelar">
+        <h2 class="titulo-bloque mb-xs">Que no se te escape <em>ninguno</em></h2>
+        <p class="mb-m">Déjanos tu correo y te avisamos cuando salga la agenda del mes.</p>
+        <form id="formulario-suscripcion" class="suscripcion flex gap-s mx-auto columna-movil" novalidate>
+          <label for="email-suscripcion" class="solo-lector">Correo electrónico</label>
+          <input type="email" id="email-suscripcion" placeholder="tu@correo.com" autocomplete="email" required>
+          <button type="submit" class="boton boton-acento">Avisadme</button>
+        </form>
+        <p id="aviso-suscripcion" class="fs-sm mt-s" role="status" hidden></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Hueco para el componente footer (components/footer.html) -->
+  <footer id="footer" class="footer py-m"></footer>
+
+</body>
+</html>

@@ -3,15 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <title>Chiringuito CID - Panel de conciertos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap">
   <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/seguro.js" defer></script>
   <script src="js/conciertos.js" defer></script>
 </head>
 <body>
 
   <!-- Cabecera: logo, titulo, boton para crear un concierto y sesion del admin -->
   <header class="cabecera">
-    <img src="img/logo.svg" alt="Chiringuito CID" class="cabecera-logo">
+    <span class="logo"><span class="logo-nombre">el CiD</span><span class="logo-lema">la buena vida</span></span>
     <h1>Panel de administración</h1>
     <button type="button" id="boton-nuevo" class="boton boton-principal">+ Nuevo concierto</button>
     <div class="sesion">
@@ -20,7 +25,7 @@
     </div>
   </header>
 
-  <main>
+  <main class="panel contenedor contenedor-l">
 
     <!-- Contadores: los numeros los rellena el JS -->
     <section class="contadores" aria-label="Resumen">

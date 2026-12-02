@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Icono de la pestana: cuadrado verde oliva con la C de El CiD y una ola -->
+  <rect width="64" height="64" rx="10" fill="#6b7a28"/>
+  <text x="32" y="41" text-anchor="middle" font-family="'Playfair Display', Georgia, 'Times New Roman', serif" font-size="38" font-weight="700" fill="#fffdf5">C</text>
+  <path d="M14 50c3 0 3-2.5 6-2.5s3 2.5 6 2.5 3-2.5 6-2.5 3 2.5 6 2.5 3-2.5 6-2.5 3 2.5 6 2.5" fill="none" stroke="#fffdf5" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

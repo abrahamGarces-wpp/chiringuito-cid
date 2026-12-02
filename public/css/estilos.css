@@ -1,1 +1,2116 @@
-/* Estilos de la carta del chiringuito. */
+/* Estilos del Chiringuito CID.
+   1. Paleta y temas: los colores de la casa y como cambian en modo oscuro y en alto contraste.
+   2. Base: lo que llevan todas las paginas.
+   3. Utilidades: clases cortas que hacen una sola cosa y se combinan en el HTML (Tailwind casero).
+   4. Componentes: piezas con varias reglas (navbar, botones, secciones, tarjetas, accesibilidad...).
+   Dos tipos de letra y nada mas: Playfair Display (titulos) y Poppins (texto).
+   Los tamanos van en rem para que el panel de accesibilidad pueda agrandar toda la letra a la vez. */
+
+
+/* ============ 1. Paleta y temas ============ */
+
+/* La paleta: cinco colores de la casa. No se usa ningun color fuera de aqui. */
+:root {
+  --verde: #6b7a28;
+  --verde-oscuro: #56621f;
+  --oliva-claro: #b3c25c;
+  --arena: #f5edd8;
+  --crema: #fffdf5;
+  --negro: #1c1c1c;
+  --gris: #4a4a3a;
+  --gris-claro: #e8e1cf;
+  --blanco: #ffffff;
+  --rojo: #a4281e;
+
+  /* Tokens: lo que usa la web. Cada tema cambia estos y no los de arriba. */
+  --c-fondo: var(--crema);
+  --c-superficie: var(--blanco);
+  --c-suave: var(--arena);
+  --c-texto: var(--negro);
+  --c-texto-suave: var(--gris);
+  --c-primario: var(--verde);
+  --c-primario-hover: var(--verde-oscuro);
+  --c-sobre-primario: var(--blanco);
+  --c-acento: var(--oliva-claro);
+  --c-borde: var(--gris-claro);
+  --c-hover: #e9eed3;
+  --c-oscuro: var(--negro);
+  --c-sobre-oscuro: var(--arena);
+  --c-sobre-oscuro-suave: #c9c2ad;
+  --sombra: 0 1px 2px rgba(28, 28, 28, 0.06), 0 8px 24px rgba(28, 28, 28, 0.08);
+
+  --playfair: 'Playfair Display', serif;
+  --sans: 'Poppins', sans-serif;
+
+  /* Curvas de movimiento: salida rapida y frenada para lo que entra, y una suave para lo que se mueve */
+  --curva-salida: cubic-bezier(0.23, 1, 0.32, 1);
+  --curva-suave: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --espacio-xs: 0.5rem;
+  --espacio-s: 1rem;
+  --espacio-m: 2rem;
+  --espacio-l: 4rem;
+  --espacio-xl: 6rem;
+  --alto-navbar: 76px;
+  --radio: 3px;
+  --radio-tarjeta: 3px;
+
+  color-scheme: light;
+}
+
+/* Modo oscuro: lo pone js/preferencias-inicio.js en <html data-tema="oscuro"> */
+:root[data-tema="oscuro"] {
+  --c-fondo: #141412;
+  --c-superficie: #1d1c19;
+  --c-suave: #24231e;
+  --c-texto: var(--arena);
+  --c-texto-suave: #c9c2ad;
+  --c-primario: #a9b85a;
+  --c-primario-hover: #bccb6d;
+  --c-sobre-primario: #141412;
+  --c-acento: var(--oliva-claro);
+  --c-borde: #34322b;
+  --c-hover: #2a3213;
+  --c-oscuro: #0d0d0c;
+  --sombra: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+/* Alto contraste: textos al maximo, bordes marcados y enlaces subrayados */
+:root[data-contraste="alto"] {
+  --c-texto: #000000;
+  --c-texto-suave: #000000;
+  --c-primario: #3c4710;
+  --c-primario-hover: #2a320a;
+  --c-borde: #000000;
+  --c-sobre-oscuro-suave: #ffffff;
+  --c-sobre-oscuro: #ffffff;
+}
+
+:root[data-contraste="alto"][data-tema="oscuro"] {
+  --c-fondo: #000000;
+  --c-superficie: #000000;
+  --c-suave: #000000;
+  --c-texto: #ffffff;
+  --c-texto-suave: #ffffff;
+  --c-primario: #d4e27a;
+  --c-primario-hover: #e6f19c;
+  --c-borde: #ffffff;
+}
+
+:root[data-contraste="alto"] main p a {
+  text-decoration: underline;
+}
+
+/* En alto contraste las fotos se oscurecen mas, para que el texto blanco se lea siempre */
+:root[data-contraste="alto"] .hero::before,
+:root[data-contraste="alto"] .banner::before,
+:root[data-contraste="alto"] .diapositiva::before {
+  background: rgba(0, 0, 0, 0.78);
+}
+
+:root[data-contraste="alto"] .dato-foto {
+  text-shadow: none;
+}
+
+/* Todos los controles con borde visible de 2px */
+:root[data-contraste="alto"] .boton,
+:root[data-contraste="alto"] .chip,
+:root[data-contraste="alto"] .tarjeta-evento,
+:root[data-contraste="alto"] .proximo,
+:root[data-contraste="alto"] .accesibilidad-panel {
+  border-width: 2px;
+  border-color: currentColor;
+}
+
+:root[data-contraste="alto"] .segmentado {
+  background: none;
+  padding: 0;
+  gap: 0.5rem;
+}
+
+:root[data-contraste="alto"] .segmentado button {
+  border: 2px solid var(--c-texto);
+}
+
+:root[data-contraste="alto"] .segmentado button[aria-pressed="true"] {
+  background-color: var(--c-texto);
+  color: var(--c-fondo);
+  box-shadow: none;
+}
+
+:root[data-contraste="alto"] .interruptor-pista {
+  outline: 2px solid var(--c-texto);
+  outline-offset: 1px;
+  background-color: var(--c-fondo);
+}
+
+/* El circulito del interruptor, del color del texto: se ve encendido o apagado sin depender del verde */
+:root[data-contraste="alto"] .interruptor-pista::after {
+  background-color: var(--c-texto);
+  box-shadow: none;
+}
+
+:root[data-contraste="alto"] .interruptor[aria-checked="true"] .interruptor-pista {
+  background-color: var(--c-texto);
+}
+
+:root[data-contraste="alto"] .interruptor[aria-checked="true"] .interruptor-pista::after {
+  background-color: var(--c-fondo);
+}
+
+/* Tamano de letra: toda la web esta en rem, asi que basta con cambiar el tamano de <html> */
+:root[data-letra="grande"]     { font-size: 112.5%; }
+:root[data-letra="muy-grande"] { font-size: 125%; }
+
+/* Lo que si es redondo: iconos sueltos, el boton de accesibilidad, interruptores y puntitos */
+.accesibilidad-boton,
+.rasgo-icono,
+.redes a,
+.footer-redes a,
+.interruptor-pista,
+.interruptor-pista::after,
+.carrusel .swiper-pagination-bullet {
+  border-radius: 999px !important;
+}
+
+/* Mientras cambia el tema, nada hace transicion: todo cambia a la vez, sin parpadeos */
+.cambiando-tema *,
+.cambiando-tema *::before,
+.cambiando-tema *::after {
+  transition: none !important;
+}
+
+
+/* ============ 2. Base ============ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow-x: hidden;
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--c-texto);
+  background-color: var(--c-fondo);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1, h2, h3 {
+  font-family: var(--playfair);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+em {
+  font-style: italic;
+}
+
+:focus-visible {
+  outline: 3px solid var(--c-acento);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Boton de solo icono (por ejemplo, cerrar): sin caja, con un fondo suave al pasar por encima */
+.boton-icono {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: var(--radio);
+  background: none;
+  color: var(--c-texto-suave);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .boton-icono:hover { background-color: var(--c-hover); color: var(--c-texto); }
+}
+
+/* Texto solo para lectores de pantalla */
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* Enlace para saltar al contenido con el teclado: aparece al pulsar Tab */
+.saltar {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 300;
+  padding: 0.75rem 1rem;
+  background-color: var(--c-oscuro);
+  color: var(--c-sobre-oscuro);
+  transform: translateY(-150%);
+}
+
+.saltar:focus {
+  transform: translateY(0);
+}
+
+/* Iconos del sprite: toman el color del texto */
+.icono {
+  width: 1.25em;
+  height: 1.25em;
+  flex-shrink: 0;
+}
+
+.icono-s { width: 1rem; height: 1rem; }
+.icono-l { width: 2rem; height: 2rem; }
+
+
+/* ============ 3. Utilidades ============ */
+
+/* Tipo de letra */
+.playfair { font-family: var(--playfair); }
+.sans     { font-family: var(--sans); }
+
+/* Fondos */
+.bg-fondo      { background-color: var(--c-fondo); }
+.bg-superficie { background-color: var(--c-superficie); }
+.bg-suave      { background-color: var(--c-suave); }
+.bg-primario   { background-color: var(--c-primario); }
+.bg-oscuro     { background-color: var(--c-oscuro); }
+
+/* Color del texto */
+.c-texto        { color: var(--c-texto); }
+.c-suave        { color: var(--c-texto-suave); }
+.c-primario     { color: var(--c-primario); }
+.c-acento       { color: var(--c-acento); }
+.c-sobre-oscuro { color: var(--c-sobre-oscuro); }
+.c-sobre-oscuro-suave { color: var(--c-sobre-oscuro-suave); }
+.c-sobre-primario { color: var(--c-sobre-primario); }
+
+/* Tamano de letra (en rem: crece con el panel de accesibilidad) */
+.fs-xs  { font-size: 0.8125rem; }
+.fs-sm  { font-size: 0.875rem; }
+.fs-md  { font-size: 1rem; }
+.fs-lg  { font-size: 1.125rem; }
+.fs-xl  { font-size: 1.375rem; }
+.fs-xxl { font-size: 1.75rem; }
+
+/* Titulos: crecen con la pantalla entre un minimo y un maximo */
+.titulo-hero    { font-size: clamp(3.5rem, 11vw, 8rem); line-height: 0.95; font-weight: 700; }
+.titulo-banner  { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+.titulo-seccion { font-size: clamp(2.125rem, 4.2vw, 3.25rem); }
+.titulo-bloque  { font-size: clamp(1.75rem, 3vw, 2.25rem); }
+
+/* Grosor */
+.fw-normal { font-weight: 400; }
+.fw-medio  { font-weight: 500; }
+.fw-bold   { font-weight: 700; }
+
+.cursiva   { font-style: italic; }
+.centrado  { text-align: center; }
+
+/* Antetitulo: la palabra pequena en mayusculas encima de un titulo */
+.antetitulo {
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Parrafo de entrada: un poco mas grande que el texto normal, con ancho de lectura comodo */
+.entradilla {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  max-width: 60ch;
+}
+
+/* Relleno de las secciones: arriba y abajo segun el tamano, y a los lados lo justo */
+.py-s  { padding: 3rem 1.25rem; }
+.py-m  { padding: 4.5rem 1.25rem; }
+.py-l  { padding: 6rem 1.25rem; }
+.py-xl { padding: 8rem 1.25rem; }
+
+/* Margenes */
+.mb-xs { margin-bottom: var(--espacio-xs); }
+.mb-s  { margin-bottom: var(--espacio-s); }
+.mb-m  { margin-bottom: var(--espacio-m); }
+.mt-xs { margin-top: var(--espacio-xs); }
+.mt-s  { margin-top: var(--espacio-s); }
+.mt-m  { margin-top: var(--espacio-m); }
+.mx-auto { margin-inline: auto; }
+
+/* Caja centrada con ancho maximo */
+.contenedor    { width: 100%; margin-inline: auto; }
+.contenedor-s  { max-width: 760px; }
+.contenedor-m  { max-width: 1040px; }
+.contenedor-l  { max-width: 1200px; }
+
+/* Flex y rejilla */
+.flex            { display: flex; }
+.flex-col        { flex-direction: column; }
+.flex-wrap       { flex-wrap: wrap; }
+.flex-1          { flex: 1; }
+.items-center    { align-items: center; }
+.items-end       { align-items: flex-end; }
+.justify-center  { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.fila-inversa    { flex-direction: row-reverse; }
+
+.gap-xs { gap: var(--espacio-xs); }
+.gap-s  { gap: var(--espacio-s); }
+.gap-m  { gap: var(--espacio-m); }
+.gap-l  { gap: 3rem; }
+.gap-xl { gap: 5rem; }
+
+.w-full     { width: 100%; }
+.h-full     { height: 100%; }
+.w-ajustado { width: fit-content; }
+.relativo   { position: relative; }
+
+/* Anchos de texto comodos de leer */
+.ancho-lectura { max-width: 60ch; }
+.ancho-corto   { max-width: 34ch; }
+.sin-limite    { max-width: none; }
+
+/* Solo se ve en el movil (en ordenador, oculto) */
+.solo-movil { display: none; }
+
+/* Frase grande de bienvenida */
+.frase-grande {
+  max-width: 34ch;
+  font-family: var(--playfair);
+  font-size: clamp(1.375rem, 2.6vw, 2rem);
+  line-height: 1.45;
+}
+
+
+/* ============ 4. Componentes ============ */
+
+/* ---------- Botones ----------
+   .boton es la base; el color lo pone una variante. Al pulsar se hunde un poco (sensacion de boton fisico). */
+
+.boton {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.75rem 1.75rem;
+  border: 1px solid var(--c-texto);
+  border-radius: var(--radio);
+  background-color: transparent;
+  color: var(--c-texto);
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: transform 160ms var(--curva-salida), background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.boton:active {
+  transform: scale(0.97);
+}
+
+.boton-principal {
+  border-color: var(--c-primario);
+  background-color: var(--c-primario);
+  color: var(--c-sobre-primario);
+}
+
+.boton-peligro {
+  border-color: var(--rojo);
+  color: var(--rojo);
+}
+
+/* Boton marco: borde verde oliva, fondo verde muy suave y texto verde (como la etiqueta del precio).
+   --marco es el verde que toca segun el fondo: claro sobre fotos y fondos oscuros, oscuro sobre crema. */
+.boton-marco,
+.boton-claro,
+.boton-acento,
+.boton-borde {
+  --marco: var(--c-primario);
+  border-color: var(--marco);
+  background-color: color-mix(in srgb, var(--marco) 12%, transparent);
+  color: var(--marco);
+}
+
+.boton-claro,
+.boton-acento {
+  --marco: var(--oliva-claro);
+  background-color: rgba(13, 13, 12, 0.45);
+}
+
+/* Al pasar el raton se rellena, sube un poco y echa sombra: como si ya lo fueras a pulsar.
+   Al pulsar (:active) baja y se hunde. Solo en ordenador. */
+@media (hover: hover) and (pointer: fine) {
+  .boton-principal,
+  .boton-marco,
+  .boton-claro,
+  .boton-acento,
+  .boton-borde {
+    transition: transform 220ms var(--curva-salida), box-shadow 220ms ease, background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+  }
+
+  .boton-principal:hover,
+  .boton-marco:hover,
+  .boton-claro:hover,
+  .boton-acento:hover,
+  .boton-borde:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .boton-principal:hover { background-color: var(--c-primario-hover); border-color: var(--c-primario-hover); }
+
+  .boton-marco:hover,
+  .boton-claro:hover,
+  .boton-acento:hover,
+  .boton-borde:hover {
+    background-color: var(--marco);
+    color: var(--negro);
+  }
+
+  .boton-borde:hover { color: var(--c-sobre-primario); }
+  .boton-peligro:hover { background-color: var(--rojo); color: var(--blanco); }
+  .boton .icono { transition: transform 200ms var(--curva-salida); }
+  .boton:hover .icono-flecha { transform: translateX(3px); }
+}
+
+.boton-principal:active,
+.boton-marco:active,
+.boton-claro:active,
+.boton-acento:active,
+.boton-borde:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: none;
+}
+
+
+/* ---------- Navbar ----------
+   Arriba del todo es transparente. El JS (componentes.js) le pone:
+   .con-fondo al bajar un poco y .oculta al bajar mas (se esconde hacia arriba y vuelve al subir). */
+
+.cabecera-publica {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--alto-navbar);
+  padding-inline: 1.25rem;
+  color: #ffffff;
+  transition: transform 400ms var(--curva-suave), background-color 300ms ease, color 300ms ease, box-shadow 300ms ease;
+}
+
+.cabecera-publica.con-fondo {
+  background-color: var(--c-fondo);
+  color: var(--c-texto);
+  box-shadow: 0 1px 0 var(--c-borde);
+}
+
+.cabecera-publica.oculta:not(:focus-within) {
+  transform: translateY(-100%);
+}
+
+/* Navbar en tres zonas: logo en la esquina izquierda, paginas en el centro exacto,
+   y reservar + tema en la esquina derecha. La rejilla 1fr auto 1fr hace que el centro quede centrado
+   aunque la izquierda y la derecha midan distinto. */
+.navbar {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding-inline: 0.75rem;
+}
+
+.navbar .logo {
+  justify-self: start;
+}
+
+.navbar-panel {
+  display: contents;
+}
+
+.navbar-acciones {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-self: end;
+}
+
+/* Logo de texto: nitido a cualquier tamano y cambia de color con el tema */
+.logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logo-nombre {
+  font-family: var(--playfair);
+  font-size: 1.625rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.logo-lema {
+  font-family: var(--playfair);
+  font-size: 0.75rem;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.navbar-enlaces {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.navbar-enlace {
+  position: relative;
+  padding-block: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Rayita debajo del enlace de la pagina actual */
+.navbar-enlace::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms var(--curva-salida);
+}
+
+.navbar-enlace.activo::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .navbar-enlace:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+.navbar-reservas {
+  --marco: var(--oliva-claro);
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid var(--marco);
+  border-radius: var(--radio);
+  background-color: rgba(13, 13, 12, 0.35);
+  color: var(--marco);
+  transition: transform 220ms var(--curva-salida), box-shadow 220ms ease, background-color 220ms ease, color 220ms ease;
+}
+
+.con-fondo .navbar-reservas {
+  --marco: var(--c-primario);
+  background-color: color-mix(in srgb, var(--marco) 12%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .navbar-reservas:hover {
+    background-color: var(--marco);
+    color: var(--negro);
+  }
+
+  .con-fondo .navbar-reservas:hover {
+    color: var(--c-sobre-primario);
+  }
+}
+
+/* Al pulsar: baja y se encoge un poco, como un boton fisico que se hunde */
+.navbar-reservas:active,
+.navbar-reservas:hover:active {
+  transform: translateY(1px) scale(0.95);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25) inset;
+  transition-duration: 80ms;
+}
+
+.navbar-reservas::after {
+  display: none;
+}
+
+/* Selector de tema: un boton con el icono del tema elegido, suelto en la esquina derecha.
+   Al pulsarlo se despliega un menu pequeno que nace del propio boton (crece desde su esquina). */
+.selector-tema {
+  position: relative;
+}
+
+.selector-tema-boton {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: var(--radio);
+  background: none;
+  color: inherit;
+  transition: background-color 200ms ease, transform 160ms var(--curva-salida);
+}
+
+.selector-tema-boton:active {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .selector-tema-boton:hover { background-color: rgba(127, 127, 127, 0.18); }
+}
+
+.menu-tema {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  min-width: 170px;
+  padding: 0.375rem;
+  border: 1px solid var(--c-borde);
+  border-radius: var(--radio-tarjeta);
+  background-color: var(--c-superficie);
+  color: var(--c-texto);
+  box-shadow: var(--sombra);
+  transform-origin: top right;
+  transition: opacity 180ms var(--curva-salida), transform 180ms var(--curva-salida), visibility 180ms;
+}
+
+.menu-tema:not(.abierto) {
+  opacity: 0;
+  transform: scale(0.97) translateY(-4px);
+  visibility: hidden;
+}
+
+.menu-tema button {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 0.75rem;
+  border: none;
+  border-radius: var(--radio);
+  background: none;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-align: left;
+  transition: background-color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .menu-tema button:hover { background-color: var(--c-hover); }
+}
+
+/* La opcion elegida: en verde y con un punto al final */
+.menu-tema button[aria-checked="true"] {
+  color: var(--c-primario);
+}
+
+.menu-tema button[aria-checked="true"]::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin-left: auto;
+  border-radius: 999px;
+  background-color: currentColor;
+}
+
+.navbar-menu {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: none;
+  place-items: center;
+}
+
+
+/* ---------- Portada (hero) ---------- */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  padding: calc(var(--alto-navbar) + 2rem) 1.25rem 3.5rem;
+  color: #ffffff;
+  background: url('../img/portada.webp') center / cover;
+}
+
+/* Degradado: oscuro abajo, donde va el texto, y transparente arriba para lucir la foto */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(13, 13, 12, 0.85) 0%, rgba(13, 13, 12, 0.35) 55%, rgba(13, 13, 12, 0.15) 100%);
+}
+
+.hero-contenido {
+  position: relative;
+  z-index: 1;
+}
+
+/* Dato informativo sobre la foto (la ubicacion): texto con sombra suave, sin forma de boton */
+.dato-foto {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #ffffff;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
+}
+
+.lema-hero {
+  font-family: var(--playfair);
+  font-style: italic;
+  font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+}
+
+/* Tarjeta del proximo concierto, abajo a la derecha de la portada */
+.proximo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 360px;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--radio-tarjeta);
+  background-color: rgba(255, 255, 255, 0.1);
+  /* Efecto cristal: desenfoca lo que hay detras. Solo en esta tarjeta, para no cargar los moviles lentos */
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 10px 30px rgba(0, 0, 0, 0.25);
+  color: #ffffff;
+  transition: transform 200ms var(--curva-salida), background-color 200ms ease;
+}
+
+.proximo:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .proximo:hover { background-color: rgba(255, 255, 255, 0.18); }
+}
+
+.proximo-fecha {
+  display: grid;
+  place-items: center;
+  min-width: 56px;
+  padding: 0.5rem;
+  border-radius: var(--radio);
+  background-color: var(--c-primario);
+  color: var(--c-sobre-primario);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ---------- Franja de cuatro rasgos ---------- */
+
+.rasgos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.rasgo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.rasgo-icono {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radio);
+}
+
+
+/* ---------- Bloques de foto + texto ---------- */
+
+.bloque-foto {
+  position: relative;
+  flex: 1;
+  width: 100%;
+}
+
+.bloque-texto {
+  flex: 1;
+}
+
+.foto {
+  overflow: hidden;
+  border-radius: var(--radio-tarjeta);
+  background-color: var(--c-suave);
+}
+
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.foto-vertical   { aspect-ratio: 4 / 5; }
+.foto-horizontal { aspect-ratio: 4 / 3; }
+
+/* La foto pequena de la paella: pegada encima de la grande como en un collage (marco blanco y un pelin girada) */
+.foto-encima {
+  position: absolute;
+  z-index: 1;
+  top: -2rem;
+  right: -1.5rem;
+  width: 36%;
+  aspect-ratio: 3 / 4;
+  padding: 6px;
+  border-radius: 2px;
+  background-color: #ffffff;
+  box-shadow: 0 12px 30px rgba(28, 28, 28, 0.25);
+  rotate: 3deg;
+}
+
+.foto-encima img {
+  border-radius: 1px;
+}
+
+/* Las fotos con parallax son un 15% mas altas que su caja: ese sobrante es lo que GSAP desplaza */
+.parallax {
+  height: 115% !important;
+}
+
+.cifras {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(245, 237, 216, 0.2);
+}
+
+.cifra {
+  display: block;
+  font-family: var(--playfair);
+  font-size: 2.25rem;
+  line-height: 1.1;
+  color: var(--c-acento);
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ---------- Banners con foto de fondo ---------- */
+
+.banner {
+  position: relative;
+  color: #ffffff;
+  background-position: center;
+  background-size: cover;
+}
+
+.banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(13, 13, 12, 0.55), rgba(13, 13, 12, 0.75));
+}
+
+.banner > * {
+  position: relative;
+}
+
+.banner-musica     { background-image: url('../img/banner-musica.webp'); }
+.banner-conciertos { background-image: url('../img/banner-conciertos.webp'); min-height: 78svh; display: flex; align-items: flex-end; }
+
+.texto-banner {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+
+/* ---------- Carrusel de destacados (Swiper) ---------- */
+
+.carrusel {
+  width: 100%;
+  border-radius: var(--radio-tarjeta);
+  overflow: hidden;
+}
+
+.diapositiva {
+  position: relative;
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 3rem 6rem 4.5rem;
+  background-color: var(--c-oscuro);
+  background-position: center;
+  background-size: cover;
+}
+
+.diapositiva::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(13, 13, 12, 0.92) 0%, rgba(13, 13, 12, 0.55) 45%, rgba(13, 13, 12, 0.1) 100%);
+}
+
+.diapositiva-texto {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  color: #ffffff;
+}
+
+/* Etiquetas pequenas: estilo, destacado, precio */
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.3125rem 0.75rem;
+  border-radius: var(--radio);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.etiqueta-acento   { background-color: var(--c-acento); color: var(--negro); }
+
+/* Precio: recuadro con borde verde oliva y un fondo oscuro translucido; se lee sobre cualquier foto */
+.etiqueta-precio {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--oliva-claro);
+  border-radius: var(--radio);
+  background-color: rgba(13, 13, 12, 0.62);
+  color: var(--oliva-claro);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+.etiqueta-primario { background-color: var(--c-primario); color: var(--c-sobre-primario); }
+.etiqueta-cristal  { background-color: rgba(13, 13, 12, 0.6); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.25); }
+
+/* Flechas y puntitos del carrusel */
+.carrusel-boton {
+  position: absolute;
+  top: 50%;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radio);
+  background-color: rgba(13, 13, 12, 0.5);
+  color: #ffffff;
+  transform: translateY(-50%);
+  transition: background-color 200ms ease, transform 160ms var(--curva-salida);
+}
+
+.carrusel-boton:active { transform: translateY(-50%) scale(0.94); }
+.carrusel-anterior { left: 1rem; }
+.carrusel-anterior .icono { transform: rotate(180deg); }
+.carrusel-siguiente { right: 1rem; }
+
+@media (hover: hover) and (pointer: fine) {
+  .carrusel-boton:hover { background-color: var(--c-primario); border-color: var(--c-primario); }
+}
+
+.carrusel .swiper-pagination {
+  bottom: 1.5rem !important;
+}
+
+.carrusel .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background-color: #ffffff;
+  opacity: 0.5;
+  transition: width 250ms var(--curva-salida), opacity 200ms ease;
+}
+
+/* El puntito activo se alarga: se ve donde estas sin depender solo del color */
+.carrusel .swiper-pagination-bullet-active {
+  width: 24px;
+  border-radius: var(--radio);
+  background-color: var(--c-acento);
+  opacity: 1;
+}
+
+.sin-destacados {
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+
+/* ---------- Filtros y tarjetas de conciertos ---------- */
+
+.filtros-publicos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  min-height: 40px;
+  padding: 0.5rem 1.125rem;
+  border: 1px solid var(--c-borde);
+  border-radius: var(--radio);
+  background-color: var(--c-superficie);
+  color: var(--c-texto);
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 160ms var(--curva-salida);
+}
+
+.chip:active {
+  transform: scale(0.97);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--c-primario);
+  background-color: var(--c-primario);
+  color: var(--c-sobre-primario);
+}
+
+.rejilla-conciertos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.tarjeta-evento {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--c-borde);
+  border-radius: var(--radio-tarjeta);
+  background-color: var(--c-superficie);
+  transition: transform 300ms var(--curva-salida), box-shadow 300ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tarjeta-evento:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra);
+  }
+
+  .tarjeta-evento:hover .tarjeta-evento-imagen img {
+    transform: scale(1.04);
+  }
+}
+
+/* Tarjeta a la que se llega desde "Proximo concierto": un borde de color que se apaga solo */
+.tarjeta-evento.resaltada {
+  outline: 3px solid var(--c-primario);
+  outline-offset: 4px;
+}
+
+.tarjeta-evento {
+  transition: transform 300ms var(--curva-salida), box-shadow 300ms ease, outline-color 600ms ease;
+}
+
+.tarjeta-evento-imagen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--c-suave);
+}
+
+.tarjeta-evento-imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms var(--curva-salida);
+}
+
+.tarjeta-evento-insignias {
+  position: absolute;
+  z-index: 1;
+  top: 0.875rem;
+  left: 0.875rem;
+  right: 0.875rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+/* Estilo musical sobre la foto: mismo recuadro que el precio, pero en blanco */
+.etiqueta-estilo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: var(--radio);
+  background-color: rgba(13, 13, 12, 0.62);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Las dos etiquetas en una sola linea: el precio nunca se parte y el estilo, si es muy largo, acaba en "..." */
+.etiqueta-estilo,
+.etiqueta-precio {
+  white-space: nowrap;
+}
+
+.etiqueta-estilo {
+  display: inline-block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.etiqueta-estilo .icono {
+  margin-right: 0.3rem;
+  vertical-align: -0.2em;
+}
+
+.etiqueta-precio {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* Estilo musical en la tarjeta: con su icono, como la fecha y la hora, pero un poco mas grande */
+.estilo-musical {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.estilo-musical .icono {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.estilo-musical span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* La estrella de los destacados: el unico amarillo de la web, para que salte a la vista */
+.estrella {
+  color: #e8b923;
+}
+
+.tarjeta-evento-texto {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem 1.375rem 1.375rem;
+}
+
+.dato {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.capitalizar::first-letter {
+  text-transform: uppercase;
+}
+
+.tarjeta-evento-pie {
+  min-height: 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--c-borde);
+}
+
+.redes {
+  display: flex;
+  gap: 0.25rem;
+  min-height: 36px;
+}
+
+/* Titulo y descripcion con un numero fijo de lineas: todas las tarjetas de una fila quedan iguales */
+.tarjeta-evento h3 {
+  font-size: 1.5rem;
+  min-height: 2.4em;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tarjeta-evento .descripcion {
+  min-height: 4.8em;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.fecha-y-hora {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.redes a {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radio);
+  color: var(--c-texto-suave);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .redes a:hover { background-color: var(--c-suave); color: var(--c-primario); }
+}
+
+.enlace-reservar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--c-primario);
+}
+
+/* Esqueleto: la forma de las tarjetas mientras llegan los conciertos (asi nada salta al cargar) */
+.esqueleto {
+  border-radius: var(--radio-tarjeta);
+  border: 1px solid var(--c-borde);
+  background-color: var(--c-superficie);
+  overflow: hidden;
+}
+
+.esqueleto-imagen,
+.esqueleto-linea {
+  background: linear-gradient(90deg, var(--c-suave) 0%, var(--c-borde) 50%, var(--c-suave) 100%);
+  background-size: 200% 100%;
+  animation: brillo 1.4s linear infinite;
+}
+
+.esqueleto-imagen { aspect-ratio: 16 / 10; }
+.esqueleto-linea  { height: 0.875rem; margin: 1rem 1.375rem 0; border-radius: 6px; }
+.esqueleto-linea:last-child { width: 55%; margin-bottom: 1.5rem; }
+
+@keyframes brillo {
+  from { background-position: 100% 0; }
+  to   { background-position: -100% 0; }
+}
+
+.vacio {
+  grid-column: 1 / -1;
+  padding: 3rem 1rem;
+  border: 1px dashed var(--c-borde);
+  border-radius: var(--radio-tarjeta);
+  text-align: center;
+}
+
+
+/* ---------- Suscripcion ---------- */
+
+.suscripcion {
+  max-width: 520px;
+}
+
+.suscripcion input {
+  flex: 1;
+  min-height: 52px;
+  padding: 0 1.25rem;
+  border: none;
+  border-radius: var(--radio);
+  background-color: #ffffff;
+  color: var(--negro);
+}
+
+
+/* ---------- Footer ---------- */
+
+.footer {
+  background-color: var(--c-oscuro);
+  color: var(--c-sobre-oscuro-suave);
+}
+
+.footer-columnas {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 3rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(245, 237, 216, 0.15);
+}
+
+.footer-titulo {
+  margin-bottom: 0.75rem;
+  color: var(--c-acento);
+}
+
+.footer a {
+  transition: color 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer a:hover { color: var(--c-sobre-oscuro); }
+}
+
+.footer-redes a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(245, 237, 216, 0.25);
+  border-radius: var(--radio);
+}
+
+
+/* ---------- Panel de accesibilidad ---------- */
+
+.accesibilidad-boton {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 150;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: none;
+  border-radius: var(--radio);
+  background-color: var(--c-primario);
+  color: var(--c-sobre-primario);
+  box-shadow: var(--sombra);
+  transition: transform 160ms var(--curva-salida);
+}
+
+.accesibilidad-boton:active {
+  transform: scale(0.94);
+}
+
+.accesibilidad-boton .icono {
+  width: 1.625rem;
+  height: 1.625rem;
+}
+
+/* El panel crece desde el boton (abajo a la derecha), un pelin, y se funde: no "explota" */
+.accesibilidad-panel {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 5.5rem;
+  z-index: 150;
+  width: min(340px, calc(100vw - 2.5rem));
+  padding: 1.5rem;
+  border: 1px solid var(--c-borde);
+  border-radius: var(--radio-tarjeta);
+  background-color: var(--c-superficie);
+  color: var(--c-texto);
+  box-shadow: var(--sombra);
+  transform-origin: bottom right;
+  transition: opacity 200ms var(--curva-salida), transform 200ms var(--curva-salida), visibility 200ms;
+}
+
+.accesibilidad-panel:not(.abierto) {
+  opacity: 0;
+  transform: scale(0.97) translateY(6px);
+  visibility: hidden;
+}
+
+.panel-grupo + .panel-grupo {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--c-borde);
+}
+
+.segmentado {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.375rem;
+  padding: 0.25rem;
+  border-radius: var(--radio);
+  background-color: var(--c-hover);
+}
+
+.segmentado button {
+  min-height: 44px;
+  border: none;
+  border-radius: var(--radio);
+  background: none;
+  font-weight: 700;
+  transition: background-color 200ms ease;
+}
+
+.segmentado button[aria-pressed="true"] {
+  background-color: var(--c-superficie);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+/* Interruptor (switch) */
+.interruptor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-height: 44px;
+  border: none;
+  background: none;
+  font-weight: 700;
+  text-align: left;
+}
+
+.interruptor-pista {
+  position: relative;
+  flex-shrink: 0;
+  width: 46px;
+  height: 28px;
+  border-radius: var(--radio);
+  background-color: var(--c-borde);
+  transition: background-color 200ms ease;
+}
+
+.interruptor-pista::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radio);
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 200ms var(--curva-salida);
+}
+
+.interruptor[aria-checked="true"] .interruptor-pista {
+  background-color: var(--c-primario);
+}
+
+.interruptor[aria-checked="true"] .interruptor-pista::after {
+  transform: translateX(18px);
+}
+
+.enlace-restablecer {
+  margin-top: 1.25rem;
+  border: none;
+  background: none;
+  color: var(--c-primario);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Si la persona pide pausar animaciones desde el panel, se paran tambien las de CSS */
+:root[data-movimiento="reducido"] *,
+:root[data-movimiento="reducido"] *::before,
+:root[data-movimiento="reducido"] *::after {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+}
+
+
+
+/* ---------- Formularios (login y panel) ---------- */
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.formulario label,
+.formulario legend {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.formulario input,
+.formulario textarea,
+.formulario select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--gris-claro);
+  background-color: var(--blanco);
+}
+
+.formulario input:focus,
+.formulario textarea:focus,
+.formulario select:focus {
+  outline: 2px solid var(--verde);
+  outline-offset: -1px;
+}
+
+.formulario fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--espacio-s);
+  border: 1px solid var(--gris-claro);
+}
+
+.formulario .boton {
+  margin-top: var(--espacio-s);
+}
+
+.formulario-fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espacio-s);
+}
+
+.formulario-check {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-xs);
+}
+
+.formulario-check input {
+  width: auto;
+}
+
+.formulario-check label {
+  margin-top: 0;
+}
+
+.formulario-botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--espacio-s);
+  margin-top: var(--espacio-s);
+}
+
+/* Campo con error: borde rojo y el mensaje debajo */
+.formulario .campo-error {
+  border-color: var(--rojo);
+}
+
+.campo-error-mensaje {
+  min-height: 1em;
+  font-size: 13px;
+  color: var(--rojo);
+}
+
+.contador-descripcion {
+  align-self: flex-end;
+  font-size: 12px;
+  color: var(--gris);
+}
+
+.vista-previa {
+  max-height: 160px;
+  object-fit: cover;
+}
+
+
+/* ---------- Login ---------- */
+
+.login {
+  max-width: 400px;
+  min-height: 100vh;
+  margin-inline: auto;
+  padding: var(--espacio-m) var(--espacio-s);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--espacio-s);
+  text-align: center;
+}
+
+.login .formulario {
+  text-align: left;
+}
+
+.login-logo {
+  height: 64px;
+  margin-inline: auto;
+}
+
+.login-aviso {
+  padding: 10px;
+  background-color: var(--arena);
+  border-left: 4px solid var(--c-acento);
+}
+
+.login-volver {
+  color: var(--verde);
+  text-decoration: underline;
+}
+
+
+/* ---------- Panel de administracion ---------- */
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-s);
+  padding: var(--espacio-s);
+  background-color: var(--negro);
+  color: var(--blanco);
+}
+
+.cabecera-logo {
+  height: 40px;
+}
+
+.cabecera h1 {
+  flex: 1;
+  font-size: 24px;
+}
+
+.cabecera .boton {
+  border-color: var(--blanco);
+  color: var(--blanco);
+}
+
+.cabecera .boton-principal {
+  border-color: var(--verde);
+}
+
+.sesion {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-s);
+}
+
+.panel {
+  padding: var(--espacio-m) var(--espacio-s);
+}
+
+.contadores {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espacio-s);
+}
+
+.contador {
+  padding: var(--espacio-s);
+  background-color: var(--blanco);
+  border-top: 4px solid var(--verde);
+}
+
+.contador-titulo {
+  font-size: 14px;
+  color: var(--gris);
+  text-transform: uppercase;
+}
+
+.contador-numero {
+  font-family: var(--playfair);
+  font-size: 36px;
+}
+
+.herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-s);
+  margin-block: var(--espacio-m);
+}
+
+.herramientas input,
+.herramientas select {
+  padding: 10px 12px;
+  border: 1px solid var(--gris-claro);
+  background-color: var(--blanco);
+}
+
+.herramientas input {
+  flex: 1;
+  min-width: 220px;
+}
+
+.filtros {
+  display: flex;
+}
+
+.filtro {
+  padding: 10px 16px;
+  border: 1px solid var(--gris-claro);
+  background-color: var(--blanco);
+  cursor: pointer;
+}
+
+.filtro-activo {
+  background-color: var(--verde);
+  border-color: var(--verde);
+  color: var(--blanco);
+}
+
+.lista-conciertos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--espacio-s);
+}
+
+.tarjeta-concierto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 20px;
+  background-color: var(--blanco);
+  border: 1px solid var(--gris-claro);
+}
+
+.tarjeta-concierto h3 {
+  font-size: 22px;
+}
+
+.tarjeta-concierto-destacado,
+.tarjeta-concierto-estilo {
+  padding: 2px 8px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.tarjeta-concierto-destacado {
+  background-color: var(--verde);
+  color: var(--blanco);
+}
+
+.tarjeta-concierto-estilo {
+  background-color: var(--c-acento);
+}
+
+.tarjeta-concierto-descripcion {
+  color: var(--gris);
+  font-size: 14px;
+}
+
+.tarjeta-concierto .boton {
+  padding: 6px 14px;
+  font-size: 12px;
+}
+
+/* Los botones van al fondo de la tarjeta, alineados aunque el texto de arriba mida distinto */
+.tarjeta-concierto > .flex:last-child {
+  margin-top: auto;
+}
+
+/* Ventanas emergentes */
+.dialogo {
+  width: min(600px, calc(100% - 32px));
+  max-height: 90vh;
+  margin: auto;
+  padding: var(--espacio-m);
+  border: none;
+  background-color: var(--crema);
+}
+
+.dialogo::backdrop {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.dialogo h2 {
+  margin-bottom: var(--espacio-s);
+}
+
+.alerta-error {
+  border-top: 4px solid var(--rojo);
+}
+
+.alerta-exito {
+  border-top: 4px solid var(--verde);
+}
+
+.alerta-enlace {
+  margin-top: var(--espacio-s);
+  border: none;
+  background: none;
+  color: var(--verde);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Avisos de exito: salen arriba a la derecha y se van solos */
+.avisos {
+  position: fixed;
+  top: var(--espacio-s);
+  right: var(--espacio-s);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-xs);
+}
+
+.aviso {
+  padding: 12px 20px;
+  background-color: var(--verde);
+  color: var(--blanco);
+  transition: opacity 0.4s, transform 0.4s;
+}
+
+.aviso-saliendo {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+
+
+
+/* ============ Tablet y movil ============ */
+
+@media (max-width: 1023px) {
+  .rejilla-conciertos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-columnas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  /* Navbar del movil: hamburguesa y menu a pantalla completa */
+  .navbar-menu {
+    display: grid;
+    position: relative;
+    z-index: 102;
+  }
+
+  .navbar-menu[aria-expanded="true"] {
+    color: var(--c-texto);
+  }
+
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    padding-inline: 0;
+  }
+
+  /* Menu del movil: lista de paginas arriba, el boton de reservar ancho y el tema abajo */
+  .navbar-panel {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: 0;
+    z-index: 101;
+    padding: 5.5rem 1.5rem 2rem;
+    background-color: var(--c-fondo);
+    color: var(--c-texto);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 250ms var(--curva-salida), transform 250ms var(--curva-salida), visibility 250ms;
+  }
+
+  .navbar-panel.abierto {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .navbar-enlaces {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .navbar-enlaces li {
+    border-bottom: 1px solid var(--c-borde);
+  }
+
+  .navbar-enlace {
+    display: block;
+    padding: 1.125rem 0;
+    font-family: var(--playfair);
+    font-size: 1.75rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .navbar-enlace::after {
+    display: none;
+  }
+
+  .navbar-enlace.activo {
+    color: var(--c-primario);
+  }
+
+  .navbar-reservar-item {
+    border-bottom: none !important;
+    margin-top: 1.5rem;
+  }
+
+  .navbar-reservas {
+    --marco: var(--c-primario);
+    display: block;
+    padding: 1rem;
+    background-color: var(--c-primario);
+    color: var(--c-sobre-primario);
+    font-size: 0.9375rem;
+    text-align: center;
+  }
+
+  .navbar-acciones {
+    justify-content: space-between;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--c-borde);
+  }
+
+  .solo-movil {
+    display: inline;
+  }
+
+  /* Con el menu abierto, el boton de accesibilidad se aparta para no tapar nada */
+  .menu-abierto .accesibilidad-boton {
+    display: none;
+  }
+
+
+}
+
+@media (max-width: 767px) {
+  .oculto-movil {
+    display: none !important;
+  }
+
+  /* Lo que va en fila pasa a ir en columna */
+  .columna-movil {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .py-l  { padding: 4.5rem 1.25rem; }
+  .py-xl { padding: 6rem 1.25rem; }
+
+  .hero {
+    background-image: url('../img/portada-movil.webp');
+  }
+
+  .hero .boton {
+    width: 100%;
+  }
+
+  .proximo {
+    max-width: none;
+  }
+
+  /* Rasgos en el movil: rejilla de 2 x 2, sin carrusel; los cuatro se ven a la vez */
+  .rasgos {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem 1rem;
+  }
+
+  .foto-encima {
+    right: -0.5rem;
+    bottom: -1.5rem;
+    width: 34%;
+  }
+
+  .cifras {
+    gap: 1rem;
+  }
+
+  .cifra {
+    font-size: 1.75rem;
+  }
+
+  .diapositiva {
+    min-height: 520px;
+    padding: 2rem 1.5rem 3.5rem;
+  }
+
+  .carrusel-boton {
+    display: none;
+  }
+
+  .footer-columnas {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .formulario-fila,
+  .contadores {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .rejilla-conciertos {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Si el sistema pide reducir movimiento: sin animaciones de CSS ni brillos */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
