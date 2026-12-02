@@ -1,0 +1,221 @@
+/* Pagina de inicio: portada, franja de rasgos, bloques de foto + texto y banners. */
+
+/* ---------- Portada (hero) ---------- */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  padding: calc(var(--alto-navbar) + 2rem) 1.25rem 3.5rem;
+  color: #ffffff;
+  background: url('../img/portada.webp') center / cover;
+}
+
+/* Degradado: oscuro abajo, donde va el texto, y transparente arriba para lucir la foto */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(13, 13, 12, 0.85) 0%,
+    rgba(13, 13, 12, 0.35) 55%,
+    rgba(13, 13, 12, 0.15) 100%
+  );
+}
+
+.hero-contenido {
+  position: relative;
+  z-index: 1;
+}
+
+/* Dato informativo sobre la foto (la ubicacion): texto con sombra suave, sin forma de boton */
+.dato-foto {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #ffffff;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
+}
+
+.lema-hero {
+  font-family: var(--playfair);
+  font-style: italic;
+  font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+}
+
+/* Tarjeta del proximo concierto, abajo a la derecha de la portada */
+.proximo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 360px;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--radio-tarjeta);
+  background-color: rgba(255, 255, 255, 0.1);
+  /* Efecto cristal: desenfoca lo que hay detras. Solo en esta tarjeta, para no cargar los moviles lentos */
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 10px 30px rgba(0, 0, 0, 0.25);
+  color: #ffffff;
+  transition:
+    transform 200ms var(--curva-salida),
+    background-color 200ms ease;
+}
+
+.proximo:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .proximo:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+  }
+}
+
+.proximo-fecha {
+  display: grid;
+  place-items: center;
+  min-width: 56px;
+  padding: 0.5rem;
+  border-radius: var(--radio);
+  background-color: var(--c-primario);
+  color: var(--c-sobre-primario);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Franja de cuatro rasgos ---------- */
+
+.rasgos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.rasgo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.rasgo-icono {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radio);
+}
+
+/* ---------- Bloques de foto + texto ---------- */
+
+.bloque-foto {
+  position: relative;
+  flex: 1;
+  width: 100%;
+}
+
+.bloque-texto {
+  flex: 1;
+}
+
+.foto {
+  overflow: hidden;
+  border-radius: var(--radio-tarjeta);
+  background-color: var(--c-suave);
+}
+
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.foto-vertical {
+  aspect-ratio: 4 / 5;
+}
+.foto-horizontal {
+  aspect-ratio: 4 / 3;
+}
+
+/* La foto pequena de la paella: pegada encima de la grande como en un collage (marco blanco y un pelin girada) */
+.foto-encima {
+  position: absolute;
+  z-index: 1;
+  top: -2rem;
+  right: -1.5rem;
+  width: 36%;
+  aspect-ratio: 3 / 4;
+  padding: 6px;
+  border-radius: 2px;
+  background-color: #ffffff;
+  box-shadow: 0 12px 30px rgba(28, 28, 28, 0.25);
+  rotate: 3deg;
+}
+
+.foto-encima img {
+  border-radius: 1px;
+}
+
+/* Las fotos con parallax son un 15% mas altas que su caja: ese sobrante es lo que GSAP desplaza */
+.parallax {
+  height: 115% !important;
+}
+
+.cifras {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(245, 237, 216, 0.2);
+}
+
+.cifra {
+  display: block;
+  font-family: var(--playfair);
+  font-size: 2.25rem;
+  line-height: 1.1;
+  color: var(--c-acento);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Banners con foto de fondo ---------- */
+
+.banner {
+  position: relative;
+  color: #ffffff;
+  background-position: center;
+  background-size: cover;
+}
+
+.banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(13, 13, 12, 0.55), rgba(13, 13, 12, 0.75));
+}
+
+.banner > * {
+  position: relative;
+}
+
+.banner-musica {
+  background-image: url('../img/banner-musica.webp');
+}
+.banner-conciertos {
+  background-image: url('../img/banner-conciertos.webp');
+  min-height: 78svh;
+  display: flex;
+  align-items: flex-end;
+}
+
+.texto-banner {
+  color: rgba(255, 255, 255, 0.86);
+}

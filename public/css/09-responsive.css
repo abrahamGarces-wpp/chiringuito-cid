@@ -1,0 +1,210 @@
+/* Tablet y movil: los cambios por tamano de pantalla de todas las piezas. Va el ultimo para mandar sobre lo anterior. */
+
+/* ============ Tablet y movil ============ */
+
+@media (max-width: 1023px) {
+  .rejilla-conciertos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-columnas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  /* Navbar del movil: hamburguesa y menu a pantalla completa */
+  .navbar-menu {
+    display: grid;
+    position: relative;
+    z-index: 102;
+  }
+
+  .navbar-menu[aria-expanded='true'] {
+    color: var(--c-texto);
+  }
+
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    padding-inline: 0;
+  }
+
+  /* Menu del movil: lista de paginas arriba, el boton de reservar ancho y el tema abajo */
+  .navbar-panel {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: 0;
+    z-index: 101;
+    padding: 5.5rem 1.5rem 2rem;
+    background-color: var(--c-fondo);
+    color: var(--c-texto);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition:
+      opacity 250ms var(--curva-salida),
+      transform 250ms var(--curva-salida),
+      visibility 250ms;
+  }
+
+  .navbar-panel.abierto {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .navbar-enlaces {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .navbar-enlaces li {
+    border-bottom: 1px solid var(--c-borde);
+  }
+
+  .navbar-enlace {
+    display: block;
+    padding: 1.125rem 0;
+    font-family: var(--playfair);
+    font-size: 1.75rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .navbar-enlace::after {
+    display: none;
+  }
+
+  .navbar-enlace.activo {
+    color: var(--c-primario);
+  }
+
+  .navbar-reservar-item {
+    border-bottom: none !important;
+    margin-top: 1.5rem;
+  }
+
+  .navbar-reservas {
+    --marco: var(--c-primario);
+    display: block;
+    padding: 1rem;
+    background-color: var(--c-primario);
+    color: var(--c-sobre-primario);
+    font-size: 0.9375rem;
+    text-align: center;
+  }
+
+  /* Movil: idioma y tema, cada uno en su fila con el nombre a la izquierda y el boton a la derecha */
+  .navbar-acciones {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--c-borde);
+  }
+
+  .navbar-ajuste {
+    justify-content: space-between;
+  }
+
+  .solo-movil {
+    display: inline;
+  }
+
+  /* Con el menu abierto, el boton de accesibilidad se aparta para no tapar nada */
+  .menu-abierto .accesibilidad-boton {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .oculto-movil {
+    display: none !important;
+  }
+
+  /* Lo que va en fila pasa a ir en columna */
+  .columna-movil {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .py-l {
+    padding: 4.5rem 1.25rem;
+  }
+  .py-xl {
+    padding: 6rem 1.25rem;
+  }
+
+  .hero {
+    background-image: url('../img/portada-movil.webp');
+  }
+
+  .hero .boton {
+    width: 100%;
+  }
+
+  .proximo {
+    max-width: none;
+  }
+
+  /* Rasgos en el movil: rejilla de 2 x 2, sin carrusel; los cuatro se ven a la vez */
+  .rasgos {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem 1rem;
+  }
+
+  .foto-encima {
+    right: -0.5rem;
+    bottom: -1.5rem;
+    width: 34%;
+  }
+
+  .cifras {
+    gap: 1rem;
+  }
+
+  .cifra {
+    font-size: 1.75rem;
+  }
+
+  .diapositiva {
+    min-height: 520px;
+    padding: 2rem 1.5rem 3.5rem;
+  }
+
+  .carrusel-boton {
+    display: none;
+  }
+
+  .footer-columnas {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .formulario-fila,
+  .contadores {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .rejilla-conciertos {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Si el sistema pide reducir movimiento: sin animaciones de CSS ni brillos */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
