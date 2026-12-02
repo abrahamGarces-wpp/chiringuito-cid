@@ -1,4 +1,4 @@
-// Logica del front: pedira los conciertos a la API y los mostrara en la pagina.
+// Panel del admin: lista, filtra y ordena los conciertos, y los crea, edita y borra con su formulario y sus avisos.
 
 let todosLosConciertos = [];
 let filtroActivo = 'todos';
@@ -183,14 +183,14 @@ function pintarConciertos(conciertos) {
 
         const botonEliminar = tarjeta.querySelector('.boton-eliminar');
         botonEliminar.addEventListener('click', async () => {
-            if (!await comprobarSesion()) return;
+            if (!(await comprobarSesion())) return;
             idAEliminar = concierto.id;
             dialogoEliminar.showModal();
         });
 
         const botonEditar = tarjeta.querySelector('.boton-editar');
         botonEditar.addEventListener('click', async () => {
-            if (!await comprobarSesion()) return;
+            if (!(await comprobarSesion())) return;
             abrirFormulario(concierto);
         });
 
@@ -213,8 +213,8 @@ function aplicarFiltros() {
     const hoy = fechaDeHoy();
 
     const resultado = todosLosConciertos.filter(concierto => {
-        const coincideTexto = concierto.artista.toLowerCase().includes(texto)
-            || concierto.estilo.toLowerCase().includes(texto);
+        const coincideTexto =
+            concierto.artista.toLowerCase().includes(texto) || concierto.estilo.toLowerCase().includes(texto);
 
         const fecha = concierto.fecha;
         let coincideFiltro;
@@ -243,10 +243,12 @@ const COMPARADORES = {
 function ordenar(conciertos) {
     const [criterio, sentido] = document.getElementById('orden').value.split('-');
     const signo = sentido === 'desc' ? -1 : 1;
-    return [...conciertos].sort((a, b) =>
-        Number(Boolean(b.destacado)) - Number(Boolean(a.destacado))
-        || signo * COMPARADORES[criterio](a, b)
-        || COMPARADORES.fecha(a, b));
+    return [...conciertos].sort(
+        (a, b) =>
+            Number(Boolean(b.destacado)) - Number(Boolean(a.destacado)) ||
+            signo * COMPARADORES[criterio](a, b) ||
+            COMPARADORES.fecha(a, b)
+    );
 }
 
 document.getElementById('orden').addEventListener('change', aplicarFiltros);
@@ -341,7 +343,18 @@ dialogoAlerta.addEventListener('close', () => {
 
 // ---------- Formulario ----------
 
-const CAMPOS = ['artista', 'fecha', 'hora', 'descripcion', 'estilo', 'precio', 'imagen_url', 'instagram', 'facebook', 'youtube'];
+const CAMPOS = [
+    'artista',
+    'fecha',
+    'hora',
+    'descripcion',
+    'estilo',
+    'precio',
+    'imagen_url',
+    'instagram',
+    'facebook',
+    'youtube'
+];
 
 const DESCRIPCION_MINIMA = 10;
 const DOMINIOS_REDES = {
@@ -369,14 +382,16 @@ function dominioDe(enlace) {
 function validarRed(campo, valor) {
     if (!valor) return null;
     if (!esEnlace(valor)) return 'Tiene que empezar por http:// o https://';
-    if (!DOMINIOS_REDES[campo].includes(dominioDe(valor))) return `Tiene que ser un enlace de ${DOMINIOS_REDES[campo].join(' o ')}`;
+    if (!DOMINIOS_REDES[campo].includes(dominioDe(valor)))
+        return `Tiene que ser un enlace de ${DOMINIOS_REDES[campo].join(' o ')}`;
     return null;
 }
 
 // Letras, numeros, espacios y signos de nombres ("AC/DC", "Rock & Blues", "Blink-182"), con al menos una letra
 const FORMATO_NOMBRE = /^[\p{L}\p{M}0-9 \-—&/'.,!()]+$/u;
 function errorNombre(valor) {
-    if (!FORMATO_NOMBRE.test(valor) || !/\p{L}/u.test(valor)) return "Solo puede contener letras, números, espacios y - — & / ' . , ! ( )";
+    if (!FORMATO_NOMBRE.test(valor) || !/\p{L}/u.test(valor))
+        return "Solo puede contener letras, números, espacios y - — & / ' . , ! ( )";
     return null;
 }
 
@@ -390,20 +405,34 @@ descripcion.addEventListener('input', actualizarContador);
 
 // Las mismas reglas que el servidor, para avisar al salir de cada campo y no al guardar
 const REGLAS = {
-    artista: valor => !valor ? 'Escribe el nombre del artista o banda' : errorNombre(valor),
+    artista: valor => (!valor ? 'Escribe el nombre del artista o banda' : errorNombre(valor)),
     // badInput: el navegador tiene algo escrito que no es una fecha real (por ejemplo, 30/02)
-    fecha: (valor, campo) => campo.validity.badInput ? 'Esa fecha no existe, revisa el día y el mes'
-        : !valor ? 'Elige una fecha'
-        : valor < fechaDeHoy() && valor !== fechaOriginal ? 'La fecha no puede ser anterior a hoy' : null,
-    hora: valor => !valor ? 'Elige una hora' : null,
-    descripcion: valor => !valor ? 'Escribe una descripción'
-        : valor.length < DESCRIPCION_MINIMA ? `Escribe al menos ${DESCRIPCION_MINIMA} caracteres` : null,
-    estilo: valor => !valor ? 'Escribe el estilo musical' : errorNombre(valor),
-    precio: (valor, campo) => campo.validity.badInput ? 'Escribe un número'
-        : valor === '' ? 'Escribe el precio (0 si es entrada libre)'
-        : !/^\d{1,4}(\.\d{1,2})?$/.test(valor) ? 'Tiene que ser entre 0 y 9999,99 (máximo 2 decimales)' : null,
-    imagen_url: valor => !valor ? 'Pega la URL de la imagen'
-        : !esEnlace(valor) ? 'Tiene que empezar por http:// o https://' : null,
+    fecha: (valor, campo) =>
+        campo.validity.badInput
+            ? 'Esa fecha no existe, revisa el día y el mes'
+            : !valor
+              ? 'Elige una fecha'
+              : valor < fechaDeHoy() && valor !== fechaOriginal
+                ? 'La fecha no puede ser anterior a hoy'
+                : null,
+    hora: valor => (!valor ? 'Elige una hora' : null),
+    descripcion: valor =>
+        !valor
+            ? 'Escribe una descripción'
+            : valor.length < DESCRIPCION_MINIMA
+              ? `Escribe al menos ${DESCRIPCION_MINIMA} caracteres`
+              : null,
+    estilo: valor => (!valor ? 'Escribe el estilo musical' : errorNombre(valor)),
+    precio: (valor, campo) =>
+        campo.validity.badInput
+            ? 'Escribe un número'
+            : valor === ''
+              ? 'Escribe el precio (0 si es entrada libre)'
+              : !/^\d{1,4}(\.\d{1,2})?$/.test(valor)
+                ? 'Tiene que ser entre 0 y 9999,99 (máximo 2 decimales)'
+                : null,
+    imagen_url: valor =>
+        !valor ? 'Pega la URL de la imagen' : !esEnlace(valor) ? 'Tiene que empezar por http:// o https://' : null,
     instagram: valor => validarRed('instagram', valor),
     facebook: valor => validarRed('facebook', valor),
     youtube: valor => validarRed('youtube', valor)
@@ -430,8 +459,14 @@ function comprobarImagen(url) {
     const promesa = new Promise(resolver => {
         const imagen = new Image();
         const limite = setTimeout(() => resolver(false), 8000);
-        imagen.onload = () => { clearTimeout(limite); resolver(true); };
-        imagen.onerror = () => { clearTimeout(limite); resolver(false); };
+        imagen.onload = () => {
+            clearTimeout(limite);
+            resolver(true);
+        };
+        imagen.onerror = () => {
+            clearTimeout(limite);
+            resolver(false);
+        };
         imagen.src = url;
     });
     imagenesComprobadas.set(url, promesa);
@@ -499,7 +534,7 @@ function abrirFormulario(concierto) {
 }
 
 document.getElementById('boton-nuevo').addEventListener('click', async () => {
-    if (!await comprobarSesion()) return;
+    if (!(await comprobarSesion())) return;
     abrirFormulario();
 });
 
@@ -507,7 +542,7 @@ document.getElementById('boton-cancelar').addEventListener('click', () => {
     dialogoFormulario.close();
 });
 
-formulario.addEventListener('submit', async (evento) => {
+formulario.addEventListener('submit', async evento => {
     evento.preventDefault();
 
     // Se comprueban todos los campos; si alguno esta mal se marca y se va al primero, sin enviar nada

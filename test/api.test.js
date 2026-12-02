@@ -1,16 +1,16 @@
 // La API de punta a punta: peticiones HTTP de verdad contra la app, con los datos en memoria.
 
-const {test, describe, beforeEach} = require('node:test');
+const { test, describe, beforeEach } = require('node:test');
 const assert = require('node:assert/strict');
 const request = require('supertest');
-const {CONTRASENA, reiniciarDatos, conciertoValido} = require('./apoyo');
+const { CONTRASENA, reiniciarDatos, conciertoValido } = require('./apoyo');
 const app = require('../app');
-const {limpiarFallos} = require('../servicios/sesion');
+const { limpiarFallos } = require('../servicios/sesion');
 
 // Un "navegador" que guarda la cookie de sesion entre peticiones, ya con el login hecho
-async function adminConSesion(){
+async function adminConSesion() {
     const agente = request.agent(app);
-    await agente.post('/api/sesion').send({usuario: 'admin', contrasena: CONTRASENA}).expect(200);
+    await agente.post('/api/sesion').send({ usuario: 'admin', contrasena: CONTRASENA }).expect(200);
     return agente;
 }
 
@@ -37,11 +37,11 @@ describe('lectura publica de conciertos', () => {
 
 describe('sin sesion no se puede modificar nada', () => {
     test('crear, editar y borrar piden sesion', async () => {
-        for(const peticion of [
+        for (const peticion of [
             request(app).post('/api/conciertos').send(conciertoValido()),
             request(app).put('/api/conciertos/1').send(conciertoValido()),
             request(app).delete('/api/conciertos/1')
-        ]){
+        ]) {
             const res = await peticion.expect(401);
             assert.equal(res.body.codigo, 'SIN_SESION');
         }
@@ -54,21 +54,24 @@ describe('sin sesion no se puede modificar nada', () => {
 
 describe('inicio y cierre de sesion', () => {
     test('con credenciales malas da 401', async () => {
-        const res = await request(app).post('/api/sesion').send({usuario: 'admin', contrasena: 'mal'}).expect(401);
+        const res = await request(app).post('/api/sesion').send({ usuario: 'admin', contrasena: 'mal' }).expect(401);
         assert.equal(res.body.codigo, 'CREDENCIALES_INCORRECTAS');
     });
     test('sin datos da 400', async () => {
-        const res = await request(app).post('/api/sesion').send({usuario: '  '}).expect(400);
+        const res = await request(app).post('/api/sesion').send({ usuario: '  ' }).expect(400);
         assert.equal(res.body.codigo, 'DATOS_INCOMPLETOS');
     });
     test('un JSON mal escrito da 400 y no rompe el servidor', async () => {
         await request(app).post('/api/sesion').set('Content-Type', 'application/json').send('{mal').expect(400);
     });
     test('tras 5 fallos bloquea con 429', async () => {
-        for(let i = 0; i < 5; i++){
-            await request(app).post('/api/sesion').send({usuario: 'admin', contrasena: 'mal'}).expect(401);
+        for (let i = 0; i < 5; i++) {
+            await request(app).post('/api/sesion').send({ usuario: 'admin', contrasena: 'mal' }).expect(401);
         }
-        const res = await request(app).post('/api/sesion').send({usuario: 'admin', contrasena: CONTRASENA}).expect(429);
+        const res = await request(app)
+            .post('/api/sesion')
+            .send({ usuario: 'admin', contrasena: CONTRASENA })
+            .expect(429);
         assert.equal(res.body.codigo, 'DEMASIADOS_INTENTOS');
     });
     test('con sesion se ve el estado y el panel', async () => {
@@ -80,7 +83,7 @@ describe('inicio y cierre de sesion', () => {
     });
     test('no deja iniciar sesion dos veces', async () => {
         const admin = await adminConSesion();
-        const res = await admin.post('/api/sesion').send({usuario: 'admin', contrasena: CONTRASENA}).expect(409);
+        const res = await admin.post('/api/sesion').send({ usuario: 'admin', contrasena: CONTRASENA }).expect(409);
         assert.equal(res.body.codigo, 'SESION_YA_INICIADA');
     });
     test('al cerrar sesion se pierde el acceso', async () => {
@@ -101,13 +104,22 @@ describe('CRUD con sesion', () => {
     });
     test('un concierto mal rellenado da 400 con la lista de errores', async () => {
         const admin = await adminConSesion();
-        const res = await admin.post('/api/conciertos').send(conciertoValido({fecha: '2099-02-31', precio: -5})).expect(400);
-        assert.deepEqual(res.body.errores.sort(), ['El precio tiene que ser entre 0 y 9999.99 (maximo 2 decimales)', 'La fecha no existe'].sort());
+        const res = await admin
+            .post('/api/conciertos')
+            .send(conciertoValido({ fecha: '2099-02-31', precio: -5 }))
+            .expect(400);
+        assert.deepEqual(
+            res.body.errores.sort(),
+            ['El precio tiene que ser entre 0 y 9999.99 (maximo 2 decimales)', 'La fecha no existe'].sort()
+        );
     });
     test('edita un concierto', async () => {
         const admin = await adminConSesion();
-        const {body} = await admin.post('/api/conciertos').send(conciertoValido()).expect(201);
-        await admin.put(`/api/conciertos/${body.creado}`).send(conciertoValido({artista: 'Otra Banda'})).expect(200);
+        const { body } = await admin.post('/api/conciertos').send(conciertoValido()).expect(201);
+        await admin
+            .put(`/api/conciertos/${body.creado}`)
+            .send(conciertoValido({ artista: 'Otra Banda' }))
+            .expect(200);
         const res = await request(app).get(`/api/conciertos/${body.creado}`).expect(200);
         assert.equal(res.body.artista, 'Otra Banda');
     });
@@ -118,7 +130,7 @@ describe('CRUD con sesion', () => {
     });
     test('borra un concierto', async () => {
         const admin = await adminConSesion();
-        const {body} = await admin.post('/api/conciertos').send(conciertoValido()).expect(201);
+        const { body } = await admin.post('/api/conciertos').send(conciertoValido()).expect(201);
         await admin.delete(`/api/conciertos/${body.creado}`).expect(200);
         await request(app).get(`/api/conciertos/${body.creado}`).expect(404);
     });

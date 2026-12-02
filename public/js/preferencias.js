@@ -62,7 +62,8 @@ function conectarDesplegable(contenedor, alElegir) {
         if (evento.key === 'Escape' && menu.classList.contains('abierto')) cerrar();
     });
     document.addEventListener('click', evento => {
-        if (menu.classList.contains('abierto') && !menu.contains(evento.target) && !boton.contains(evento.target)) cerrar(false);
+        if (menu.classList.contains('abierto') && !menu.contains(evento.target) && !boton.contains(evento.target))
+            cerrar(false);
     });
 
     return valor => opciones.forEach(opcion => opcion.setAttribute('aria-checked', opcion.dataset.valor === valor));
@@ -149,8 +150,12 @@ function crearPanelAccesibilidad() {
         const preferencias = leerPreferencias();
         const letra = preferencias.letra || 'normal';
         botonesLetra.forEach(b => b.setAttribute('aria-pressed', b.dataset.letra === letra));
-        panel.querySelector('[data-opcion="contraste"]').setAttribute('aria-checked', preferencias.contraste === 'alto');
-        panel.querySelector('[data-opcion="movimiento"]').setAttribute('aria-checked', preferencias.movimiento === 'reducido');
+        panel
+            .querySelector('[data-opcion="contraste"]')
+            .setAttribute('aria-checked', preferencias.contraste === 'alto');
+        panel
+            .querySelector('[data-opcion="movimiento"]')
+            .setAttribute('aria-checked', preferencias.movimiento === 'reducido');
     }
 
     function abrir() {
@@ -173,7 +178,8 @@ function crearPanelAccesibilidad() {
         if (evento.key === 'Escape' && panel.classList.contains('abierto')) cerrar();
     });
     document.addEventListener('click', evento => {
-        if (panel.classList.contains('abierto') && !panel.contains(evento.target) && !boton.contains(evento.target)) cerrar(false);
+        if (panel.classList.contains('abierto') && !panel.contains(evento.target) && !boton.contains(evento.target))
+            cerrar(false);
     });
 
     botonesLetra.forEach(b => {

@@ -6,14 +6,14 @@ const path = require('path');
 const rutasConciertos = require('./routes/conciertos');
 const rutasSesion = require('./routes/sesion');
 const sesion = require('./config/sesion');
-const {protegerAdmin, redirigirSiHaySesion} = require('./middlewares/sesion');
+const { protegerAdmin, redirigirSiHaySesion } = require('./middlewares/sesion');
 const noEncontrado = require('./middlewares/no-encontrado');
 const errores = require('./middlewares/errores');
 const app = express();
 
 // En Render las peticiones llegan a traves de su intermediario (proxy). Sin esto Express cree que la
 // conexion no es HTTPS y no manda la cookie segura del login
-if(process.env.NODE_ENV === 'production') app.set('trust proxy', 1);
+if (process.env.NODE_ENV === 'production') app.set('trust proxy', 1);
 
 app.use(express.json());
 app.use(sesion);

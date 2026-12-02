@@ -1,0 +1,5 @@
+# El HTML no se formatea: Prettier puede cambiar los espacios entre etiquetas y moverse lo que se ve
+*.html
+*.md
+*.sql
+package-lock.json
