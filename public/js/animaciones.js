@@ -1,69 +1,102 @@
 // Animaciones de las paginas publicas con GSAP y su plugin ScrollTrigger.
 // gsap.fromTo(elemento, desde, hasta): anima el elemento desde unos valores hasta otros.
 // scrollTrigger: la animacion arranca cuando el elemento entra en pantalla, no al cargar la pagina.
+//
+// Pocas y ligeras, para que vaya fino tambien en moviles lentos:
+// - solo se anima la posicion (y) y la opacidad, que el navegador mueve sin recalcular la pagina
+// - cada cosa se anima UNA vez (once: true); al volver a subir no se repite
+// - el parallax solo en pantallas grandes
+// - si la persona pide menos movimiento (sistema o panel de accesibilidad), no se anima nada
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Si la persona tiene activado "reducir movimiento" en su sistema, no se anima nada
-const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sinMovimiento = () =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    document.documentElement.dataset.movimiento === 'reducido';
 
-// Cada seccion con la clase .anima-subir sube 100px y aparece cuando su borde de arriba llega al 75% de la pantalla
-function animarSecciones() {
-    if (reducirMovimiento) return;
-    document.querySelectorAll('.anima-subir').forEach(seccion => {
-        gsap.fromTo(seccion,
-            { opacity: 0, y: 100 },
-            {
-                opacity: 1,
-                y: 0,
-                duration: 0.8,
-                ease: 'power2.out',
-                scrollTrigger: {
-                    trigger: seccion,
-                    start: 'top 75%',
-                    // al entrar: play; al volver a subir por encima: reverse (se vuelve a esconder)
-                    toggleActions: 'play none none reverse'
-                }
-            }
+// Curva de salida rapida y frenada: lo que entra arranca rapido y se posa suave
+const CURVA = 'power3.out';
+
+// Entrada de la portada al cargar: los textos suben un poco, uno detras de otro
+function animarPortada() {
+    if (sinMovimiento()) return;
+    gsap.fromTo('.hero-entrada',
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, duration: 0.8, ease: CURVA, stagger: 0.08, delay: 0.1 }
+    );
+}
+
+// Los bloques con .revelar suben 24px y aparecen en cuanto asoman (cuando su borde llega al 92% de la pantalla)
+function animarRevelar() {
+    if (sinMovimiento()) return;
+    gsap.utils.toArray('.revelar').forEach(bloque => {
+        gsap.fromTo(bloque,
+            { opacity: 0, y: 24 },
+            { opacity: 1, y: 0, duration: 0.7, ease: CURVA, scrollTrigger: { trigger: bloque, start: 'top 92%', once: true } }
+        );
+    });
+
+    // En un grupo, cada hijo sale 60 ms despues del anterior
+    gsap.utils.toArray('.revelar-grupo').forEach(grupo => {
+        gsap.fromTo(grupo.children,
+            { opacity: 0, y: 16 },
+            { opacity: 1, y: 0, duration: 0.6, ease: CURVA, stagger: 0.06, scrollTrigger: { trigger: grupo, start: 'top 92%', once: true } }
         );
     });
 }
 
-// Parallax: las fotos con .parallax bajan mas despacio que el scroll.
-// scrub: true ata la animacion a la rueda del raton; si paras de bajar, la foto se para.
-function animarParallax() {
-    if (reducirMovimiento) return;
-    document.querySelectorAll('.parallax').forEach(foto => {
+// Las fotos grandes se destapan de abajo arriba (clip-path), como una persiana que sube
+function animarFotos() {
+    if (sinMovimiento()) return;
+    gsap.utils.toArray('.foto-revelar').forEach(foto => {
         gsap.fromTo(foto,
-            { yPercent: -13 },
-            {
-                yPercent: 0,
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: foto,
-                    start: 'top bottom',
-                    end: 'top 30%',
-                    scrub: true
-                }
-            }
+            { clipPath: 'inset(100% 0% 0% 0%)' },
+            { clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'power3.inOut', scrollTrigger: { trigger: foto, start: 'top 88%', once: true } }
         );
     });
 }
 
-// Las tarjetas de proximos eventos salen por filas, una detras de otra (stagger: 0.15s entre cada una).
-// ScrollTrigger.batch junta en un "lote" las tarjetas que entran en pantalla a la vez (una fila)
-// y anima solo ese lote; asi la tarjeta 20 no espera a que salgan las 19 anteriores.
+// Parallax: las fotos se mueven un poco mas despacio que el scroll. La de la paella, mas rapido, para dar profundidad.
+// scrub ata la animacion a la rueda del raton: si paras de bajar, la foto se para.
+// gsap.matchMedia: solo en pantallas de 768px o mas, donde se aprecia y el movil no sufre.
+function animarParallax() {
+    if (sinMovimiento()) return;
+    gsap.matchMedia().add('(min-width: 768px)', () => {
+        gsap.utils.toArray('.parallax').forEach(foto => {
+            const rapido = foto.classList.contains('parallax-rapido');
+            gsap.fromTo(foto,
+                { yPercent: rapido ? -13 : -10 },
+                {
+                    yPercent: 0,
+                    ease: 'none',
+                    scrollTrigger: { trigger: foto.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.4 }
+                }
+            );
+            if (rapido) {
+                gsap.fromTo(foto.parentElement,
+                    { y: 60 },
+                    { y: -40, ease: 'none', scrollTrigger: { trigger: foto.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.4 } }
+                );
+            }
+        });
+    });
+}
+
+// Tarjetas de conciertos: salen por filas, una detras de otra.
+// ScrollTrigger.batch junta las tarjetas que entran a la vez (una fila) y anima solo ese lote.
 function animarTarjetas() {
-    if (reducirMovimiento) return;
-    gsap.set('.tarjeta-evento', { opacity: 0, y: 50 });
+    if (sinMovimiento()) return;
+    gsap.set('.tarjeta-evento', { opacity: 0, y: 24 });
     ScrollTrigger.batch('.tarjeta-evento', {
-        start: 'top 85%',
-        onEnter: lote => gsap.to(lote, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out', stagger: 0.15 }),
-        onLeaveBack: lote => gsap.to(lote, { opacity: 0, y: 50, duration: 0.3 })
+        start: 'top 94%',
+        once: true,
+        onEnter: lote => gsap.to(lote, { opacity: 1, y: 0, duration: 0.6, ease: CURVA, stagger: 0.07, overwrite: true })
     });
     // Las tarjetas acaban de cambiar el alto de la pagina: ScrollTrigger recalcula donde empieza cada animacion
     ScrollTrigger.refresh();
 }
 
-animarSecciones();
+animarPortada();
+animarRevelar();
+animarFotos();
 animarParallax();

@@ -3,147 +3,183 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chiringuito CID | Mojácar Playa</title>
+  <title>El CiD | Chiringuito en Mojácar Playa</title>
+  <meta name="description" content="Chiringuito en Mojácar Playa: arroces al momento, conciertos cada semana y la caña más fría de la costa.">
+
+  <!-- Preferencias guardadas (tema, contraste, letra): van antes que nada para que la pagina no parpadee -->
+  <script src="js/preferencias-inicio.js"></script>
 
   <!-- Letras: Playfair Display para titulos y Lato para el texto -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap">
   <link rel="stylesheet" href="css/estilos.css">
+  <link rel="preload" as="image" href="img/portada.webp" media="(min-width: 768px)">
+  <link rel="preload" as="image" href="img/portada-movil.webp" media="(max-width: 767px)">
 
   <!-- GSAP + ScrollTrigger para las animaciones al hacer scroll -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous" defer></script>
 
+  <script src="js/preferencias.js" defer></script>
   <script src="js/componentes.js" defer></script>
   <script src="js/animaciones.js" defer></script>
+  <script src="js/inicio.js" defer></script>
 </head>
 <body>
+
+  <a href="#contenido" class="saltar">Saltar al contenido</a>
 
   <!-- Hueco para el componente navbar (components/navbar.html) -->
   <header id="navbar" class="cabecera-publica"></header>
 
-  <main>
+  <main id="contenido">
 
-    <!-- Portada: foto a pantalla completa con el nombre y los dos botones -->
+    <!-- Portada: foto a pantalla completa; el texto va abajo, sobre la parte oscura del degradado -->
     <section class="hero">
-      <div class="hero-contenido contenedor contenedor-xs flex flex-col items-center justify-center gap-m centrado">
-        <p class="lato c-dorado fs-sm mayusculas">Mojácar Playa · Almería</p>
-        <h1 class="playfair c-blanco fw-bold fs-titulo-h1">el CiD</h1>
-        <p class="playfair c-blanco fs-xl cursiva">la buena vida</p>
-        <div class="flex gap-s mt-s columna-movil w-full justify-center">
-          <a href="conciertos.html" class="boton boton-principal">Próximos conciertos</a>
-          <a href="https://wa.me/34910000000" target="_blank" rel="noopener" class="boton boton-blanco">Reservas</a>
+      <div class="hero-contenido contenedor contenedor-l flex items-end justify-between gap-l columna-movil">
+        <div class="flex flex-col gap-s">
+          <p class="pastilla antetitulo fs-xs w-ajustado hero-entrada">
+            <svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#ubicacion"/></svg>
+            Mojácar Playa · Almería
+          </p>
+          <h1 class="playfair titulo-hero hero-entrada">el CiD</h1>
+          <p class="lema-hero hero-entrada">Arena, arroz y música frente al Mediterráneo.</p>
+          <div class="flex flex-wrap gap-s mt-s columna-movil hero-entrada">
+            <a href="conciertos.html" class="boton boton-principal">
+              Ver conciertos
+              <svg class="icono icono-s icono-flecha" aria-hidden="true"><use href="img/iconos.svg#flecha"/></svg>
+            </a>
+            <a href="https://wa.me/34910000000" target="_blank" rel="noopener" class="boton boton-claro">Reservar mesa</a>
+          </div>
         </div>
+
+        <!-- El proximo concierto lo rellena js/inicio.js; si no hay ninguno, se queda oculto -->
+        <a id="proximo-concierto" href="conciertos.html" class="proximo hero-entrada" hidden></a>
       </div>
     </section>
 
-    <!-- Frase de bienvenida -->
-    <section class="bg-crema py-m anima-subir">
-      <div class="contenedor contenedor-m">
-        <p class="playfair c-gris fs-lg centrado lh-amplio">En la orilla del Mediterráneo, donde la arena cede paso al mar, nació El CiD. Un lugar donde el tiempo se detiene, la comida sabe a Almería y la música llena el alma. Bienvenido a la buena vida.</p>
+    <!-- Bienvenida -->
+    <section class="bg-fondo py-l">
+      <div class="contenedor contenedor-m revelar">
+        <p class="frase-grande c-texto centrado mx-auto">
+          Abrimos por la mañana con café y salitre, y cerramos por la noche con guitarras. El CiD es ese sitio al que vuelves <em class="c-primario">cada verano</em>.
+        </p>
       </div>
     </section>
 
-    <!-- Cuatro iconos sobre fondo verde -->
-    <section class="bg-verde py-s anima-subir">
-      <ul class="iconos-lista contenedor contenedor-m flex justify-between gap-m">
-        <li class="iconos-item flex flex-col items-center gap-s">
-          <img src="img/iconos/terraza.png" alt="" class="icono-l">
-          <p class="lato c-blanco fs-sm mayusculas">Terraza en la playa</p>
+    <!-- Cuatro rasgos de la casa. En el movil se deslizan con el dedo -->
+    <section class="bg-primario c-sobre-primario py-s" aria-label="Lo que encontrarás">
+      <ul class="rasgos contenedor contenedor-m revelar-grupo">
+        <li class="rasgo">
+          <span class="rasgo-icono"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#olas"/></svg></span>
+          <span class="antetitulo fs-xs">Pies en la arena</span>
         </li>
-        <li class="iconos-item flex flex-col items-center gap-s">
-          <img src="img/iconos/cocina.png" alt="" class="icono-l">
-          <p class="lato c-blanco fs-sm mayusculas">Cocina mediterránea</p>
+        <li class="rasgo">
+          <span class="rasgo-icono"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#cubiertos"/></svg></span>
+          <span class="antetitulo fs-xs">Arroces al momento</span>
         </li>
-        <li class="iconos-item flex flex-col items-center gap-s">
-          <img src="img/iconos/canero.png" alt="" class="icono-l">
-          <p class="lato c-blanco fs-sm mayusculas">Cañero siempre frío</p>
+        <li class="rasgo">
+          <span class="rasgo-icono"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#cerveza"/></svg></span>
+          <span class="antetitulo fs-xs">Caña bien fría</span>
         </li>
-        <li class="iconos-item flex flex-col items-center gap-s">
-          <img src="img/iconos/musica-blanco.png" alt="" class="icono-l">
-          <p class="lato c-blanco fs-sm mayusculas">Música en directo</p>
+        <li class="rasgo">
+          <span class="rasgo-icono"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#musica"/></svg></span>
+          <span class="antetitulo fs-xs">Directos cada semana</span>
         </li>
       </ul>
     </section>
 
-    <!-- La playa: texto a la izquierda, foto a la derecha -->
-    <section class="bg-crema py-l anima-subir">
-      <div class="contenedor contenedor-l flex items-center gap-l fila-inversa columna-movil">
-        <div class="bloque-foto foto-playa">
-          <div class="recorte w-full h-full">
-            <img src="img/playa.jpg" alt="Vista del mar Mediterráneo desde la playa" class="parallax" loading="lazy">
+    <!-- La playa: foto a la derecha -->
+    <section class="bg-fondo py-l">
+      <div class="contenedor contenedor-l flex items-center gap-xl fila-inversa columna-movil">
+        <div class="bloque-foto">
+          <div class="foto foto-vertical foto-revelar">
+            <img src="img/playa.webp" alt="Agua turquesa y rocas de una cala del Mediterráneo" class="parallax" loading="lazy" width="760" height="950">
           </div>
         </div>
-        <div class="bloque-texto flex flex-col gap-s">
-          <p class="lato c-verde fs-xs mayusculas">La playa</p>
-          <h2 class="playfair c-negro fs-titulo-seccion titulo-dos-lineas">El Mediterráneo, <span class="cursiva">a tus pies</span></h2>
-          <p class="lato c-gris fs-md lh-texto mt-xs">Mojácar Playa es uno de los rincones más bellos de Andalucía. Agua cristalina, cielos despejados casi todo el año y una luz que convierte cada atardecer en una obra de arte. En El CiD tenemos la mejor terraza con vistas directas al mar.</p>
-          <p class="lato c-gris fs-md lh-texto mt-xs">Ven a disfrutar de la calma del Mediterráneo, con los pies en la arena y una bebida fría en la mano. Así es la buena vida.</p>
+        <div class="bloque-texto flex flex-col gap-s revelar">
+          <p class="antetitulo c-primario">La playa</p>
+          <h2 class="titulo-seccion">Mojácar, <em>a un paso</em></h2>
+          <p class="entradilla c-suave">Agua clara, calas tranquilas y una luz que cambia cada hora. La terraza está sobre la arena: hamacas por la mañana y mesas largas cuando cae la tarde.</p>
+          <p class="c-suave ancho-lectura">Trae la toalla. La sombra y algo fresquito lo ponemos nosotros.</p>
         </div>
       </div>
     </section>
 
-    <!-- La cocina: foto a la izquierda con otra pequena encima, texto y boton a la derecha -->
-    <section class="bg-arena py-l anima-subir">
+    <!-- La cocina: foto grande con la paella encima -->
+    <section class="bg-suave py-l">
       <div class="contenedor contenedor-l flex items-center gap-xl columna-movil">
-        <div class="bloque-foto foto-cocina">
-          <div class="recorte w-full h-full">
-            <img src="img/cocina.jpg" alt="Cocina del chiringuito" class="parallax" loading="lazy">
+        <div class="bloque-foto">
+          <div class="foto foto-horizontal foto-revelar">
+            <img src="img/cocina.webp" alt="Paella de marisco recién hecha en una mesa al aire libre" class="parallax" loading="lazy" width="1100" height="825">
           </div>
-          <img src="img/comida.jpg" alt="Plato de cocina mediterránea" class="foto-encima" loading="lazy">
+          <div class="foto foto-encima">
+            <img src="img/paella.webp" alt="Paellera al fuego vista desde arriba" class="parallax parallax-rapido" loading="lazy" width="500" height="675">
+          </div>
         </div>
-        <div class="bloque-texto flex flex-col gap-s">
-          <p class="lato c-verde fs-xs mayusculas">Nuestra cocina</p>
-          <h2 class="playfair c-negro fs-titulo-seccion titulo-dos-lineas">Paellas que saben <span class="cursiva">a mar y sol</span></h2>
-          <p class="lato c-gris fs-md lh-texto mt-xs">En El CiD elaboramos nuestras paellas con productos frescos de la huerta almeriense y el mejor marisco de la costa. Cada arroz es una celebración de los sabores del Mediterráneo.</p>
-          <p class="lato c-gris fs-md lh-texto mt-xs">Las paellas se preparan al momento, con el cariño y la tradición que se merece un plato así. También ofrecemos una completa carta de tapas, pescados a la plancha y postres caseros.</p>
-          <a href="https://wa.me/34910000000" target="_blank" rel="noopener" class="boton boton-principal mt-s w-ajustado">Reservar mesa</a>
+        <div class="bloque-texto flex flex-col gap-s revelar">
+          <p class="antetitulo c-primario">Nuestra cocina</p>
+          <h2 class="titulo-seccion">Arroces que <em>huelen a mar</em></h2>
+          <p class="entradilla c-suave">Cada paella se hace al momento, con marisco de la lonja de Garrucha y verdura de la vega almeriense.</p>
+          <p class="c-suave ancho-lectura">Para picar mientras tanto: frituras, pulpo a la brasa, ensaladas de temporada y postres de la casa.</p>
+          <a href="https://wa.me/34910000000" target="_blank" rel="noopener" class="boton boton-principal w-ajustado mt-s">
+            Reservar mesa
+            <svg class="icono icono-s icono-flecha" aria-hidden="true"><use href="img/iconos.svg#flecha"/></svg>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- El canero: fondo oscuro, texto con tres cifras y foto -->
-    <section class="bg-negro py-l anima-subir">
-      <div class="contenedor contenedor-l flex items-center gap-l fila-inversa columna-movil">
-        <div class="bloque-foto foto-cerveza">
-          <div class="recorte w-full h-full">
-            <img src="img/cerveza.jpg" alt="Cerveza fría servida en el chiringuito" class="parallax" loading="lazy">
+    <!-- El canero: fondo oscuro, tres cifras y foto -->
+    <section class="bg-oscuro c-sobre-oscuro py-l">
+      <div class="contenedor contenedor-l flex items-center gap-xl fila-inversa columna-movil">
+        <div class="bloque-foto">
+          <div class="foto foto-vertical foto-revelar">
+            <img src="img/canero.webp" alt="Caña de cerveza llenándose en el grifo" class="parallax" loading="lazy" width="900" height="1200">
           </div>
         </div>
-        <div class="bloque-texto flex flex-col gap-s">
-          <p class="lato c-verde fs-xs mayusculas">El cañero</p>
-          <h2 class="playfair c-blanco fs-titulo-seccion titulo-dos-lineas">La cerveza más fría <span class="cursiva c-dorado">de Almería</span></h2>
-          <p class="lato c-arena-oscuro fs-md lh-texto mt-xs">Nuestro sistema de cañero garantiza que cada cerveza llegue a tu mano a la temperatura perfecta: recién salida del frío, con ese punto de escarcha que hace que el primer sorbo sea perfección pura.</p>
-          <p class="lato c-arena-oscuro fs-md lh-texto mt-xs">Además de cerveza de grifo, disponemos de una amplia selección de vinos de la tierra, cócteles de temporada, refrescos y la mejor sangría de Mojácar.</p>
-          <ul class="flex gap-m mt-s lato c-arena-oscuro fs-xs">
-            <li><span class="cifra playfair c-dorado">4º</span><span class="mayusculas">Temperatura ideal</span></li>
-            <li><span class="cifra playfair c-dorado">500ml</span><span class="mayusculas">El cañero perfecto</span></li>
-            <li><span class="cifra playfair c-dorado">∞</span><span class="mayusculas">Cañeros disponibles</span></li>
-          </ul>
+        <div class="bloque-texto flex flex-col gap-s revelar">
+          <p class="antetitulo c-acento">El cañero</p>
+          <h2 class="titulo-seccion">Caña helada, <em class="c-acento">sin prisa</em></h2>
+          <p class="entradilla c-sobre-oscuro-suave">La tiramos a 2 ºC, en copa enfriada y con dos dedos de espuma. Si no eres de cerveza: vermut de grifo, vinos de la tierra y limonada casera.</p>
+          <dl class="cifras mt-s">
+            <div><dt class="solo-lector">Temperatura</dt><dd><span class="cifra">2 ºC</span><span class="fs-xs antetitulo c-sobre-oscuro-suave">La temperatura justa</span></dd></div>
+            <div><dt class="solo-lector">Tamaño</dt><dd><span class="cifra">40 cl</span><span class="fs-xs antetitulo c-sobre-oscuro-suave">La caña de la casa</span></dd></div>
+            <div><dt class="solo-lector">Apertura</dt><dd><span class="cifra">7 días</span><span class="fs-xs antetitulo c-sobre-oscuro-suave">Abierto toda la semana</span></dd></div>
+          </dl>
         </div>
       </div>
     </section>
 
     <!-- Banner de musica con foto de fondo -->
-    <section class="banner py-xl anima-subir">
-      <div class="contenedor contenedor-s flex flex-col items-center gap-s centrado">
-        <p class="lato c-verde fs-xs mayusculas">Música en directo</p>
-        <h2 class="playfair c-blanco fs-titulo-banner cursiva">La noche empieza aquí</h2>
-        <p class="lato c-blanco fs-mdg texto-suave lh-amplio mt-xs">Cada semana, los mejores grupos de la escena nacional e internacional llenan El CiD de música. Flamenco, rock, jazz, reggae, soul… Hay vida más allá del atardecer.</p>
-        <a href="conciertos.html" class="boton boton-dorado mt-m">Ver próximos conciertos</a>
+    <section class="banner banner-musica py-xl">
+      <div class="contenedor contenedor-s flex flex-col items-center gap-s centrado revelar">
+        <p class="antetitulo c-acento">Música en directo</p>
+        <h2 class="titulo-banner">Cuando cae el sol, <em>suena el CiD</em></h2>
+        <p class="entradilla texto-banner mx-auto">Flamenco, rock, jazz o rumba: cada semana un directo distinto con la playa de fondo.</p>
+        <a href="conciertos.html" class="boton boton-acento mt-s">
+          Ver la agenda
+          <svg class="icono icono-s icono-flecha" aria-hidden="true"><use href="img/iconos.svg#flecha"/></svg>
+        </a>
       </div>
     </section>
 
-    <!-- Contacto -->
-    <section class="bg-crema py-l anima-subir">
-      <div class="contenedor contenedor-s flex flex-col items-center gap-s centrado">
-        <p class="lato c-verde fs-xs mayusculas">Reservas</p>
-        <h2 class="playfair c-negro fs-titulo-seccion cursiva">¿Vienes a vernos?</h2>
-        <p class="lato c-gris fs-mdg lh-texto mt-xs ancho-texto">Reserva tu mesa por teléfono o por WhatsApp y guárdate el mejor sitio frente al mar.</p>
+    <!-- Reservas -->
+    <section class="bg-fondo py-l">
+      <div class="contenedor contenedor-s flex flex-col items-center gap-s centrado revelar">
+        <p class="antetitulo c-primario">Reservas</p>
+        <h2 class="titulo-seccion">¿Te guardamos <em>mesa</em>?</h2>
+        <p class="entradilla c-suave mx-auto">Llámanos o escríbenos por WhatsApp y te confirmamos al momento.</p>
         <div class="flex gap-s mt-s columna-movil w-full justify-center">
-          <a href="tel:+34910000000" class="boton boton-principal">+34 910 000 000</a>
-          <a href="https://wa.me/34910000000" target="_blank" rel="noopener" class="boton boton-borde-verde">Reservas</a>
+          <a href="tel:+34910000000" class="boton boton-principal">
+            <svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#telefono"/></svg>
+            Llámanos
+          </a>
+          <a href="https://wa.me/34910000000" target="_blank" rel="noopener" class="boton boton-borde">
+            <svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#mensaje"/></svg>
+            Reservar
+          </a>
         </div>
       </div>
     </section>
@@ -151,7 +187,7 @@
   </main>
 
   <!-- Hueco para el componente footer (components/footer.html) -->
-  <footer id="footer" class="bg-negro py-xs anima-subir"></footer>
+  <footer id="footer" class="footer py-m"></footer>
 
 </body>
 </html>

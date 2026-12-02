@@ -1,37 +1,39 @@
 <!-- Componente footer: se inserta en el <footer id="footer"> de cada pagina publica -->
 <div class="contenedor contenedor-l" id="contacto">
-  <div class="footer-columnas flex justify-between gap-l columna-movil">
+  <div class="footer-columnas">
 
-    <div class="footer-columna flex flex-col gap-s">
-      <img src="img/logo.png" alt="Chiringuito CID" class="footer-logo">
-      <p class="lato c-arena-oscuro fs-sm">Tu chiringuito de referencia en Mojácar Playa. Comidas, paellas, buena música y la mejor cerveza fría.</p>
-    </div>
-
-    <div class="footer-columna flex flex-col gap-xs">
-      <h2 class="lato c-dorado fs-xs fw-medio mayusculas mb-xs">Horarios</h2>
-      <p class="lato c-arena-oscuro fs-sm">Lunes — Jueves: 10:00 – 24:00</p>
-      <p class="lato c-arena-oscuro fs-sm">Viernes — Sábado: 10:00 – 02:00</p>
-      <p class="lato c-arena-oscuro fs-sm">Domingo: 10:00 – 24:00</p>
-      <p class="lato c-dorado fs-sm mt-xs">Abierto todo el año</p>
-    </div>
-
-    <div class="footer-columna flex flex-col gap-s">
-      <h2 class="lato c-dorado fs-xs fw-medio mayusculas">Contacto</h2>
-      <p class="flex items-center gap-xs lato c-arena-oscuro fs-sm">
-        <img src="img/iconos/ubicacion.png" alt="Dirección" class="icono-s">
-        Paseo del Mediterráneo s/n, Mojácar Playa, Almería
-      </p>
-      <a href="tel:+34910000000" class="flex items-center gap-xs lato c-arena-oscuro fs-sm">
-        <img src="img/iconos/telefono.png" alt="Teléfono" class="icono-s">
-        +34 910 000 000
+    <div class="flex flex-col gap-s">
+      <a href="index.html" class="logo c-sobre-oscuro" aria-label="El CiD, inicio">
+        <span class="logo-nombre">el CiD</span>
+        <span class="logo-lema">la buena vida</span>
       </a>
-      <ul class="flex gap-s">
-        <li><a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/iconos/instagram.png" alt="" class="icono-s"></a></li>
-        <li><a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><img src="img/iconos/facebook.png" alt="" class="icono-s"></a></li>
-        <li><a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><img src="img/iconos/youtube.png" alt="" class="icono-s"></a></li>
+      <p class="fs-sm ancho-corto">Chiringuito en Mojácar Playa. Arroces al momento, directos cada semana y la caña más fría de la costa.</p>
+      <ul class="footer-redes flex gap-xs mt-xs">
+        <li><a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#instagram"/></svg></a></li>
+        <li><a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#facebook"/></svg></a></li>
+        <li><a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#youtube"/></svg></a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="antetitulo footer-titulo">Horario</h2>
+      <ul class="flex flex-col gap-xs fs-sm">
+        <li>Lunes a jueves · 10:00 – 00:00</li>
+        <li>Viernes y sábado · 10:00 – 02:00</li>
+        <li>Domingo · 10:00 – 00:00</li>
+        <li class="c-acento mt-xs">Abierto todo el año</li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="antetitulo footer-titulo">Dónde estamos</h2>
+      <ul class="flex flex-col gap-s fs-sm">
+        <li class="dato"><svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#ubicacion"/></svg> Paseo del Mediterráneo, Mojácar Playa (Almería)</li>
+        <li><a href="tel:+34910000000" class="dato"><svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#telefono"/></svg> +34 910 000 000</a></li>
+        <li><a href="https://wa.me/34910000000" target="_blank" rel="noopener" class="dato"><svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#mensaje"/></svg> WhatsApp</a></li>
       </ul>
     </div>
 
   </div>
-  <p class="lato c-gris-dos fs-xs centrado mt-m">© Chiringuito CID — La Buena Vida · Mojácar Playa, Almería</p>
+  <p class="fs-xs centrado mt-m">© El CiD · Mojácar Playa, Almería</p>
 </div>

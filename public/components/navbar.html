@@ -1,15 +1,26 @@
 <!-- Componente navbar: se inserta en el <header id="navbar"> de cada pagina publica -->
 <nav class="navbar contenedor contenedor-l flex items-center justify-between" aria-label="Navegación principal">
-  <a href="index.html" class="navbar-logo flex items-center" aria-label="Chiringuito CID, inicio">
-    <img src="img/logo.png" alt="">
+  <a href="index.html" class="logo" aria-label="El CiD, inicio">
+    <span class="logo-nombre">el CiD</span>
+    <span class="logo-lema">la buena vida</span>
   </a>
 
   <!-- Boton de hamburguesa: solo se ve en el movil y abre el menu -->
-  <button type="button" id="navbar-menu" class="navbar-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="navbar-enlaces">☰</button>
+  <button type="button" id="navbar-menu" class="navbar-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="navbar-enlaces">
+    <svg class="icono" aria-hidden="true"><use href="img/iconos.svg#menu"/></svg>
+  </button>
 
-  <ul id="navbar-enlaces" class="navbar-enlaces flex items-center gap-m lato fs-xs mayusculas">
+  <ul id="navbar-enlaces" class="navbar-enlaces">
     <li><a href="index.html" class="navbar-enlace">Inicio</a></li>
     <li><a href="conciertos.html" class="navbar-enlace">Conciertos</a></li>
-    <li><a href="https://wa.me/34910000000" target="_blank" rel="noopener" class="navbar-enlace navbar-reservas">Reservas</a></li>
+    <li><a href="https://wa.me/34910000000" target="_blank" rel="noopener" class="navbar-enlace navbar-reservas">Reservar</a></li>
+    <li>
+      <!-- Tema: claro, oscuro o el del sistema. Lo maneja js/preferencias.js -->
+      <div class="selector-tema" role="group" aria-label="Tema de color">
+        <button type="button" data-tema="claro" aria-label="Tema claro" aria-pressed="false"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#sol"/></svg></button>
+        <button type="button" data-tema="oscuro" aria-label="Tema oscuro" aria-pressed="false"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#luna"/></svg></button>
+        <button type="button" data-tema="sistema" aria-label="Tema del sistema" aria-pressed="false"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#pantalla"/></svg></button>
+      </div>
+    </li>
   </ul>
 </nav>
