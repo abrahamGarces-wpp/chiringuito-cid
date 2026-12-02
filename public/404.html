@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Esta pagina sale en cualquier direccion que no existe (/a/b/c...): con base, sus rutas se buscan desde la raiz -->
+  <base href="/">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <title data-i18n="no_existe.meta_titulo">Página no encontrada | El CiD, Mojácar Playa</title>
+  <meta name="robots" content="noindex">
+
+  <!-- Preferencias guardadas (tema, contraste, letra): van antes que nada para que la pagina no parpadee -->
+  <script src="js/preferencias-inicio.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/preferencias.js" defer></script>
+  <script src="js/idioma.js" defer></script>
+</head>
+<body>
+
+  <main class="login">
+    <span class="logo login-logo"><span class="logo-nombre">el CiD</span><span class="logo-lema">la buena vida</span></span>
+    <h1 data-i18n="no_existe.titulo">Esta página no existe</h1>
+    <p data-i18n="no_existe.texto">Puede que el enlace esté mal escrito o que la página ya no exista.</p>
+    <a href="index.html" class="boton boton-principal" data-i18n="no_existe.volver">Volver al inicio</a>
+    <a href="conciertos.html" class="login-volver" data-i18n="no_existe.conciertos">Ver los conciertos</a>
+  </main>
+
+</body>
+</html>

@@ -35,6 +35,22 @@ describe('lectura publica de conciertos', () => {
     });
 });
 
+describe('paginas', () => {
+    test('una direccion que no existe da la pagina 404 de la web', async () => {
+        for (const ruta of ['/no-existe', '/a/b/c']) {
+            const res = await request(app).get(ruta).expect(404).expect('Content-Type', /html/);
+            assert.match(res.text, /Esta página no existe/, ruta);
+        }
+    });
+    test('las paginas llevan las cabeceras de seguridad', async () => {
+        const res = await request(app).get('/index.html').expect(200);
+        const csp = res.headers['content-security-policy'];
+        assert.match(csp, /script-src 'self' https:\/\/cdn\.jsdelivr\.net/);
+        assert.match(csp, /img-src 'self' data: https:/);
+        assert.equal(res.headers['x-content-type-options'], 'nosniff');
+    });
+});
+
 describe('sin sesion no se puede modificar nada', () => {
     test('crear, editar y borrar piden sesion', async () => {
         for (const peticion of [

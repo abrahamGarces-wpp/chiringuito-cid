@@ -127,5 +127,11 @@
     "suscripcion.placeholder": "you@email.com",
     "suscripcion.boton": "Keep me posted",
     "suscripcion.error": "Check your email address: something seems to be missing (the @, for example).",
-    "suscripcion.gracias": "Thanks. Email alerts are coming very soon; in the meantime, follow us on social media."
+    "suscripcion.gracias": "Thanks. Email alerts are coming very soon; in the meantime, follow us on social media.",
+
+    "no_existe.meta_titulo": "Page not found | El CiD, Mojácar Playa",
+    "no_existe.titulo": "This page doesn't exist",
+    "no_existe.texto": "The link may be mistyped, or the page may no longer exist.",
+    "no_existe.volver": "Back to home",
+    "no_existe.conciertos": "See the concerts"
 }

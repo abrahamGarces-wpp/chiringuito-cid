@@ -1,6 +1,6 @@
 // Reglas de los conciertos: que se acepta y que se rechaza antes de llegar a la base de datos.
 
-const { test, describe } = require('node:test');
+const { test, describe, mock } = require('node:test');
 const assert = require('node:assert/strict');
 const { limpiarConcierto, validarConcierto } = require('../servicios/conciertos');
 const { conciertoValido } = require('./apoyo');
@@ -60,6 +60,13 @@ describe('validarConcierto', () => {
         });
         test('rechaza una fecha pasada', () => {
             assert.ok(errores({ fecha: '2000-01-01' }).includes('La fecha no puede ser anterior a hoy'));
+        });
+        test('"hoy" es el de España aunque el servidor vaya con otra hora', t => {
+            // 23:30 en Londres del 14 de julio = 01:30 del 15 en España: el 14 ya es pasado
+            mock.timers.enable({ apis: ['Date'], now: Date.parse('2099-07-14T23:30:00Z') });
+            t.after(() => mock.timers.reset());
+            assert.deepEqual(errores({ fecha: '2099-07-15' }), []);
+            assert.ok(errores({ fecha: '2099-07-14' }).includes('La fecha no puede ser anterior a hoy'));
         });
         test('al editar deja mantener la fecha pasada que ya tenia', () => {
             assert.deepEqual(errores({ fecha: '2000-01-01' }, '2000-01-01'), []);

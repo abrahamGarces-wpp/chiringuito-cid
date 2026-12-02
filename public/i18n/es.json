@@ -127,5 +127,11 @@
     "suscripcion.placeholder": "tu@correo.com",
     "suscripcion.boton": "Avisadme",
     "suscripcion.error": "Revisa el correo: parece que le falta algo (por ejemplo, la @).",
-    "suscripcion.gracias": "Gracias. Los avisos por correo estarán disponibles muy pronto; mientras tanto, síguenos en redes."
+    "suscripcion.gracias": "Gracias. Los avisos por correo estarán disponibles muy pronto; mientras tanto, síguenos en redes.",
+
+    "no_existe.meta_titulo": "Página no encontrada | El CiD, Mojácar Playa",
+    "no_existe.titulo": "Esta página no existe",
+    "no_existe.texto": "Puede que el enlace esté mal escrito o que la página ya no exista.",
+    "no_existe.volver": "Volver al inicio",
+    "no_existe.conciertos": "Ver los conciertos"
 }

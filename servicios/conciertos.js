@@ -45,12 +45,12 @@ function limpiarConcierto(concierto) {
     return limpio;
 }
 
-// Fecha de hoy en AAAA-MM-DD, en la hora local del servidor
+// Fecha de hoy en AAAA-MM-DD en España, que es donde estan el chiringuito y el admin.
+// Con la hora del servidor no vale: Render va con la hora de Londres, y entre las 00:00 y las 02:00
+// de España seguiria creyendo que es ayer. El formato 'en-CA' es justo AAAA-MM-DD.
+const FORMATO_HOY_ESPANA = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' });
 function fechaDeHoy() {
-    const hoy = new Date();
-    const mes = String(hoy.getMonth() + 1).padStart(2, '0');
-    const dia = String(hoy.getDate()).padStart(2, '0');
-    return `${hoy.getFullYear()}-${mes}-${dia}`;
+    return FORMATO_HOY_ESPANA.format(new Date());
 }
 
 // fechaAnterior: la que ya tenia el concierto al editar. Se puede dejar aunque sea pasada, pero no cambiar a otra pasada
