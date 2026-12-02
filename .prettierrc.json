@@ -4,5 +4,18 @@
     "singleQuote": true,
     "trailingComma": "none",
     "arrowParens": "avoid",
-    "overrides": [{ "files": "*.css", "options": { "tabWidth": 2 } }]
+    "overrides": [
+        {
+            "files": "*.css",
+            "options": {
+                "tabWidth": 2
+            }
+        },
+        {
+            "files": ["package.json", "package-lock.json"],
+            "options": {
+                "tabWidth": 2
+            }
+        }
+    ]
 }

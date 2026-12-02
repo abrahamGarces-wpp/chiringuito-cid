@@ -1,6 +1,6 @@
 // Credenciales del admin, bloqueo por intentos fallidos y redirecciones del login.
 
-const { test, describe, beforeEach } = require('node:test');
+const { test, describe, beforeEach, mock } = require('node:test');
 const assert = require('node:assert/strict');
 const { CONTRASENA } = require('./apoyo');
 const { comprobarCredenciales, tiempoBloqueo, registrarFallo, limpiarFallos } = require('../servicios/sesion');
@@ -34,6 +34,15 @@ describe('bloqueo por intentos fallidos', () => {
     test('el bloqueo de una ip no afecta a otra', () => {
         for (let i = 0; i < 5; i++) registrarFallo(IP);
         assert.equal(tiempoBloqueo('10.0.0.2'), 0);
+    });
+    test('los fallos de hace mas de 15 minutos se olvidan', t => {
+        mock.timers.enable({ apis: ['Date'], now: Date.parse('2099-01-01T10:00:00Z') });
+        t.after(() => mock.timers.reset());
+        for (let i = 0; i < 4; i++) registrarFallo(IP);
+        mock.timers.tick(16 * 60 * 1000);
+        registrarFallo('10.0.0.9'); // cualquier fallo nuevo hace limpieza
+        registrarFallo(IP);
+        assert.equal(tiempoBloqueo(IP), 0);
     });
     test('un login correcto borra los fallos', () => {
         for (let i = 0; i < 4; i++) registrarFallo(IP);
