@@ -4,7 +4,7 @@
 //
 // Pocas y ligeras, para que vaya fino tambien en moviles lentos:
 // - solo se anima la posicion (y) y la opacidad, que el navegador mueve sin recalcular la pagina
-// - cada cosa se anima UNA vez (once: true); al volver a subir no se repite
+// - las cosas aparecen al entrar en pantalla, se van al salir y vuelven a aparecer al volver (toggleActions)
 // - el parallax solo en pantallas grandes
 // - si la persona pide menos movimiento (sistema o panel de accesibilidad), no se anima nada
 
@@ -16,6 +16,11 @@ const sinMovimiento = () =>
 
 // Curva de salida rapida y frenada: lo que entra arranca rapido y se posa suave
 const CURVA = 'power3.out';
+
+// toggleActions dice que hacer en cada uno de los 4 momentos del scroll:
+// al entrar bajando / al salir por arriba / al volver a entrar subiendo / al salir por abajo.
+// 'play reverse play reverse' = aparece al entrar y se va al salir, por arriba o por abajo, todas las veces.
+const IR_Y_VOLVER = 'play reverse play reverse';
 
 // Entrada de la portada al cargar: los textos suben un poco, uno detras de otro
 function animarPortada() {
@@ -32,7 +37,7 @@ function animarRevelar() {
     gsap.utils.toArray('.revelar').forEach(bloque => {
         gsap.fromTo(bloque,
             { opacity: 0, y: 24 },
-            { opacity: 1, y: 0, duration: 0.7, ease: CURVA, scrollTrigger: { trigger: bloque, start: 'top 92%', once: true } }
+            { opacity: 1, y: 0, duration: 0.7, ease: CURVA, scrollTrigger: { trigger: bloque, start: 'top 92%', end: 'bottom 8%', toggleActions: IR_Y_VOLVER } }
         );
     });
 
@@ -40,7 +45,7 @@ function animarRevelar() {
     gsap.utils.toArray('.revelar-grupo').forEach(grupo => {
         gsap.fromTo(grupo.children,
             { opacity: 0, y: 16 },
-            { opacity: 1, y: 0, duration: 0.6, ease: CURVA, stagger: 0.06, scrollTrigger: { trigger: grupo, start: 'top 92%', once: true } }
+            { opacity: 1, y: 0, duration: 0.6, ease: CURVA, stagger: 0.06, scrollTrigger: { trigger: grupo, start: 'top 92%', end: 'bottom 8%', toggleActions: IR_Y_VOLVER } }
         );
     });
 }
@@ -51,7 +56,7 @@ function animarFotos() {
     gsap.utils.toArray('.foto-revelar').forEach(foto => {
         gsap.fromTo(foto,
             { clipPath: 'inset(100% 0% 0% 0%)' },
-            { clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'power3.inOut', scrollTrigger: { trigger: foto, start: 'top 88%', once: true } }
+            { clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'power3.inOut', scrollTrigger: { trigger: foto, start: 'top 88%', end: 'bottom 12%', toggleActions: IR_Y_VOLVER } }
         );
     });
 }
@@ -74,8 +79,8 @@ function animarParallax() {
             );
             if (rapido) {
                 gsap.fromTo(foto.parentElement,
-                    { y: 60 },
-                    { y: -40, ease: 'none', scrollTrigger: { trigger: foto.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.4 } }
+                    { y: 80 },
+                    { y: -110, ease: 'none', scrollTrigger: { trigger: foto.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.4 } }
                 );
             }
         });
@@ -87,10 +92,15 @@ function animarParallax() {
 function animarTarjetas() {
     if (sinMovimiento()) return;
     gsap.set('.tarjeta-evento', { opacity: 0, y: 24 });
+    const aparecer = lote => gsap.to(lote, { opacity: 1, y: 0, duration: 0.6, ease: CURVA, stagger: 0.07, overwrite: true });
+    const irse = lote => gsap.to(lote, { opacity: 0, y: 24, duration: 0.35, ease: 'power2.in', overwrite: true });
     ScrollTrigger.batch('.tarjeta-evento', {
         start: 'top 94%',
-        once: true,
-        onEnter: lote => gsap.to(lote, { opacity: 1, y: 0, duration: 0.6, ease: CURVA, stagger: 0.07, overwrite: true })
+        end: 'bottom 6%',
+        onEnter: aparecer,
+        onLeave: irse,
+        onEnterBack: aparecer,
+        onLeaveBack: irse
     });
     // Las tarjetas acaban de cambiar el alto de la pagina: ScrollTrigger recalcula donde empieza cada animacion
     ScrollTrigger.refresh();

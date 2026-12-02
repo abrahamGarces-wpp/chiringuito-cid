@@ -65,7 +65,7 @@ function crearPanelAccesibilidad() {
     panel.innerHTML = `
         <div class="flex items-center justify-between mb-s">
             <h2 class="playfair fs-xl">Accesibilidad</h2>
-            <button type="button" class="boton-cerrar-panel redes" aria-label="Cerrar">
+            <button type="button" class="boton-cerrar-panel boton-icono" aria-label="Cerrar">
                 <svg class="icono" aria-hidden="true"><use href="img/iconos.svg#cerrar"/></svg>
             </button>
         </div>

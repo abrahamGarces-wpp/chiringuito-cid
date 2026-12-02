@@ -29,11 +29,13 @@ async function pintarProximoConcierto() {
                 <span class="antetitulo fs-xs">${nombreMes}</span>
             </span>
             <span class="flex flex-col">
-                <span class="antetitulo fs-xs c-acento">Próximo concierto</span>
+                <span class="antetitulo fs-xs texto-banner">Próximo concierto</span>
                 <span class="playfair fs-xl">${escapar(proximo.artista)}</span>
                 <span class="fs-sm">${escapar(proximo.estilo)} · ${escapar(proximo.hora.slice(0, 5))} h</span>
             </span>
         `;
+        // El enlace lleva directo a la tarjeta de ese concierto en la pagina de conciertos
+        tarjeta.href = `conciertos.html#concierto-${proximo.id}`;
         tarjeta.hidden = false;
     } catch (error) {
         tarjeta.hidden = true;

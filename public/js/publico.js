@@ -78,7 +78,7 @@ function pintarCarrusel(destacados) {
                 <div class="flex flex-wrap items-center gap-m fs-sm mt-xs">
                     <span class="dato capitalizar"><svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#calendario"/></svg>${formatearFecha(concierto)}</span>
                     <span class="dato"><svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#reloj"/></svg>${concierto.hora.slice(0, 5)} h</span>
-                    <span class="etiqueta etiqueta-cristal">${formatearPrecio(concierto)}</span>
+                    <span class="etiqueta etiqueta-precio">${formatearPrecio(concierto)}</span>
                 </div>
                 <a href="${enlaceReserva(concierto)}" target="_blank" rel="noopener" class="boton boton-acento w-ajustado mt-s">
                     Reservar para este concierto
@@ -108,12 +108,13 @@ function pintarCarrusel(destacados) {
 function crearTarjeta(concierto) {
     const tarjeta = document.createElement('article');
     tarjeta.classList.add('tarjeta-evento');
+    tarjeta.id = `concierto-${concierto.id}`;
     tarjeta.innerHTML = `
         <div class="tarjeta-evento-imagen">
             <img src="${concierto.imagen_url}" alt="" loading="lazy" width="600" height="375">
             <div class="tarjeta-evento-insignias">
                 <span class="etiqueta etiqueta-cristal">${concierto.estilo}</span>
-                <span class="etiqueta etiqueta-acento">${formatearPrecio(concierto)}</span>
+                <span class="etiqueta etiqueta-precio">${formatearPrecio(concierto)}</span>
             </div>
         </div>
         <div class="tarjeta-evento-texto">
@@ -163,6 +164,16 @@ function pintarProximos(filtro = 'todos') {
     animarTarjetas();
 }
 
+// Si se llega con un enlace tipo conciertos.html#concierto-3 (desde la portada), baja hasta esa tarjeta y la resalta
+function irAlConciertoDelEnlace() {
+    if (!location.hash.startsWith('#concierto-')) return;
+    const tarjeta = document.querySelector(location.hash);
+    if (!tarjeta) return;
+    tarjeta.scrollIntoView({ behavior: sinMovimiento() ? 'auto' : 'smooth', block: 'center' });
+    tarjeta.classList.add('resaltada');
+    setTimeout(() => tarjeta.classList.remove('resaltada'), 2500);
+}
+
 // Filtros: Todos / Entrada libre / Destacados
 document.querySelectorAll('.chip').forEach(chip => {
     chip.addEventListener('click', () => {
@@ -201,6 +212,7 @@ async function cargarPagina() {
 
         pintarCarrusel(proximosConciertos.filter(concierto => concierto.destacado));
         pintarProximos();
+        irAlConciertoDelEnlace();
     } catch (error) {
         lista.setAttribute('aria-busy', 'false');
         lista.innerHTML = `
