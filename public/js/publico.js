@@ -79,7 +79,7 @@ function pintarCarrusel(destacados) {
                 <div class="flex flex-wrap items-center gap-m fs-sm mt-xs">
                     <span class="dato capitalizar"><svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#calendario"/></svg>${escapar(formatearFecha(original))}</span>
                     <span class="dato"><svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#reloj"/></svg>${concierto.hora.slice(0, 5)} h</span>
-                    <span class="etiqueta etiqueta-precio">${formatearPrecio(original)}</span>
+                    <span class="fs-lg fw-bold">${formatearPrecio(original)}</span>
                 </div>
                 <a href="${escapar(enlaceReserva(original))}" target="_blank" rel="noopener" class="boton boton-acento w-ajustado mt-s">
                     Reservar para este concierto
@@ -115,20 +115,20 @@ function crearTarjeta(original) {
         <div class="tarjeta-evento-imagen">
             <img src="${concierto.imagen_url}" alt="" loading="lazy" width="600" height="375">
             <div class="tarjeta-evento-insignias">
-                <span class="etiqueta etiqueta-cristal">${concierto.estilo}</span>
                 <span class="etiqueta etiqueta-precio">${formatearPrecio(original)}</span>
             </div>
         </div>
         <div class="tarjeta-evento-texto">
-            <p class="dato antetitulo fs-xs c-primario">
-                <svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#calendario"/></svg>
-                ${escapar(formatearFecha(original))} · ${concierto.hora.slice(0, 5)} h
-            </p>
+            <p class="antetitulo fs-xs c-primario">${concierto.estilo}</p>
             <h3 class="titulo-bloque fs-xxl">
-                ${concierto.destacado ? '<svg class="icono icono-s c-acento" aria-label="Destacado"><use href="img/iconos.svg#estrella"/></svg>' : ''}
+                ${concierto.destacado ? '<svg class="icono icono-s c-primario" aria-label="Destacado"><use href="img/iconos.svg#estrella"/></svg>' : ''}
                 ${concierto.artista}
             </h3>
-            <p class="c-suave">${concierto.descripcion}</p>
+            <p class="fecha-y-hora fs-sm fw-bold">
+                <span class="dato capitalizar"><svg class="icono icono-s c-primario" aria-hidden="true"><use href="img/iconos.svg#calendario"/></svg>${escapar(formatearFecha(original))}</span>
+                <span class="dato"><svg class="icono icono-s c-primario" aria-hidden="true"><use href="img/iconos.svg#reloj"/></svg>${concierto.hora.slice(0, 5)} h</span>
+            </p>
+            <p class="descripcion c-suave">${concierto.descripcion}</p>
             <div class="tarjeta-evento-pie">
                 ${pintarRedes(concierto)}
                 <a href="${escapar(enlaceReserva(original))}" target="_blank" rel="noopener" class="enlace-reservar">
@@ -171,9 +171,13 @@ function irAlConciertoDelEnlace() {
     if (!location.hash.startsWith('#concierto-')) return;
     const tarjeta = document.querySelector(location.hash);
     if (!tarjeta) return;
-    tarjeta.scrollIntoView({ behavior: sinMovimiento() ? 'auto' : 'smooth', block: 'center' });
-    tarjeta.classList.add('resaltada');
-    setTimeout(() => tarjeta.classList.remove('resaltada'), 2500);
+    // Se espera un momento a que ScrollTrigger termine de recolocar la pagina; si no, devuelve el scroll arriba
+    setTimeout(() => {
+        const destino = tarjeta.getBoundingClientRect().top + window.scrollY - (window.innerHeight - tarjeta.offsetHeight) / 2;
+        window.scrollTo({ top: destino, behavior: 'instant' });
+        tarjeta.classList.add('resaltada');
+        setTimeout(() => tarjeta.classList.remove('resaltada'), 2500);
+    }, 150);
 }
 
 // Filtros: Todos / Entrada libre / Destacados

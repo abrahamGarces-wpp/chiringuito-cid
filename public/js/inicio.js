@@ -26,7 +26,10 @@ async function pintarProximoConcierto() {
             <span class="flex flex-col">
                 <span class="antetitulo fs-xs texto-banner">Próximo concierto</span>
                 <span class="playfair fs-xl">${escapar(proximo.artista)}</span>
-                <span class="fs-sm">${escapar(proximo.estilo)} · ${escapar(proximo.hora.slice(0, 5))} h</span>
+                <span class="flex flex-wrap gap-s fs-sm">
+                    <span>${escapar(proximo.estilo)}</span>
+                    <span class="dato"><svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#reloj"/></svg>${escapar(proximo.hora.slice(0, 5))} h</span>
+                </span>
             </span>
         `;
         // El enlace lleva directo a la tarjeta de ese concierto en la pagina de conciertos
