@@ -20,12 +20,14 @@
     <!-- Avisos: sesion caducada, sesion cerrada o error al entrar. Los rellena el JS -->
     <p id="login-aviso" class="login-aviso" role="alert" hidden></p>
 
-    <form id="formulario-login" class="formulario">
+    <form id="formulario-login" class="formulario" novalidate>
       <label for="usuario">Usuario</label>
       <input type="text" id="usuario" name="usuario" autocomplete="username" required>
+      <p class="campo-error-mensaje" id="error-usuario"></p>
 
       <label for="contrasena">Contraseña</label>
       <input type="password" id="contrasena" name="contrasena" autocomplete="current-password" required>
+      <p class="campo-error-mensaje" id="error-contrasena"></p>
 
       <button type="submit" class="boton boton-principal">Entrar</button>
     </form>

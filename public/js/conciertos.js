@@ -391,7 +391,9 @@ descripcion.addEventListener('input', actualizarContador);
 // Las mismas reglas que el servidor, para avisar al salir de cada campo y no al guardar
 const REGLAS = {
     artista: valor => !valor ? 'Escribe el nombre del artista o banda' : errorNombre(valor),
-    fecha: valor => !valor ? 'Elige una fecha'
+    // badInput: el navegador tiene algo escrito que no es una fecha real (por ejemplo, 30/02)
+    fecha: (valor, campo) => campo.validity.badInput ? 'Esa fecha no existe, revisa el día y el mes'
+        : !valor ? 'Elige una fecha'
         : valor < fechaDeHoy() && valor !== fechaOriginal ? 'La fecha no puede ser anterior a hoy' : null,
     hora: valor => !valor ? 'Elige una hora' : null,
     descripcion: valor => !valor ? 'Escribe una descripción'

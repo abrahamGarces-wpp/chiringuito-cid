@@ -1725,6 +1725,11 @@ em {
   border-left: 4px solid var(--c-acento);
 }
 
+.login-aviso-error {
+  border-left-color: var(--rojo);
+  color: var(--rojo);
+}
+
 .login-volver {
   color: var(--verde);
   text-decoration: underline;
