@@ -59,6 +59,7 @@ function activarMenuMovil() {
         boton.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
         icono.setAttribute('href', `img/iconos.svg#${abierto ? 'cerrar' : 'menu'}`);
         document.body.style.overflow = abierto ? 'hidden' : '';
+        document.body.classList.toggle('menu-abierto', abierto);
     }
 
     boton.addEventListener('click', () => ponerMenu(!menu.classList.contains('abierto')));

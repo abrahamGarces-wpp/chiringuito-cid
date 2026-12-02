@@ -115,15 +115,16 @@ function crearTarjeta(original) {
         <div class="tarjeta-evento-imagen">
             <img src="${concierto.imagen_url}" alt="" loading="lazy" width="600" height="375">
             <div class="tarjeta-evento-insignias">
+                ${concierto.destacado ? '<span class="etiqueta-estilo"><svg class="icono icono-s estrella" aria-hidden="true"><use href="img/iconos.svg#estrella"/></svg>Destacado</span>' : ''}
                 <span class="etiqueta-precio">${formatearPrecio(original)}</span>
             </div>
         </div>
         <div class="tarjeta-evento-texto">
-            <p class="antetitulo fs-xs c-primario">${concierto.estilo}</p>
-            <h3 class="titulo-bloque fs-xxl">
-                ${concierto.destacado ? '<svg class="icono icono-s c-primario" aria-label="Destacado"><use href="img/iconos.svg#estrella"/></svg>' : ''}
-                ${concierto.artista}
-            </h3>
+            <h3 class="playfair fs-xl" title="${concierto.artista}">${concierto.artista}</h3>
+            <p class="estilo-musical">
+                <svg class="icono c-primario" aria-hidden="true"><use href="img/iconos.svg#musica"/></svg>
+                <span>${concierto.estilo}</span>
+            </p>
             <p class="fecha-y-hora fs-sm fw-bold">
                 <span class="dato capitalizar"><svg class="icono icono-s c-primario" aria-hidden="true"><use href="img/iconos.svg#calendario"/></svg>${escapar(formatearFecha(original))}</span>
                 <span class="dato"><svg class="icono icono-s c-primario" aria-hidden="true"><use href="img/iconos.svg#reloj"/></svg>${concierto.hora.slice(0, 5)} h</span>

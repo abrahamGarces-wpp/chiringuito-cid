@@ -28,18 +28,51 @@ function aplicarTema(tema) {
     requestAnimationFrame(() => requestAnimationFrame(() => raiz.classList.remove('cambiando-tema')));
 }
 
-// La navbar se carga despues (componentes.js), por eso esto se llama cuando ya esta en la pagina
+// La navbar se carga despues (componentes.js), por eso esto se llama cuando ya esta en la pagina.
+// Un boton con el icono del tema elegido; al pulsarlo se despliega un menu con Claro, Oscuro y Sistema.
+const ICONO_TEMA = { claro: 'sol', oscuro: 'luna', sistema: 'pantalla' };
+
 function conectarSelectorTema() {
-    const botones = document.querySelectorAll('.selector-tema button');
-    const marcar = tema => botones.forEach(boton => boton.setAttribute('aria-pressed', boton.dataset.tema === tema));
+    const boton = document.querySelector('.selector-tema-boton');
+    const menu = document.getElementById('menu-tema');
+    const opciones = menu.querySelectorAll('[data-tema]');
+
+    function marcar(tema) {
+        opciones.forEach(opcion => opcion.setAttribute('aria-checked', opcion.dataset.tema === tema));
+        boton.querySelector('use').setAttribute('href', `img/iconos.svg#${ICONO_TEMA[tema]}`);
+        boton.setAttribute('aria-label', `Tema: ${tema}. Cambiar tema`);
+    }
+
+    function abrir() {
+        menu.classList.add('abierto');
+        boton.setAttribute('aria-expanded', 'true');
+        menu.querySelector('[aria-checked="true"]')?.focus();
+    }
+
+    function cerrar(devolverFoco = true) {
+        menu.classList.remove('abierto');
+        boton.setAttribute('aria-expanded', 'false');
+        if (devolverFoco) boton.focus();
+    }
 
     marcar(leerPreferencias().tema || 'sistema');
-    botones.forEach(boton => {
-        boton.addEventListener('click', () => {
-            guardarPreferencia('tema', boton.dataset.tema);
-            aplicarTema(boton.dataset.tema);
-            marcar(boton.dataset.tema);
+
+    boton.addEventListener('click', () => (menu.classList.contains('abierto') ? cerrar() : abrir()));
+    opciones.forEach(opcion => {
+        opcion.addEventListener('click', () => {
+            guardarPreferencia('tema', opcion.dataset.tema);
+            aplicarTema(opcion.dataset.tema);
+            marcar(opcion.dataset.tema);
+            cerrar();
         });
+    });
+
+    // Se cierra con Escape o pulsando fuera
+    document.addEventListener('keydown', evento => {
+        if (evento.key === 'Escape' && menu.classList.contains('abierto')) cerrar();
+    });
+    document.addEventListener('click', evento => {
+        if (menu.classList.contains('abierto') && !menu.contains(evento.target) && !boton.contains(evento.target)) cerrar(false);
     });
 }
 
@@ -85,7 +118,7 @@ function crearPanelAccesibilidad() {
                 Pausar animaciones <span class="interruptor-pista" aria-hidden="true"></span>
             </button>
         </div>
-        <button type="button" class="enlace-restablecer">Restablecer</button>
+        <button type="button" class="enlace-restablecer">Restablecer ajustes predeterminados</button>
     `;
 
     document.body.append(panel, boton);
