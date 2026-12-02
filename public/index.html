@@ -4,8 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chiringuito CID - Conciertos</title>
+
+  <!-- Letras: Playfair Display para titulos y Lato para el texto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap">
+
+  <!-- Swiper (carrusel): su CSS va antes del nuestro para que el nuestro pueda cambiarlo -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css" integrity="sha384-gAPqlBuTCdtVcYt9ocMOYWrnBZ4XSL6q+4eXqwNycOr4iFczhNKtnYhF3NEXJM51" crossorigin="anonymous">
   <link rel="stylesheet" href="css/estilos.css">
+
+  <!-- Librerias: Swiper para el carrusel, GSAP + ScrollTrigger para las animaciones al hacer scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js" integrity="sha384-2UI1PfnXFjVMQ7/ZDEF70CR943oH3v6uZrFQGGqJYlvhh4g6z6uVktxYbOlAczav" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous" defer></script>
+
   <script src="js/componentes.js" defer></script>
+  <script src="js/animaciones.js" defer></script>
   <script src="js/publico.js" defer></script>
 </head>
 <body>
@@ -15,23 +30,28 @@
 
   <main>
 
-    <!-- Carrusel de conciertos destacados: el JS pinta una diapositiva por cada uno -->
-    <section class="destacados" aria-label="Conciertos destacados">
-      <div id="carrusel-destacados" class="carrusel"></div>
+    <!-- Carrusel de conciertos destacados (Swiper): el JS pinta una diapositiva por cada uno -->
+    <section class="destacados bg-negro" aria-label="Conciertos destacados">
+      <div class="swiper carrusel">
+        <div id="carrusel-destacados" class="swiper-wrapper"></div>
+        <div class="swiper-pagination"></div>
+      </div>
       <button type="button" id="carrusel-anterior" class="carrusel-boton" aria-label="Anterior">‹</button>
       <button type="button" id="carrusel-siguiente" class="carrusel-boton" aria-label="Siguiente">›</button>
     </section>
 
     <!-- Proximos eventos: el JS pinta una tarjeta por cada concierto -->
-    <section id="proximos" class="proximos">
-      <h2>Próximos eventos</h2>
-      <div id="lista-proximos" class="lista-proximos"></div>
+    <section id="proximos" class="proximos bg-crema py-l anima-subir">
+      <div class="contenedor">
+        <h2 class="fs-xl mb-m">Próximos eventos</h2>
+        <div id="lista-proximos" class="rejilla"></div>
+      </div>
     </section>
 
   </main>
 
   <!-- Hueco para el componente footer (components/footer.html) -->
-  <footer id="footer" class="pie"></footer>
+  <footer id="footer" class="pie bg-negro c-blanco py-m anima-subir"></footer>
 
 </body>
 </html>
