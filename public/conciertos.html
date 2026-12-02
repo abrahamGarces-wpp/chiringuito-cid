@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chiringuito CID | Conciertos</title>
+
+  <!-- Letras: Playfair Display para titulos y Lato para el texto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap">
+
+  <!-- Swiper (carrusel): su CSS va antes del nuestro para que el nuestro pueda cambiarlo -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css" integrity="sha384-gAPqlBuTCdtVcYt9ocMOYWrnBZ4XSL6q+4eXqwNycOr4iFczhNKtnYhF3NEXJM51" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/estilos.css">
+
+  <!-- Librerias: Swiper para el carrusel, GSAP + ScrollTrigger para las animaciones al hacer scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js" integrity="sha384-2UI1PfnXFjVMQ7/ZDEF70CR943oH3v6uZrFQGGqJYlvhh4g6z6uVktxYbOlAczav" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous" defer></script>
+
+  <script src="js/componentes.js" defer></script>
+  <script src="js/animaciones.js" defer></script>
+  <script src="js/publico.js" defer></script>
+</head>
+<body>
+
+  <!-- Hueco para el componente navbar (components/navbar.html) -->
+  <header id="navbar" class="cabecera-publica"></header>
+
+  <main>
+
+    <!-- Portada de la agenda: foto de fondo a pantalla completa -->
+    <section class="banner banner-pantalla py-xl">
+      <div class="contenedor contenedor-s flex flex-col items-center gap-s centrado">
+        <p class="lato c-verde fs-xs mayusculas">Agenda musical</p>
+        <h1 class="playfair c-blanco fs-titulo-banner cursiva">Conciertos</h1>
+        <p class="lato c-blanco fs-mdg texto-suave lh-amplio mt-xs">Los mejores grupos y artistas del panorama nacional e internacional, junto al Mediterráneo.</p>
+      </div>
+    </section>
+
+    <!-- Carrusel de conciertos destacados (Swiper): el JS pinta una diapositiva por cada uno -->
+    <section class="bg-negro py-l anima-subir" aria-label="Conciertos destacados">
+      <div class="contenedor contenedor-m">
+        <p class="flex items-center justify-center gap-xs mb-s lato c-dorado fs-xs mayusculas">
+          <img src="img/iconos/musica-dorado.png" alt="" class="icono-xs">
+          Destacados
+        </p>
+        <h2 class="playfair c-blanco fw-bold fs-titulo-h2 centrado mb-m">Los mejores conciertos del verano</h2>
+
+        <div class="swiper carrusel">
+          <div id="carrusel-destacados" class="swiper-wrapper"></div>
+          <div class="swiper-button-prev" aria-label="Concierto destacado anterior"></div>
+          <div class="swiper-button-next" aria-label="Siguiente concierto destacado"></div>
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proximos eventos: el JS pinta una tarjeta por cada concierto -->
+    <section id="proximos" class="bg-crema py-l">
+      <div class="contenedor contenedor-l">
+        <h2 class="flex items-center gap-s mb-m playfair c-negro fs-xl">
+          <img src="img/iconos/musica-verde.png" alt="" class="icono-m">
+          Próximos eventos
+        </h2>
+        <div id="lista-proximos" class="rejilla-conciertos"></div>
+      </div>
+    </section>
+
+    <!-- Suscripcion a la agenda -->
+    <section class="bg-verde py-m anima-subir">
+      <div class="contenedor contenedor-s centrado">
+        <h2 class="playfair c-blanco fs-xl mb-xs">No te pierdas ningún concierto</h2>
+        <p class="lato c-blanco fs-md mb-m">Síguenos en redes sociales o escríbenos para recibir la agenda en tu correo.</p>
+        <form id="formulario-suscripcion" class="suscripcion flex gap-s mx-auto columna-movil">
+          <label for="email-suscripcion" class="solo-lector">Correo electrónico</label>
+          <input type="email" id="email-suscripcion" placeholder="tu@email.com" required>
+          <button type="submit" class="boton boton-dorado">Suscribirse</button>
+        </form>
+        <p id="aviso-suscripcion" class="lato c-blanco fs-sm mt-s" role="status" hidden></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Hueco para el componente footer (components/footer.html) -->
+  <footer id="footer" class="bg-negro py-xs anima-subir"></footer>
+
+</body>
+</html>

@@ -1,12 +1,15 @@
 <!-- Componente navbar: se inserta en el <header id="navbar"> de cada pagina publica -->
-<nav class="navbar contenedor flex items-center justify-between">
-  <a href="index.html" class="navbar-logo flex items-center gap-xs">
-    <img src="img/logo.svg" alt="">
-    <span class="serif fs-lg fw-bold oculto-movil">Chiringuito CID</span>
+<nav class="navbar contenedor contenedor-l flex items-center justify-between" aria-label="Navegación principal">
+  <a href="index.html" class="navbar-logo flex items-center" aria-label="Chiringuito CID, inicio">
+    <img src="img/logo.png" alt="">
   </a>
-  <ul class="navbar-enlaces flex items-center gap-m fs-xs mayusculas">
-    <li><a href="index.html">Inicio</a></li>
-    <li><a href="index.html#proximos">Conciertos</a></li>
-    <li><a href="https://wa.me/34910000000" target="_blank" rel="noopener" class="navbar-reservas">Reservas</a></li>
+
+  <!-- Boton de hamburguesa: solo se ve en el movil y abre el menu -->
+  <button type="button" id="navbar-menu" class="navbar-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="navbar-enlaces">☰</button>
+
+  <ul id="navbar-enlaces" class="navbar-enlaces flex items-center gap-m lato fs-xs mayusculas">
+    <li><a href="index.html" class="navbar-enlace">Inicio</a></li>
+    <li><a href="conciertos.html" class="navbar-enlace">Conciertos</a></li>
+    <li><a href="https://wa.me/34910000000" target="_blank" rel="noopener" class="navbar-enlace navbar-reservas">Reservas</a></li>
   </ul>
 </nav>

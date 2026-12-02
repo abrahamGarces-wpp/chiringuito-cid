@@ -1,14 +1,37 @@
 <!-- Componente footer: se inserta en el <footer id="footer"> de cada pagina publica -->
-<div class="footer-contenido contenedor flex flex-col items-center gap-s centrado" id="contacto">
-  <img src="img/logo.svg" alt="Chiringuito CID" class="footer-logo">
-  <address class="footer-contacto fs-sm c-gris">
-    <p class="serif fs-lg c-blanco">Chiringuito CID</p>
-    <p>Mojácar, Almería</p>
-  </address>
-  <ul class="footer-redes flex gap-m fs-sm mayusculas">
-    <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
-    <li><a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a></li>
-    <li><a href="https://wa.me/34910000000" target="_blank" rel="noopener">WhatsApp</a></li>
-  </ul>
-  <p class="footer-legal fs-xs c-gris">© Chiringuito CID</p>
+<div class="contenedor contenedor-l" id="contacto">
+  <div class="footer-columnas flex justify-between gap-l columna-movil">
+
+    <div class="footer-columna flex flex-col gap-s">
+      <img src="img/logo.png" alt="Chiringuito CID" class="footer-logo">
+      <p class="lato c-arena-oscuro fs-sm">Tu chiringuito de referencia en Mojácar Playa. Comidas, paellas, buena música y la mejor cerveza fría.</p>
+    </div>
+
+    <div class="footer-columna flex flex-col gap-xs">
+      <h2 class="lato c-dorado fs-xs fw-medio mayusculas mb-xs">Horarios</h2>
+      <p class="lato c-arena-oscuro fs-sm">Lunes — Jueves: 10:00 – 24:00</p>
+      <p class="lato c-arena-oscuro fs-sm">Viernes — Sábado: 10:00 – 02:00</p>
+      <p class="lato c-arena-oscuro fs-sm">Domingo: 10:00 – 24:00</p>
+      <p class="lato c-dorado fs-sm mt-xs">Abierto todo el año</p>
+    </div>
+
+    <div class="footer-columna flex flex-col gap-s">
+      <h2 class="lato c-dorado fs-xs fw-medio mayusculas">Contacto</h2>
+      <p class="flex items-center gap-xs lato c-arena-oscuro fs-sm">
+        <img src="img/iconos/ubicacion.png" alt="Dirección" class="icono-s">
+        Paseo del Mediterráneo s/n, Mojácar Playa, Almería
+      </p>
+      <a href="tel:+34910000000" class="flex items-center gap-xs lato c-arena-oscuro fs-sm">
+        <img src="img/iconos/telefono.png" alt="Teléfono" class="icono-s">
+        +34 910 000 000
+      </a>
+      <ul class="flex gap-s">
+        <li><a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/iconos/instagram.png" alt="" class="icono-s"></a></li>
+        <li><a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><img src="img/iconos/facebook.png" alt="" class="icono-s"></a></li>
+        <li><a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><img src="img/iconos/youtube.png" alt="" class="icono-s"></a></li>
+      </ul>
+    </div>
+
+  </div>
+  <p class="lato c-gris-dos fs-xs centrado mt-m">© Chiringuito CID — La Buena Vida · Mojácar Playa, Almería</p>
 </div>
