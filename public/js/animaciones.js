@@ -25,7 +25,8 @@ const IR_Y_VOLVER = 'play reverse play reverse';
 // Entrada de la portada al cargar: los textos suben un poco, uno detras de otro
 function animarPortada() {
     if (sinMovimiento()) return;
-    gsap.fromTo('.hero-entrada',
+    gsap.fromTo(
+        '.hero-entrada',
         { opacity: 0, y: 24 },
         { opacity: 1, y: 0, duration: 0.8, ease: CURVA, stagger: 0.08, delay: 0.1 }
     );
@@ -35,17 +36,32 @@ function animarPortada() {
 function animarRevelar() {
     if (sinMovimiento()) return;
     gsap.utils.toArray('.revelar').forEach(bloque => {
-        gsap.fromTo(bloque,
+        gsap.fromTo(
+            bloque,
             { opacity: 0, y: 32 },
-            { opacity: 1, y: 0, duration: 1.1, ease: CURVA, scrollTrigger: { trigger: bloque, start: 'top 88%', end: 'bottom 12%', toggleActions: IR_Y_VOLVER } }
+            {
+                opacity: 1,
+                y: 0,
+                duration: 1.1,
+                ease: CURVA,
+                scrollTrigger: { trigger: bloque, start: 'top 88%', end: 'bottom 12%', toggleActions: IR_Y_VOLVER }
+            }
         );
     });
 
     // En un grupo, cada hijo sale 60 ms despues del anterior
     gsap.utils.toArray('.revelar-grupo').forEach(grupo => {
-        gsap.fromTo(grupo.children,
+        gsap.fromTo(
+            grupo.children,
             { opacity: 0, y: 20 },
-            { opacity: 1, y: 0, duration: 0.9, ease: CURVA, stagger: 0.1, scrollTrigger: { trigger: grupo, start: 'top 90%', end: 'bottom 10%', toggleActions: IR_Y_VOLVER } }
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.9,
+                ease: CURVA,
+                stagger: 0.1,
+                scrollTrigger: { trigger: grupo, start: 'top 90%', end: 'bottom 10%', toggleActions: IR_Y_VOLVER }
+            }
         );
     });
 }
@@ -54,17 +70,35 @@ function animarRevelar() {
 function animarFotos() {
     if (sinMovimiento()) return;
     gsap.utils.toArray('.foto-revelar').forEach(foto => {
-        gsap.fromTo(foto,
+        gsap.fromTo(
+            foto,
             { clipPath: 'inset(100% 0% 0% 0%)' },
-            { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'power3.inOut', scrollTrigger: { trigger: foto, start: 'top 90%', end: 'bottom 10%', toggleActions: IR_Y_VOLVER } }
+            {
+                clipPath: 'inset(0% 0% 0% 0%)',
+                duration: 1.2,
+                ease: 'power3.inOut',
+                scrollTrigger: { trigger: foto, start: 'top 90%', end: 'bottom 10%', toggleActions: IR_Y_VOLVER }
+            }
         );
     });
 
     // La foto pequena de la paella sale despues de la grande: hace falta bajar un poco mas
     gsap.utils.toArray('.foto-encima').forEach(foto => {
-        gsap.fromTo(foto,
+        gsap.fromTo(
+            foto,
             { opacity: 0, scale: 0.94 },
-            { opacity: 1, scale: 1, duration: 0.8, ease: CURVA, scrollTrigger: { trigger: foto.parentElement, start: 'top 62%', end: 'bottom 10%', toggleActions: IR_Y_VOLVER } }
+            {
+                opacity: 1,
+                scale: 1,
+                duration: 0.8,
+                ease: CURVA,
+                scrollTrigger: {
+                    trigger: foto.parentElement,
+                    start: 'top 62%',
+                    end: 'bottom 10%',
+                    toggleActions: IR_Y_VOLVER
+                }
+            }
         );
     });
 }
@@ -77,7 +111,8 @@ function animarParallax() {
     gsap.matchMedia().add('(min-width: 768px)', () => {
         gsap.utils.toArray('.parallax').forEach(foto => {
             const rapido = foto.classList.contains('parallax-rapido');
-            gsap.fromTo(foto,
+            gsap.fromTo(
+                foto,
                 { yPercent: rapido ? -13 : -10 },
                 {
                     yPercent: 0,
@@ -86,9 +121,19 @@ function animarParallax() {
                 }
             );
             if (rapido) {
-                gsap.fromTo(foto.parentElement,
+                gsap.fromTo(
+                    foto.parentElement,
                     { y: 30 },
-                    { y: -40, ease: 'none', scrollTrigger: { trigger: foto.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.4 } }
+                    {
+                        y: -40,
+                        ease: 'none',
+                        scrollTrigger: {
+                            trigger: foto.parentElement,
+                            start: 'top bottom',
+                            end: 'bottom top',
+                            scrub: 0.4
+                        }
+                    }
                 );
             }
         });
@@ -100,7 +145,8 @@ function animarParallax() {
 function animarTarjetas() {
     if (sinMovimiento()) return;
     gsap.set('.tarjeta-evento', { opacity: 0, y: 24 });
-    const aparecer = lote => gsap.to(lote, { opacity: 1, y: 0, duration: 0.9, ease: CURVA, stagger: 0.12, overwrite: true });
+    const aparecer = lote =>
+        gsap.to(lote, { opacity: 1, y: 0, duration: 0.9, ease: CURVA, stagger: 0.12, overwrite: true });
     const irse = lote => gsap.to(lote, { opacity: 0, y: 24, duration: 0.35, ease: 'power2.in', overwrite: true });
     ScrollTrigger.batch('.tarjeta-evento', {
         start: 'top 90%',

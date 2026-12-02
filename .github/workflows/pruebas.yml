@@ -1,19 +1,20 @@
-# Lanza las pruebas en cada PR y en cada cambio de main: si algo se rompe, GitHub lo marca en rojo
+# Lanza las pruebas y comprueba el formato en cada PR y en cada cambio de main: si algo se rompe, GitHub lo marca en rojo
 name: Pruebas
 
 on:
-  pull_request:
-  push:
-    branches: [main]
+    pull_request:
+    push:
+        branches: [main]
 
 jobs:
-  pruebas:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm test
+    pruebas:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+            - run: npm ci
+            - run: npm test
+            - run: npm run comprobar-formato

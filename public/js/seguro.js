@@ -4,7 +4,10 @@
 
 // Convierte & < > " ' en su version de texto: el navegador los ensena, pero nunca los ejecuta
 function escapar(texto) {
-    return String(texto ?? '').replace(/[&<>"']/g, letra => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[letra]);
+    return String(texto ?? '').replace(
+        /[&<>"']/g,
+        letra => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[letra]
+    );
 }
 
 // Solo deja pasar enlaces http:// o https:// (asi no cuela un "javascript:..."); si no, devuelve ''

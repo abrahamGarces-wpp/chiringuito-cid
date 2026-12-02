@@ -34,11 +34,15 @@ function activarNavbarConScroll() {
 
     actualizarNavbar();
     // Como mucho una actualizacion por fotograma, aunque el scroll dispare muchos eventos
-    window.addEventListener('scroll', () => {
-        if (pendiente) return;
-        pendiente = true;
-        requestAnimationFrame(actualizarNavbar);
-    }, { passive: true });
+    window.addEventListener(
+        'scroll',
+        () => {
+            if (pendiente) return;
+            pendiente = true;
+            requestAnimationFrame(actualizarNavbar);
+        },
+        { passive: true }
+    );
 }
 
 // Marca el enlace de la pagina en la que estas

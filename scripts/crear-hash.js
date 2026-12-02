@@ -3,7 +3,7 @@
 const bcrypt = require('bcryptjs');
 
 const contrasena = process.argv[2];
-if(!contrasena){
+if (!contrasena) {
     console.error('Uso: npm run hash -- "mi contraseña"');
     process.exit(1);
 }

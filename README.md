@@ -22,7 +22,7 @@ chiringuito-cid/
 ├── servicios/       # Logica de negocio
 ├── datos/           # Consultas SQL
 ├── db/              # Script SQL de la base de datos
-├── docs/            # Documentacion
+├── docs/            # Documentacion (api.md: rutas y campos de la API)
 ├── public/          # Front (HTML, CSS, JS, imagenes)
 └── test/            # Pruebas automaticas (npm test)
 ```

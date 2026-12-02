@@ -1,28 +1,31 @@
 {
-  "name": "chiringuito-cid",
-  "version": "1.0.0",
-  "private": true,
-  "scripts": {
-    "dev": "node --watch --env-file=.env index.js",
-    "start": "node --env-file-if-exists=.env index.js",
-    "hash": "node scripts/crear-hash.js",
-    "test": "node --test"
-  },
-  "dependencies": {
-    "bcryptjs": "^3.0.3",
-    "express": "^4.21.2",
-    "express-mysql-session": "^3.0.3",
-    "express-session": "^1.19.0",
-    "morgan": "^1.10.0",
-    "mysql2": "^3.26.0"
-  },
-  "overrides": {
-    "mysql2": "$mysql2"
-  },
-  "engines": {
-    "node": ">=22.9"
-  },
-  "devDependencies": {
-    "supertest": "^7.3.2"
-  }
+    "name": "chiringuito-cid",
+    "version": "1.0.0",
+    "private": true,
+    "scripts": {
+        "dev": "node --watch --env-file=.env index.js",
+        "start": "node --env-file-if-exists=.env index.js",
+        "hash": "node scripts/crear-hash.js",
+        "test": "node --test",
+        "formato": "prettier --write .",
+        "comprobar-formato": "prettier --check ."
+    },
+    "dependencies": {
+        "bcryptjs": "^3.0.3",
+        "express": "^4.21.2",
+        "express-mysql-session": "^3.0.3",
+        "express-session": "^1.19.0",
+        "morgan": "^1.10.0",
+        "mysql2": "^3.26.0"
+    },
+    "overrides": {
+        "mysql2": "$mysql2"
+    },
+    "engines": {
+        "node": ">=22.9"
+    },
+    "devDependencies": {
+        "prettier": "3.10.1",
+        "supertest": "^7.3.2"
+    }
 }

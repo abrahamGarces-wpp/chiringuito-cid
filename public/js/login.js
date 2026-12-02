@@ -19,7 +19,8 @@ function volverSeguro() {
     if (esRutaPropia(volver)) return volver;
     if (document.referrer) {
         const anterior = new URL(document.referrer);
-        if (anterior.origin === location.origin && anterior.pathname !== '/login.html') return anterior.pathname + anterior.search;
+        if (anterior.origin === location.origin && anterior.pathname !== '/login.html')
+            return anterior.pathname + anterior.search;
     }
     return '/';
 }
@@ -47,7 +48,8 @@ function marcarCampo(nombre, error) {
 // Devuelve true si estan los dos campos rellenos; si no, marca los vacios y pone el foco en el primero
 function validarCampos() {
     const vacios = Object.keys(CAMPOS_VACIOS).filter(nombre => !document.getElementById(nombre).value.trim());
-    for (const nombre of Object.keys(CAMPOS_VACIOS)) marcarCampo(nombre, vacios.includes(nombre) ? CAMPOS_VACIOS[nombre] : null);
+    for (const nombre of Object.keys(CAMPOS_VACIOS))
+        marcarCampo(nombre, vacios.includes(nombre) ? CAMPOS_VACIOS[nombre] : null);
     if (vacios.length) document.getElementById(vacios[0]).focus();
     return vacios.length === 0;
 }
@@ -65,7 +67,7 @@ function irAVolver() {
 const motivo = MOTIVOS[parametros.get('motivo')];
 if (motivo) mostrarAviso(motivo, parametros.get('motivo') === 'cerrada' ? 'exito' : 'error');
 
-document.getElementById('formulario-login').addEventListener('submit', async (evento) => {
+document.getElementById('formulario-login').addEventListener('submit', async evento => {
     evento.preventDefault();
     if (!validarCampos()) return;
     const boton = evento.submitter;

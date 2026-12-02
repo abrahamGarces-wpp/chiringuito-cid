@@ -15,23 +15,28 @@ process.env.SESION_MINUTOS = '30';
 const conciertos = new Map();
 let siguienteId = 1;
 const datosFalsos = {
-    async listarConciertos(){
+    async listarConciertos() {
         return [...conciertos.values()].sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
     },
-    async obtenerConciertoPorId(id){
+    async obtenerConciertoPorId(id) {
         return conciertos.get(Number(id)) ?? null;
     },
-    async crearConcierto(concierto){
+    async crearConcierto(concierto) {
         const id = siguienteId++;
-        conciertos.set(id, {...concierto, id, precio: concierto.precio ?? 0, destacado: concierto.destacado ?? false});
+        conciertos.set(id, {
+            ...concierto,
+            id,
+            precio: concierto.precio ?? 0,
+            destacado: concierto.destacado ?? false
+        });
         return id;
     },
-    async modificarConcierto(id, concierto){
-        if(!conciertos.has(Number(id))) return false;
-        conciertos.set(Number(id), {...concierto, id: Number(id)});
+    async modificarConcierto(id, concierto) {
+        if (!conciertos.has(Number(id))) return false;
+        conciertos.set(Number(id), { ...concierto, id: Number(id) });
         return true;
     },
-    async eliminarConcierto(id){
+    async eliminarConcierto(id) {
         return conciertos.delete(Number(id));
     }
 };
@@ -43,24 +48,24 @@ const sesionEnMemoria = session({
     resave: false,
     saveUninitialized: false,
     rolling: true,
-    cookie: {httpOnly: true, sameSite: 'lax', maxAge: 24 * 60 * 60 * 1000}
+    cookie: { httpOnly: true, sameSite: 'lax', maxAge: 24 * 60 * 60 * 1000 }
 });
 
-function sustituir(modulo, exportado){
+function sustituir(modulo, exportado) {
     const ruta = require.resolve(path.join(__dirname, '..', modulo));
-    require.cache[ruta] = {id: ruta, filename: ruta, loaded: true, exports: exportado};
+    require.cache[ruta] = { id: ruta, filename: ruta, loaded: true, exports: exportado };
 }
 sustituir('datos/conciertos', datosFalsos);
 sustituir('config/sesion', sesionEnMemoria);
 
 // Vacia la lista entre pruebas
-function reiniciarDatos(){
+function reiniciarDatos() {
     conciertos.clear();
     siguienteId = 1;
 }
 
 // Un concierto valido con fecha futura; se puede cambiar cualquier campo
-function conciertoValido(cambios = {}){
+function conciertoValido(cambios = {}) {
     return {
         artista: 'Banda de Prueba',
         fecha: '2099-07-15',
@@ -77,4 +82,4 @@ function conciertoValido(cambios = {}){
     };
 }
 
-module.exports = {CONTRASENA, reiniciarDatos, conciertoValido};
+module.exports = { CONTRASENA, reiniciarDatos, conciertoValido };

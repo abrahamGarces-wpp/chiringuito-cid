@@ -107,11 +107,15 @@ function pintarCarrusel(destacados) {
     document.querySelectorAll('.carrusel-boton').forEach(boton => (boton.hidden = !hayVarias));
     carruselSwiper = new Swiper('.carrusel', {
         slidesPerView: 1,
-        loop: hayVarias,          // al llegar al final vuelve al principio
-        speed: 700,               // lo que tarda en pasar de una diapositiva a otra, en milisegundos
+        loop: hayVarias, // al llegar al final vuelve al principio
+        speed: 700, // lo que tarda en pasar de una diapositiva a otra, en milisegundos
         grabCursor: true,
         keyboard: { enabled: true },
-        a11y: { prevSlideMessage: t('conciertos.anterior'), nextSlideMessage: t('conciertos.siguiente'), paginationBulletMessage: t('conciertos.ir_a') },
+        a11y: {
+            prevSlideMessage: t('conciertos.anterior'),
+            nextSlideMessage: t('conciertos.siguiente'),
+            paginationBulletMessage: t('conciertos.ir_a')
+        },
         navigation: { prevEl: '.carrusel-anterior', nextEl: '.carrusel-siguiente' },
         pagination: { el: '.swiper-pagination', clickable: true }
     });
@@ -187,7 +191,8 @@ function irAlConciertoDelEnlace() {
     if (!tarjeta) return;
     // Se espera un momento a que ScrollTrigger termine de recolocar la pagina; si no, devuelve el scroll arriba
     setTimeout(() => {
-        const destino = tarjeta.getBoundingClientRect().top + window.scrollY - (window.innerHeight - tarjeta.offsetHeight) / 2;
+        const destino =
+            tarjeta.getBoundingClientRect().top + window.scrollY - (window.innerHeight - tarjeta.offsetHeight) / 2;
         window.scrollTo({ top: destino, behavior: 'instant' });
         tarjeta.classList.add('resaltada');
         setTimeout(() => tarjeta.classList.remove('resaltada'), 2500);
