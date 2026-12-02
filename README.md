@@ -43,7 +43,7 @@ chiringuito-cid/
 
 3. Con MySQL arrancado, abrir DBeaver, crear una conexion a MySQL y ejecutar como script:
    - `db/schema.sql`: crea la base y la tabla. Se puede relanzar: no borra nada.
-   - `db/datos-ejemplo.sql` (opcional): conciertos inventados, dos pasados y el resto futuros. Solo inserta si la tabla esta vacia.
+   - `db/datos-ejemplo.sql` (opcional): los conciertos de ejemplo. Solo inserta si la tabla esta vacia.
 
    Para empezar de cero hay que borrar la tabla a mano (`DROP TABLE conciertos;`) antes de relanzarlos.
 
