@@ -30,6 +30,33 @@ function mostrarAviso(texto, tipo) {
     aviso.hidden = false;
 }
 
+// Campo vacio: borde rojo y el mensaje debajo, igual que en el formulario del panel
+const CAMPOS_VACIOS = {
+    usuario: 'Escribe el usuario',
+    contrasena: 'Escribe la contraseña'
+};
+
+function marcarCampo(nombre, error) {
+    const campo = document.getElementById(nombre);
+    campo.classList.toggle('campo-error', Boolean(error));
+    campo.setAttribute('aria-invalid', String(Boolean(error)));
+    campo.setAttribute('aria-describedby', `error-${nombre}`);
+    document.getElementById(`error-${nombre}`).textContent = error ?? '';
+}
+
+// Devuelve true si estan los dos campos rellenos; si no, marca los vacios y pone el foco en el primero
+function validarCampos() {
+    const vacios = Object.keys(CAMPOS_VACIOS).filter(nombre => !document.getElementById(nombre).value.trim());
+    for (const nombre of Object.keys(CAMPOS_VACIOS)) marcarCampo(nombre, vacios.includes(nombre) ? CAMPOS_VACIOS[nombre] : null);
+    if (vacios.length) document.getElementById(vacios[0]).focus();
+    return vacios.length === 0;
+}
+
+// Al escribir se quita el error de ese campo
+for (const nombre of Object.keys(CAMPOS_VACIOS)) {
+    document.getElementById(nombre).addEventListener('input', () => marcarCampo(nombre, null));
+}
+
 // replace: asi el boton "atras" no vuelve al login
 function irAVolver() {
     location.replace(volverSeguro());
@@ -40,6 +67,7 @@ if (motivo) mostrarAviso(motivo, parametros.get('motivo') === 'cerrada' ? 'exito
 
 document.getElementById('formulario-login').addEventListener('submit', async (evento) => {
     evento.preventDefault();
+    if (!validarCampos()) return;
     const boton = evento.submitter;
     boton.disabled = true;
 

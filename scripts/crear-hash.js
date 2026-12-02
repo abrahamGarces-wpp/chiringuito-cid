@@ -7,4 +7,4 @@ if(!contrasena){
     console.error('Uso: npm run hash -- "mi contraseña"');
     process.exit(1);
 }
-console.log(bcrypt.hashSync(contrasena, 12));
+console.log(bcrypt.hashSync(contrasena, 10));
