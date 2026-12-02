@@ -147,14 +147,14 @@ function pintarConciertos(conciertos) {
         const precio = Number(concierto.precio) === 0 ? 'Entrada libre' : `${concierto.precio} €`;
         tarjeta.innerHTML = `
             ${concierto.destacado ? '<span class="tarjeta-concierto-destacado">★ Destacado</span>' : ''}
-            <span class="tarjeta-concierto-estilo">${concierto.estilo}</span>
-            <h3>${concierto.artista}</h3>
-            <p>${fecha} - ${concierto.hora.slice(0, 5)}</p>
-            <p class="tarjeta-concierto-descripcion">${concierto.descripcion}</p>
+            <span class="tarjeta-concierto-estilo">${escapar(concierto.estilo)}</span>
+            <h3>${escapar(concierto.artista)}</h3>
+            <p>${escapar(fecha)} - ${escapar(concierto.hora.slice(0, 5))}</p>
+            <p class="tarjeta-concierto-descripcion">${escapar(concierto.descripcion)}</p>
             <p>${precio}</p>
             <div class="flex gap-xs mt-s">
-                <button type="button" class="boton boton-editar" data-id="${concierto.id}">Editar</button>
-                <button type="button" class="boton boton-peligro boton-eliminar" data-id="${concierto.id}">Eliminar</button>
+                <button type="button" class="boton boton-editar" data-id="${Number(concierto.id)}">Editar</button>
+                <button type="button" class="boton boton-peligro boton-eliminar" data-id="${Number(concierto.id)}">Eliminar</button>
             </div>
         `;
 

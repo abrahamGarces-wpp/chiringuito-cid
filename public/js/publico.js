@@ -60,10 +60,11 @@ function pintarCarrusel(destacados) {
     }
 
     carrusel.innerHTML = '';
-    for (const concierto of destacados) {
+    for (const original of destacados) {
+        const concierto = conciertoSeguro(original);
         const diapositiva = document.createElement('article');
         diapositiva.classList.add('swiper-slide', 'diapositiva');
-        diapositiva.style.backgroundImage = `url("${concierto.imagen_url}")`;
+        diapositiva.style.backgroundImage = `url("${enlaceSeguro(original.imagen_url).replace(/"/g, '%22')}")`;
         diapositiva.innerHTML = `
             <div class="diapositiva-texto flex flex-col gap-s">
                 <div class="flex flex-wrap gap-xs">
@@ -76,11 +77,11 @@ function pintarCarrusel(destacados) {
                 <h3 class="titulo-seccion">${concierto.artista}</h3>
                 <p class="fs-lg texto-banner">${concierto.descripcion}</p>
                 <div class="flex flex-wrap items-center gap-m fs-sm mt-xs">
-                    <span class="dato capitalizar"><svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#calendario"/></svg>${formatearFecha(concierto)}</span>
+                    <span class="dato capitalizar"><svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#calendario"/></svg>${escapar(formatearFecha(original))}</span>
                     <span class="dato"><svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#reloj"/></svg>${concierto.hora.slice(0, 5)} h</span>
-                    <span class="etiqueta etiqueta-precio">${formatearPrecio(concierto)}</span>
+                    <span class="etiqueta etiqueta-precio">${formatearPrecio(original)}</span>
                 </div>
-                <a href="${enlaceReserva(concierto)}" target="_blank" rel="noopener" class="boton boton-acento w-ajustado mt-s">
+                <a href="${escapar(enlaceReserva(original))}" target="_blank" rel="noopener" class="boton boton-acento w-ajustado mt-s">
                     Reservar para este concierto
                     <svg class="icono icono-s icono-flecha" aria-hidden="true"><use href="img/iconos.svg#flecha"/></svg>
                 </a>
@@ -105,7 +106,8 @@ function pintarCarrusel(destacados) {
 }
 
 // Tarjetas de proximos conciertos
-function crearTarjeta(concierto) {
+function crearTarjeta(original) {
+    const concierto = conciertoSeguro(original);
     const tarjeta = document.createElement('article');
     tarjeta.classList.add('tarjeta-evento');
     tarjeta.id = `concierto-${concierto.id}`;
@@ -114,13 +116,13 @@ function crearTarjeta(concierto) {
             <img src="${concierto.imagen_url}" alt="" loading="lazy" width="600" height="375">
             <div class="tarjeta-evento-insignias">
                 <span class="etiqueta etiqueta-cristal">${concierto.estilo}</span>
-                <span class="etiqueta etiqueta-precio">${formatearPrecio(concierto)}</span>
+                <span class="etiqueta etiqueta-precio">${formatearPrecio(original)}</span>
             </div>
         </div>
         <div class="tarjeta-evento-texto">
             <p class="dato antetitulo fs-xs c-primario">
                 <svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#calendario"/></svg>
-                ${formatearFecha(concierto)} · ${concierto.hora.slice(0, 5)} h
+                ${escapar(formatearFecha(original))} · ${concierto.hora.slice(0, 5)} h
             </p>
             <h3 class="titulo-bloque fs-xxl">
                 ${concierto.destacado ? '<svg class="icono icono-s c-acento" aria-label="Destacado"><use href="img/iconos.svg#estrella"/></svg>' : ''}
@@ -129,7 +131,7 @@ function crearTarjeta(concierto) {
             <p class="c-suave">${concierto.descripcion}</p>
             <div class="tarjeta-evento-pie">
                 ${pintarRedes(concierto)}
-                <a href="${enlaceReserva(concierto)}" target="_blank" rel="noopener" class="enlace-reservar">
+                <a href="${escapar(enlaceReserva(original))}" target="_blank" rel="noopener" class="enlace-reservar">
                     Reservar
                     <svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#flecha"/></svg>
                 </a>

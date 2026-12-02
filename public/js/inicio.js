@@ -1,11 +1,6 @@
 // Portada: busca el proximo concierto y lo ensena en la tarjeta de abajo a la derecha.
 // Si la agenda esta vacia o la API falla, la tarjeta se queda oculta y la portada sigue igual.
 
-// Convierte < > & " ' en texto inofensivo, para que lo que venga de la base de datos nunca se ejecute como HTML
-function escapar(texto) {
-    return String(texto).replace(/[&<>"']/g, letra => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[letra]);
-}
-
 async function pintarProximoConcierto() {
     const tarjeta = document.getElementById('proximo-concierto');
     try {
