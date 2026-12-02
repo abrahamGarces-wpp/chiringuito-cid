@@ -41,7 +41,11 @@ chiringuito-cid/
    cp .env.example .env
    ```
 
-3. Con MySQL arrancado, abrir DBeaver, crear una conexion a MySQL y ejecutar `db/schema.sql` como script.
+3. Con MySQL arrancado, abrir DBeaver, crear una conexion a MySQL y ejecutar como script:
+   - `db/schema.sql`: crea la base y la tabla. Se puede relanzar: no borra nada.
+   - `db/datos-ejemplo.sql` (opcional): conciertos inventados, dos pasados y el resto futuros. Solo inserta si la tabla esta vacia.
+
+   Para empezar de cero hay que borrar la tabla a mano (`DROP TABLE conciertos;`) antes de relanzarlos.
 
 4. Configurar el admin del panel en el `.env`:
    - `ADMIN_USUARIO`: el usuario para entrar
@@ -76,7 +80,7 @@ La web y el servidor van en **Render** (Express sirve tambien las paginas de `pu
 1. En [aiven.io](https://aiven.io), crear un servicio **MySQL** con el plan gratis.
 2. Cuando este encendido, apuntar de la pestaña *Overview*: host, puerto, usuario (`avnadmin`) y contraseña, y descargar el **CA certificate**.
 3. En DBeaver, crear una conexion nueva con esos datos. En la pestaña *SSL*: activar SSL y poner el CA certificate descargado.
-4. Ejecutar `db/schema.sql` como script en esa conexion. Crea la base `chiringuito_cid` con su tabla y los conciertos de ejemplo.
+4. Ejecutar `db/schema.sql` como script en esa conexion. Crea la base `chiringuito_cid` con su tabla. Si se quieren conciertos de ejemplo, ejecutar despues `db/datos-ejemplo.sql`.
 
 ### 2. Web y servidor en Render
 

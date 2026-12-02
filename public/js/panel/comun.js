@@ -11,6 +11,12 @@ const enlaceAlerta = document.getElementById('alerta-enlace');
 const botonCerrarSesion = document.getElementById('boton-cerrar-sesion');
 
 const CLAVE_BORRADOR = 'borradorConcierto';
+// Los estados de la sesion que manda la API (los mismos que ESTADO_SESION en middlewares/sesion.js)
+const ESTADO_SESION = Object.freeze({
+    ACTIVA: 'ACTIVA',
+    SIN_SESION: 'SIN_SESION',
+    SESION_CADUCADA: 'SESION_CADUCADA'
+});
 const AVISO_ACTIVIDAD_MS = 60 * 1000;
 let sesionActiva = true;
 let temporizadorSesion = null;
