@@ -12,6 +12,10 @@ const noEncontrado = require('./middlewares/no-encontrado');
 const errores = require('./middlewares/errores');
 const app = express();
 
+// En Render las peticiones llegan a traves de su intermediario (proxy). Sin esto Express cree que la
+// conexion no es HTTPS y no manda la cookie segura del login
+if(process.env.NODE_ENV === 'production') app.set('trust proxy', 1);
+
 app.use(express.json());
 app.use(sesion);
 
@@ -29,4 +33,5 @@ app.use('/api/sesion', rutasSesion);
 app.use('/api', noEncontrado);
 app.use('/api', errores);
 
-app.listen(3000, ()=>console.log("Escuchando en puerto 3000"));
+// El puerto viene del .env en local y de Render en produccion (Render elige el suyo)
+app.listen(process.env.PORT, ()=>console.log(`Escuchando en puerto ${process.env.PORT}`));
