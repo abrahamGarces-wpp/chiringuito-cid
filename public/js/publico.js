@@ -28,10 +28,16 @@ function pintarRedes(concierto) {
 }
 
 function pintarCarrusel(destacados) {
-    const seccion = document.querySelector('.destacados');
     const carrusel = document.getElementById('carrusel-destacados');
     if (destacados.length === 0) {
-        seccion.hidden = true;
+        carrusel.innerHTML = `
+            <div class="sin-destacados">
+                <p>¡No hay conciertos destacados por el momento!</p>
+                <a href="#proximos" class="sin-destacados-enlace">Conoce nuestros próximos eventos</a>
+            </div>
+        `;
+        document.getElementById('carrusel-anterior').hidden = true;
+        document.getElementById('carrusel-siguiente').hidden = true;
         return;
     }
     carrusel.innerHTML = '';
