@@ -152,8 +152,10 @@ function pintarConciertos(conciertos) {
             <p>${fecha} - ${concierto.hora.slice(0, 5)}</p>
             <p class="tarjeta-concierto-descripcion">${concierto.descripcion}</p>
             <p>${precio}</p>
-            <button type="button" class="boton boton-editar" data-id="${concierto.id}">Editar</button>
-            <button type="button" class="boton boton-peligro boton-eliminar" data-id="${concierto.id}">Eliminar</button>
+            <div class="flex gap-xs mt-s">
+                <button type="button" class="boton boton-editar" data-id="${concierto.id}">Editar</button>
+                <button type="button" class="boton boton-peligro boton-eliminar" data-id="${concierto.id}">Eliminar</button>
+            </div>
         `;
 
         const botonEliminar = tarjeta.querySelector('.boton-eliminar');

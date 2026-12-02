@@ -1,1 +1,804 @@
-/* Estilos de la carta del chiringuito. */
+/* Estilos del Chiringuito CID.
+   1. Variables: colores, letras y medidas que se repiten.
+   2. Base: lo que llevan todas las paginas.
+   3. Utilidades: clases cortas que hacen una sola cosa y se combinan en el HTML (Tailwind casero).
+   4. Componentes: piezas con varias reglas (navbar, carrusel, tarjetas, formularios, panel). */
+
+
+/* ============ 1. Variables ============ */
+
+:root {
+  --verde: #6b7a28;
+  --verde-oscuro: #56621f;
+  --dorado: #d4a017;
+  --arena: #f5edd8;
+  --crema: #fffdf5;
+  --negro: #1c1c1c;
+  --gris: #5c5c5c;
+  --gris-claro: #e6e1d3;
+  --blanco: #ffffff;
+  --rojo: #b3261e;
+
+  --serif: 'Playfair Display', serif;
+  --sans: 'Lato', sans-serif;
+
+  --espacio-xs: 8px;
+  --espacio-s: 16px;
+  --espacio-m: 32px;
+  --espacio-l: 64px;
+  --espacio-xl: 96px;
+
+  --ancho-max: 1200px;
+  --alto-navbar: 80px;
+}
+
+
+/* ============ 2. Base ============ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--sans);
+  color: var(--negro);
+  background-color: var(--crema);
+  line-height: 1.5;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* El atributo hidden gana siempre, aunque el elemento lleve una utilidad como .flex */
+[hidden] {
+  display: none !important;
+}
+
+
+/* ============ 3. Utilidades ============ */
+
+/* Fondos */
+.bg-verde  { background-color: var(--verde); }
+.bg-dorado { background-color: var(--dorado); }
+.bg-arena  { background-color: var(--arena); }
+.bg-crema  { background-color: var(--crema); }
+.bg-negro  { background-color: var(--negro); }
+.bg-blanco { background-color: var(--blanco); }
+
+/* Color del texto */
+.c-verde  { color: var(--verde); }
+.c-dorado { color: var(--dorado); }
+.c-negro  { color: var(--negro); }
+.c-blanco { color: var(--blanco); }
+.c-gris   { color: var(--gris); }
+
+/* Tipo de letra */
+.serif { font-family: var(--serif); }
+.sans  { font-family: var(--sans); }
+
+/* Tamano de letra */
+.fs-xs  { font-size: 12px; }
+.fs-sm  { font-size: 14px; }
+.fs-md  { font-size: 16px; }
+.fs-lg  { font-size: 20px; }
+.fs-xl  { font-size: 32px; }
+.fs-xxl { font-size: clamp(40px, 6vw, 64px); }
+
+/* Grosor de letra */
+.fw-light  { font-weight: 300; }
+.fw-normal { font-weight: 400; }
+.fw-bold   { font-weight: 700; }
+
+.mayusculas { text-transform: uppercase; letter-spacing: 1px; }
+.cursiva    { font-style: italic; }
+.centrado   { text-align: center; }
+
+/* Relleno de las secciones: arriba y abajo segun el tamano, y 16px a los lados */
+.py-s  { padding: var(--espacio-s) var(--espacio-s); }
+.py-m  { padding: var(--espacio-m) var(--espacio-s); }
+.py-l  { padding: var(--espacio-l) var(--espacio-s); }
+.py-xl { padding: var(--espacio-xl) var(--espacio-s); }
+
+/* Margenes */
+.mb-xs { margin-bottom: var(--espacio-xs); }
+.mb-s  { margin-bottom: var(--espacio-s); }
+.mb-m  { margin-bottom: var(--espacio-m); }
+.mt-s  { margin-top: var(--espacio-s); }
+.mt-m  { margin-top: var(--espacio-m); }
+
+/* Caja centrada con ancho maximo */
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho-max);
+  margin-inline: auto;
+}
+
+/* Flex */
+.flex            { display: flex; }
+.flex-col        { flex-direction: column; }
+.flex-wrap       { flex-wrap: wrap; }
+.items-center    { align-items: center; }
+.justify-center  { justify-content: center; }
+.justify-between { justify-content: space-between; }
+
+/* Separacion entre hijos de un flex o un grid */
+.gap-xs { gap: var(--espacio-xs); }
+.gap-s  { gap: var(--espacio-s); }
+.gap-m  { gap: var(--espacio-m); }
+
+/* Rejilla de tarjetas: tantas columnas de 300px como quepan */
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--espacio-m);
+}
+
+.w-full { width: 100%; }
+
+
+/* ============ 4. Componentes ============ */
+
+/* ---------- Botones ---------- */
+
+.boton {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 1px solid var(--negro);
+  background-color: transparent;
+  color: var(--negro);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.boton:hover {
+  border-color: var(--dorado);
+  color: var(--dorado);
+}
+
+.boton-principal {
+  border-color: var(--verde);
+  background-color: var(--verde);
+  color: var(--blanco);
+}
+
+.boton-principal:hover {
+  border-color: var(--verde-oscuro);
+  background-color: var(--verde-oscuro);
+  color: var(--blanco);
+}
+
+.boton-peligro {
+  border-color: var(--rojo);
+  color: var(--rojo);
+}
+
+.boton-peligro:hover {
+  background-color: var(--rojo);
+  border-color: var(--rojo);
+  color: var(--blanco);
+}
+
+/* Etiquetas pequenas: estilo musical, destacado, precio */
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.etiqueta-borde {
+  padding: 4px 12px;
+  border: 1px solid var(--dorado);
+  color: var(--dorado);
+  font-weight: 700;
+}
+
+
+/* ---------- Navbar publica ----------
+   Arriba del todo es transparente. El JS (componentes.js) le pone:
+   .con-fondo al bajar un poco (fondo claro) y .oculta al bajar mas (se esconde hacia arriba). */
+
+.cabecera-publica {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--alto-navbar);
+  padding-inline: var(--espacio-s);
+  color: var(--blanco);
+  transition: transform 0.5s, background-color 0.5s, color 0.5s;
+}
+
+.cabecera-publica.con-fondo {
+  background-color: var(--crema);
+  color: var(--negro);
+  box-shadow: 0 1px 0 var(--gris-claro);
+}
+
+.cabecera-publica.oculta {
+  transform: translateY(-100%);
+}
+
+.navbar {
+  height: 100%;
+}
+
+.navbar-logo img {
+  height: 40px;
+  width: auto;
+}
+
+.navbar-enlaces a {
+  transition: color 0.3s;
+}
+
+.navbar-enlaces a:hover {
+  color: var(--dorado);
+}
+
+.navbar-reservas {
+  padding: 6px 14px;
+  border: 1px solid currentColor;
+}
+
+
+/* ---------- Carrusel de destacados (Swiper) ---------- */
+
+.destacados {
+  position: relative;
+  height: 100vh;
+  min-height: 560px;
+}
+
+.carrusel {
+  height: 100%;
+}
+
+.diapositiva {
+  position: relative;
+  overflow: hidden;
+}
+
+.diapositiva-imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Degradado oscuro para que el texto se lea encima de cualquier foto */
+.diapositiva::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.1) 60%);
+}
+
+.diapositiva-texto {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: var(--espacio-xl);
+  padding-inline: var(--espacio-l);
+}
+
+/* Flechas: cuadrados verdes a cada lado */
+.carrusel-boton {
+  position: absolute;
+  top: 50%;
+  z-index: 10;
+  width: 48px;
+  height: 48px;
+  border: none;
+  background-color: var(--verde);
+  color: var(--blanco);
+  font-size: 28px;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background-color 0.3s;
+}
+
+.carrusel-boton:hover {
+  background-color: var(--verde-oscuro);
+}
+
+#carrusel-anterior  { left: var(--espacio-s); }
+#carrusel-siguiente { right: var(--espacio-s); }
+
+/* Puntitos de Swiper con los colores de la casa */
+.carrusel .swiper-pagination-bullet {
+  background-color: var(--blanco);
+  opacity: 0.6;
+}
+
+.carrusel .swiper-pagination-bullet-active {
+  background-color: var(--dorado);
+  opacity: 1;
+}
+
+.carrusel .swiper-pagination {
+  bottom: var(--espacio-m);
+}
+
+/* Sin destacados: mensaje centrado sobre el fondo oscuro */
+.sin-destacados {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-s);
+  padding: var(--espacio-s);
+  color: var(--blanco);
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 28px;
+}
+
+.sin-destacados-enlace {
+  font-family: var(--sans);
+  font-size: 16px;
+  color: var(--dorado);
+  text-decoration: underline;
+}
+
+
+/* ---------- Tarjetas de proximos eventos ---------- */
+
+.tarjeta-evento {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--blanco);
+  border: 1px solid var(--gris-claro);
+}
+
+.tarjeta-evento-imagen {
+  position: relative;
+}
+
+.tarjeta-evento-imagen img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.tarjeta-evento-precio {
+  position: absolute;
+  top: var(--espacio-s);
+  left: var(--espacio-s);
+}
+
+.tarjeta-evento-texto {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-xs);
+  padding: var(--espacio-s) 20px;
+}
+
+.redes {
+  margin-top: auto;
+  padding-top: var(--espacio-s);
+  border-top: 1px solid var(--gris-claro);
+}
+
+.redes a {
+  font-size: 14px;
+  color: var(--verde);
+}
+
+.redes a:hover {
+  color: var(--dorado);
+}
+
+
+/* ---------- Footer ---------- */
+
+.footer-logo {
+  height: 48px;
+  width: auto;
+}
+
+.footer-redes a:hover {
+  color: var(--dorado);
+}
+
+
+/* ---------- Formularios (login y panel) ---------- */
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.formulario label,
+.formulario legend {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.formulario input,
+.formulario textarea,
+.formulario select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--gris-claro);
+  background-color: var(--blanco);
+}
+
+.formulario input:focus,
+.formulario textarea:focus,
+.formulario select:focus {
+  outline: 2px solid var(--verde);
+  outline-offset: -1px;
+}
+
+.formulario fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--espacio-s);
+  border: 1px solid var(--gris-claro);
+}
+
+.formulario .boton {
+  margin-top: var(--espacio-s);
+}
+
+.formulario-fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espacio-s);
+}
+
+.formulario-check {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-xs);
+}
+
+.formulario-check input {
+  width: auto;
+}
+
+.formulario-check label {
+  margin-top: 0;
+}
+
+.formulario-botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--espacio-s);
+  margin-top: var(--espacio-s);
+}
+
+/* Campo con error: borde rojo y el mensaje debajo */
+.formulario .campo-error {
+  border-color: var(--rojo);
+}
+
+.campo-error-mensaje {
+  min-height: 1em;
+  font-size: 13px;
+  color: var(--rojo);
+}
+
+.contador-descripcion {
+  align-self: flex-end;
+  font-size: 12px;
+  color: var(--gris);
+}
+
+.vista-previa {
+  max-height: 160px;
+  object-fit: cover;
+}
+
+
+/* ---------- Login ---------- */
+
+.login {
+  max-width: 400px;
+  min-height: 100vh;
+  margin-inline: auto;
+  padding: var(--espacio-m) var(--espacio-s);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--espacio-s);
+  text-align: center;
+}
+
+.login .formulario {
+  text-align: left;
+}
+
+.login-logo {
+  height: 64px;
+  margin-inline: auto;
+}
+
+.login-aviso {
+  padding: 10px;
+  background-color: var(--arena);
+  border-left: 4px solid var(--dorado);
+}
+
+.login-volver {
+  color: var(--verde);
+  text-decoration: underline;
+}
+
+
+/* ---------- Panel de administracion ---------- */
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-s);
+  padding: var(--espacio-s);
+  background-color: var(--negro);
+  color: var(--blanco);
+}
+
+.cabecera-logo {
+  height: 40px;
+}
+
+.cabecera h1 {
+  flex: 1;
+  font-size: 24px;
+}
+
+.cabecera .boton {
+  border-color: var(--blanco);
+  color: var(--blanco);
+}
+
+.cabecera .boton-principal {
+  border-color: var(--verde);
+}
+
+.sesion {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-s);
+}
+
+.panel {
+  padding: var(--espacio-m) var(--espacio-s);
+}
+
+.contadores {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espacio-s);
+}
+
+.contador {
+  padding: var(--espacio-s);
+  background-color: var(--blanco);
+  border-top: 4px solid var(--verde);
+}
+
+.contador-titulo {
+  font-size: 14px;
+  color: var(--gris);
+  text-transform: uppercase;
+}
+
+.contador-numero {
+  font-family: var(--serif);
+  font-size: 36px;
+}
+
+.herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-s);
+  margin-block: var(--espacio-m);
+}
+
+.herramientas input,
+.herramientas select {
+  padding: 10px 12px;
+  border: 1px solid var(--gris-claro);
+  background-color: var(--blanco);
+}
+
+.herramientas input {
+  flex: 1;
+  min-width: 220px;
+}
+
+.filtros {
+  display: flex;
+}
+
+.filtro {
+  padding: 10px 16px;
+  border: 1px solid var(--gris-claro);
+  background-color: var(--blanco);
+  cursor: pointer;
+}
+
+.filtro-activo {
+  background-color: var(--verde);
+  border-color: var(--verde);
+  color: var(--blanco);
+}
+
+.lista-conciertos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--espacio-s);
+}
+
+.tarjeta-concierto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 20px;
+  background-color: var(--blanco);
+  border: 1px solid var(--gris-claro);
+}
+
+.tarjeta-concierto h3 {
+  font-size: 22px;
+}
+
+.tarjeta-concierto-destacado,
+.tarjeta-concierto-estilo {
+  padding: 2px 8px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.tarjeta-concierto-destacado {
+  background-color: var(--verde);
+  color: var(--blanco);
+}
+
+.tarjeta-concierto-estilo {
+  background-color: var(--dorado);
+}
+
+.tarjeta-concierto-descripcion {
+  color: var(--gris);
+  font-size: 14px;
+}
+
+.tarjeta-concierto .boton {
+  padding: 6px 14px;
+  font-size: 12px;
+}
+
+/* Los botones van al fondo de la tarjeta, alineados aunque el texto de arriba mida distinto */
+.tarjeta-concierto > .flex:last-child {
+  margin-top: auto;
+}
+
+/* Ventanas emergentes */
+.dialogo {
+  width: min(600px, calc(100% - 32px));
+  max-height: 90vh;
+  margin: auto;
+  padding: var(--espacio-m);
+  border: none;
+  background-color: var(--crema);
+}
+
+.dialogo::backdrop {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.dialogo h2 {
+  margin-bottom: var(--espacio-s);
+}
+
+.alerta-error {
+  border-top: 4px solid var(--rojo);
+}
+
+.alerta-exito {
+  border-top: 4px solid var(--verde);
+}
+
+.alerta-enlace {
+  margin-top: var(--espacio-s);
+  border: none;
+  background: none;
+  color: var(--verde);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Avisos de exito: salen arriba a la derecha y se van solos */
+.avisos {
+  position: fixed;
+  top: var(--espacio-s);
+  right: var(--espacio-s);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-xs);
+}
+
+.aviso {
+  padding: 12px 20px;
+  background-color: var(--verde);
+  color: var(--blanco);
+  transition: opacity 0.4s, transform 0.4s;
+}
+
+.aviso-saliendo {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+
+/* ============ Movil ============ */
+
+@media (max-width: 700px) {
+  /* Utilidad: lo que lleve esta clase no se ve en el movil */
+  .oculto-movil {
+    display: none;
+  }
+
+  .navbar-enlaces {
+    gap: var(--espacio-s);
+    font-size: 12px;
+  }
+
+  .diapositiva-texto {
+    padding-inline: var(--espacio-s);
+  }
+
+  .carrusel-boton {
+    display: none;
+  }
+
+  .formulario-fila,
+  .contadores {
+    grid-template-columns: 1fr;
+  }
+}
