@@ -1,0 +1,346 @@
+/* Formularios, login y panel de administracion. */
+
+/* ---------- Formularios (login y panel) ---------- */
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.formulario label,
+.formulario legend {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.formulario input,
+.formulario textarea,
+.formulario select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--gris-claro);
+  background-color: var(--blanco);
+}
+
+.formulario input:focus,
+.formulario textarea:focus,
+.formulario select:focus {
+  outline: 2px solid var(--verde);
+  outline-offset: -1px;
+}
+
+.formulario fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--espacio-s);
+  border: 1px solid var(--gris-claro);
+}
+
+.formulario .boton {
+  margin-top: var(--espacio-s);
+}
+
+.formulario-fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espacio-s);
+}
+
+.formulario-check {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-xs);
+}
+
+.formulario-check input {
+  width: auto;
+}
+
+.formulario-check label {
+  margin-top: 0;
+}
+
+.formulario-botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--espacio-s);
+  margin-top: var(--espacio-s);
+}
+
+/* Campo con error: borde rojo y el mensaje debajo */
+.formulario .campo-error {
+  border-color: var(--rojo);
+}
+
+.campo-error-mensaje {
+  min-height: 1em;
+  font-size: 13px;
+  color: var(--rojo);
+}
+
+.contador-descripcion {
+  align-self: flex-end;
+  font-size: 12px;
+  color: var(--gris);
+}
+
+.vista-previa {
+  max-height: 160px;
+  object-fit: cover;
+}
+
+/* ---------- Login ---------- */
+
+.login {
+  max-width: 400px;
+  min-height: 100vh;
+  margin-inline: auto;
+  padding: var(--espacio-m) var(--espacio-s);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--espacio-s);
+  text-align: center;
+}
+
+.login .formulario {
+  text-align: left;
+}
+
+.login-logo {
+  height: 64px;
+  margin-inline: auto;
+}
+
+.login-aviso {
+  padding: 10px;
+  background-color: var(--arena);
+  border-left: 4px solid var(--c-acento);
+}
+
+.login-aviso-error {
+  border-left-color: var(--rojo);
+  color: var(--rojo);
+}
+
+.login-volver {
+  color: var(--verde);
+  text-decoration: underline;
+}
+
+/* ---------- Panel de administracion ---------- */
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-s);
+  padding: var(--espacio-s);
+  background-color: var(--negro);
+  color: var(--blanco);
+}
+
+.cabecera-logo {
+  height: 40px;
+}
+
+.cabecera h1 {
+  flex: 1;
+  font-size: 24px;
+}
+
+.cabecera .boton {
+  border-color: var(--blanco);
+  color: var(--blanco);
+}
+
+.cabecera .boton-principal {
+  border-color: var(--verde);
+}
+
+.sesion {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-s);
+}
+
+.panel {
+  padding: var(--espacio-m) var(--espacio-s);
+}
+
+.contadores {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espacio-s);
+}
+
+.contador {
+  padding: var(--espacio-s);
+  background-color: var(--blanco);
+  border-top: 4px solid var(--verde);
+}
+
+.contador-titulo {
+  font-size: 14px;
+  color: var(--gris);
+  text-transform: uppercase;
+}
+
+.contador-numero {
+  font-family: var(--playfair);
+  font-size: 36px;
+}
+
+.herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-s);
+  margin-block: var(--espacio-m);
+}
+
+.herramientas input,
+.herramientas select {
+  padding: 10px 12px;
+  border: 1px solid var(--gris-claro);
+  background-color: var(--blanco);
+}
+
+.herramientas input {
+  flex: 1;
+  min-width: 220px;
+}
+
+.filtros {
+  display: flex;
+}
+
+.filtro {
+  padding: 10px 16px;
+  border: 1px solid var(--gris-claro);
+  background-color: var(--blanco);
+  cursor: pointer;
+}
+
+.filtro-activo {
+  background-color: var(--verde);
+  border-color: var(--verde);
+  color: var(--blanco);
+}
+
+.lista-conciertos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--espacio-s);
+}
+
+.tarjeta-concierto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 20px;
+  background-color: var(--blanco);
+  border: 1px solid var(--gris-claro);
+}
+
+.tarjeta-concierto h3 {
+  font-size: 22px;
+}
+
+.tarjeta-concierto-destacado,
+.tarjeta-concierto-estilo {
+  padding: 2px 8px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.tarjeta-concierto-destacado {
+  background-color: var(--verde);
+  color: var(--blanco);
+}
+
+.tarjeta-concierto-estilo {
+  background-color: var(--c-acento);
+}
+
+.tarjeta-concierto-descripcion {
+  color: var(--gris);
+  font-size: 14px;
+}
+
+.tarjeta-concierto .boton {
+  padding: 6px 14px;
+  font-size: 12px;
+}
+
+/* Los botones van al fondo de la tarjeta, alineados aunque el texto de arriba mida distinto */
+.tarjeta-concierto > .flex:last-child {
+  margin-top: auto;
+}
+
+/* Ventanas emergentes */
+.dialogo {
+  width: min(600px, calc(100% - 32px));
+  max-height: 90vh;
+  margin: auto;
+  padding: var(--espacio-m);
+  border: none;
+  background-color: var(--crema);
+}
+
+.dialogo::backdrop {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.dialogo h2 {
+  margin-bottom: var(--espacio-s);
+}
+
+.alerta-error {
+  border-top: 4px solid var(--rojo);
+}
+
+.alerta-exito {
+  border-top: 4px solid var(--verde);
+}
+
+.alerta-enlace {
+  margin-top: var(--espacio-s);
+  border: none;
+  background: none;
+  color: var(--verde);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Avisos de exito: salen abajo en el centro (asi no tapan la cabecera ni sus botones) y se van solos */
+.avisos {
+  position: fixed;
+  bottom: var(--espacio-s);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-xs);
+  pointer-events: none;
+}
+
+.aviso {
+  padding: 12px 20px;
+  background-color: var(--verde);
+  color: var(--blanco);
+  transition:
+    opacity 0.4s,
+    transform 0.4s;
+}
+
+.aviso-saliendo {
+  opacity: 0;
+  transform: translateY(12px);
+}

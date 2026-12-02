@@ -1,0 +1,472 @@
+/* Pagina de conciertos: carrusel de destacados, filtros, tarjetas y suscripcion. */
+
+/* ---------- Carrusel de destacados (Swiper) ---------- */
+
+.carrusel {
+  width: 100%;
+  border-radius: var(--radio-tarjeta);
+  overflow: hidden;
+}
+
+.diapositiva {
+  position: relative;
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 3rem 6rem 4.5rem;
+  background-color: var(--c-oscuro);
+  background-position: center;
+  background-size: cover;
+}
+
+.diapositiva::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(13, 13, 12, 0.92) 0%,
+    rgba(13, 13, 12, 0.55) 45%,
+    rgba(13, 13, 12, 0.1) 100%
+  );
+}
+
+.diapositiva-texto {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  color: #ffffff;
+}
+
+/* Etiquetas pequenas: estilo, destacado, precio */
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.3125rem 0.75rem;
+  border-radius: var(--radio);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.etiqueta-acento {
+  background-color: var(--c-acento);
+  color: var(--negro);
+}
+
+/* Precio: recuadro con borde verde oliva y un fondo oscuro translucido; se lee sobre cualquier foto */
+.etiqueta-precio {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--oliva-claro);
+  border-radius: var(--radio);
+  background-color: rgba(13, 13, 12, 0.62);
+  color: var(--oliva-claro);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+.etiqueta-primario {
+  background-color: var(--c-primario);
+  color: var(--c-sobre-primario);
+}
+.etiqueta-cristal {
+  background-color: rgba(13, 13, 12, 0.6);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* Flechas y puntitos del carrusel */
+.carrusel-boton {
+  position: absolute;
+  top: 50%;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radio);
+  background-color: rgba(13, 13, 12, 0.5);
+  color: #ffffff;
+  transform: translateY(-50%);
+  transition:
+    background-color 200ms ease,
+    transform 160ms var(--curva-salida);
+}
+
+.carrusel-boton:active {
+  transform: translateY(-50%) scale(0.94);
+}
+.carrusel-anterior {
+  left: 1rem;
+}
+.carrusel-anterior .icono {
+  transform: rotate(180deg);
+}
+.carrusel-siguiente {
+  right: 1rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .carrusel-boton:hover {
+    background-color: var(--c-primario);
+    border-color: var(--c-primario);
+  }
+}
+
+.carrusel .swiper-pagination {
+  bottom: 1.5rem !important;
+}
+
+.carrusel .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background-color: #ffffff;
+  opacity: 0.5;
+  transition:
+    width 250ms var(--curva-salida),
+    opacity 200ms ease;
+}
+
+/* El puntito activo se alarga: se ve donde estas sin depender solo del color */
+.carrusel .swiper-pagination-bullet-active {
+  width: 24px;
+  border-radius: var(--radio);
+  background-color: var(--c-acento);
+  opacity: 1;
+}
+
+.sin-destacados {
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+/* ---------- Filtros y tarjetas de conciertos ---------- */
+
+.filtros-publicos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  min-height: 40px;
+  padding: 0.5rem 1.125rem;
+  border: 1px solid var(--c-borde);
+  border-radius: var(--radio);
+  background-color: var(--c-superficie);
+  color: var(--c-texto);
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease,
+    transform 160ms var(--curva-salida);
+}
+
+.chip:active {
+  transform: scale(0.97);
+}
+
+.chip[aria-pressed='true'] {
+  border-color: var(--c-primario);
+  background-color: var(--c-primario);
+  color: var(--c-sobre-primario);
+}
+
+.rejilla-conciertos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.tarjeta-evento {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--c-borde);
+  border-radius: var(--radio-tarjeta);
+  background-color: var(--c-superficie);
+  transition:
+    transform 300ms var(--curva-salida),
+    box-shadow 300ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tarjeta-evento:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra);
+  }
+
+  .tarjeta-evento:hover .tarjeta-evento-imagen img {
+    transform: scale(1.04);
+  }
+}
+
+/* Tarjeta a la que se llega desde "Proximo concierto": un borde de color que se apaga solo */
+.tarjeta-evento.resaltada {
+  outline: 3px solid var(--c-primario);
+  outline-offset: 4px;
+}
+
+.tarjeta-evento {
+  transition:
+    transform 300ms var(--curva-salida),
+    box-shadow 300ms ease,
+    outline-color 600ms ease;
+}
+
+.tarjeta-evento-imagen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--c-suave);
+}
+
+.tarjeta-evento-imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms var(--curva-salida);
+}
+
+.tarjeta-evento-insignias {
+  position: absolute;
+  z-index: 1;
+  top: 0.875rem;
+  left: 0.875rem;
+  right: 0.875rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+/* Estilo musical sobre la foto: mismo recuadro que el precio, pero en blanco */
+.etiqueta-estilo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: var(--radio);
+  background-color: rgba(13, 13, 12, 0.62);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Las dos etiquetas en una sola linea: el precio nunca se parte y el estilo, si es muy largo, acaba en "..." */
+.etiqueta-estilo,
+.etiqueta-precio {
+  white-space: nowrap;
+}
+
+.etiqueta-estilo {
+  display: inline-block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.etiqueta-estilo .icono {
+  margin-right: 0.3rem;
+  vertical-align: -0.2em;
+}
+
+.etiqueta-precio {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* Estilo musical en la tarjeta: con su icono, como la fecha y la hora, pero un poco mas grande */
+.estilo-musical {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.estilo-musical .icono {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.estilo-musical span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* La estrella de los destacados: el unico amarillo de la web, para que salte a la vista */
+.estrella {
+  color: #e8b923;
+}
+
+.tarjeta-evento-texto {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem 1.375rem 1.375rem;
+}
+
+.dato {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.capitalizar::first-letter {
+  text-transform: uppercase;
+}
+
+.tarjeta-evento-pie {
+  min-height: 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--c-borde);
+}
+
+.redes {
+  display: flex;
+  gap: 0.25rem;
+  min-height: 36px;
+}
+
+/* Titulo y descripcion con un numero fijo de lineas: todas las tarjetas de una fila quedan iguales */
+.tarjeta-evento h3 {
+  font-size: 1.5rem;
+  min-height: 2.4em;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tarjeta-evento .descripcion {
+  min-height: 4.8em;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.fecha-y-hora {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.redes a {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radio);
+  color: var(--c-texto-suave);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .redes a:hover {
+    background-color: var(--c-suave);
+    color: var(--c-primario);
+  }
+}
+
+.enlace-reservar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--c-primario);
+}
+
+/* Esqueleto: la forma de las tarjetas mientras llegan los conciertos (asi nada salta al cargar) */
+.esqueleto {
+  border-radius: var(--radio-tarjeta);
+  border: 1px solid var(--c-borde);
+  background-color: var(--c-superficie);
+  overflow: hidden;
+}
+
+.esqueleto-imagen,
+.esqueleto-linea {
+  background: linear-gradient(90deg, var(--c-suave) 0%, var(--c-borde) 50%, var(--c-suave) 100%);
+  background-size: 200% 100%;
+  animation: brillo 1.4s linear infinite;
+}
+
+.esqueleto-imagen {
+  aspect-ratio: 16 / 10;
+}
+.esqueleto-linea {
+  height: 0.875rem;
+  margin: 1rem 1.375rem 0;
+  border-radius: 6px;
+}
+.esqueleto-linea:last-child {
+  width: 55%;
+  margin-bottom: 1.5rem;
+}
+
+@keyframes brillo {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.vacio {
+  grid-column: 1 / -1;
+  padding: 3rem 1rem;
+  border: 1px dashed var(--c-borde);
+  border-radius: var(--radio-tarjeta);
+  text-align: center;
+}
+
+/* ---------- Suscripcion ---------- */
+
+.suscripcion {
+  max-width: 520px;
+}
+
+.suscripcion input {
+  flex: 1;
+  min-height: 52px;
+  padding: 0 1.25rem;
+  border: none;
+  border-radius: var(--radio);
+  background-color: #ffffff;
+  color: var(--negro);
+}

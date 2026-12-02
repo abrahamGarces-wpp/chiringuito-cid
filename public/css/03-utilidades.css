@@ -1,0 +1,255 @@
+/* Utilidades: clases cortas que hacen una sola cosa y se combinan en el HTML. */
+
+/* ============ 3. Utilidades ============ */
+
+/* Tipo de letra */
+.playfair {
+  font-family: var(--playfair);
+}
+.sans {
+  font-family: var(--sans);
+}
+
+/* Fondos */
+.bg-fondo {
+  background-color: var(--c-fondo);
+}
+.bg-superficie {
+  background-color: var(--c-superficie);
+}
+.bg-suave {
+  background-color: var(--c-suave);
+}
+.bg-primario {
+  background-color: var(--c-primario);
+}
+.bg-oscuro {
+  background-color: var(--c-oscuro);
+}
+
+/* Color del texto */
+.c-texto {
+  color: var(--c-texto);
+}
+.c-suave {
+  color: var(--c-texto-suave);
+}
+.c-primario {
+  color: var(--c-primario);
+}
+.c-acento {
+  color: var(--c-acento);
+}
+.c-sobre-oscuro {
+  color: var(--c-sobre-oscuro);
+}
+.c-sobre-oscuro-suave {
+  color: var(--c-sobre-oscuro-suave);
+}
+.c-sobre-primario {
+  color: var(--c-sobre-primario);
+}
+
+/* Tamano de letra (en rem: crece con el panel de accesibilidad) */
+.fs-xs {
+  font-size: 0.8125rem;
+}
+.fs-sm {
+  font-size: 0.875rem;
+}
+.fs-md {
+  font-size: 1rem;
+}
+.fs-lg {
+  font-size: 1.125rem;
+}
+.fs-xl {
+  font-size: 1.375rem;
+}
+.fs-xxl {
+  font-size: 1.75rem;
+}
+
+/* Titulos: crecen con la pantalla entre un minimo y un maximo */
+.titulo-hero {
+  font-size: clamp(3.5rem, 11vw, 8rem);
+  line-height: 0.95;
+  font-weight: 700;
+}
+.titulo-banner {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+}
+.titulo-seccion {
+  font-size: clamp(2.125rem, 4.2vw, 3.25rem);
+}
+.titulo-bloque {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+/* Grosor */
+.fw-normal {
+  font-weight: 400;
+}
+.fw-medio {
+  font-weight: 500;
+}
+.fw-bold {
+  font-weight: 700;
+}
+
+.cursiva {
+  font-style: italic;
+}
+.centrado {
+  text-align: center;
+}
+
+/* Antetitulo: la palabra pequena en mayusculas encima de un titulo */
+.antetitulo {
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Parrafo de entrada: un poco mas grande que el texto normal, con ancho de lectura comodo */
+.entradilla {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  max-width: 60ch;
+}
+
+/* Relleno de las secciones: arriba y abajo segun el tamano, y a los lados lo justo */
+.py-s {
+  padding: 3rem 1.25rem;
+}
+.py-m {
+  padding: 4.5rem 1.25rem;
+}
+.py-l {
+  padding: 6rem 1.25rem;
+}
+.py-xl {
+  padding: 8rem 1.25rem;
+}
+
+/* Margenes */
+.mb-xs {
+  margin-bottom: var(--espacio-xs);
+}
+.mb-s {
+  margin-bottom: var(--espacio-s);
+}
+.mb-m {
+  margin-bottom: var(--espacio-m);
+}
+.mt-xs {
+  margin-top: var(--espacio-xs);
+}
+.mt-s {
+  margin-top: var(--espacio-s);
+}
+.mt-m {
+  margin-top: var(--espacio-m);
+}
+.mx-auto {
+  margin-inline: auto;
+}
+
+/* Caja centrada con ancho maximo */
+.contenedor {
+  width: 100%;
+  margin-inline: auto;
+}
+.contenedor-s {
+  max-width: 760px;
+}
+.contenedor-m {
+  max-width: 1040px;
+}
+.contenedor-l {
+  max-width: 1200px;
+}
+
+/* Flex y rejilla */
+.flex {
+  display: flex;
+}
+.flex-col {
+  flex-direction: column;
+}
+.flex-wrap {
+  flex-wrap: wrap;
+}
+.flex-1 {
+  flex: 1;
+}
+.items-center {
+  align-items: center;
+}
+.items-end {
+  align-items: flex-end;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.fila-inversa {
+  flex-direction: row-reverse;
+}
+
+.gap-xs {
+  gap: var(--espacio-xs);
+}
+.gap-s {
+  gap: var(--espacio-s);
+}
+.gap-m {
+  gap: var(--espacio-m);
+}
+.gap-l {
+  gap: 3rem;
+}
+.gap-xl {
+  gap: 5rem;
+}
+
+.w-full {
+  width: 100%;
+}
+.h-full {
+  height: 100%;
+}
+.w-ajustado {
+  width: fit-content;
+}
+.relativo {
+  position: relative;
+}
+
+/* Anchos de texto comodos de leer */
+.ancho-lectura {
+  max-width: 60ch;
+}
+.ancho-corto {
+  max-width: 34ch;
+}
+.sin-limite {
+  max-width: none;
+}
+
+/* Solo se ve en el movil (en ordenador, oculto) */
+.solo-movil {
+  display: none;
+}
+
+/* Frase grande de bienvenida */
+.frase-grande {
+  max-width: 34ch;
+  font-family: var(--playfair);
+  font-size: clamp(1.375rem, 2.6vw, 2rem);
+  line-height: 1.45;
+}

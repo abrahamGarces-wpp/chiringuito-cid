@@ -1,0 +1,405 @@
+/* Componentes comunes: botones y navbar. */
+
+/* ============ 4. Componentes ============ */
+
+/* ---------- Botones ----------
+   .boton es la base; el color lo pone una variante. Al pulsar se hunde un poco (sensacion de boton fisico). */
+
+.boton {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.75rem 1.75rem;
+  border: 1px solid var(--c-texto);
+  border-radius: var(--radio);
+  background-color: transparent;
+  color: var(--c-texto);
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--curva-salida),
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
+}
+
+.boton:active {
+  transform: scale(0.97);
+}
+
+.boton-principal {
+  border-color: var(--c-primario);
+  background-color: var(--c-primario);
+  color: var(--c-sobre-primario);
+}
+
+.boton-peligro {
+  border-color: var(--rojo);
+  color: var(--rojo);
+}
+
+/* Boton marco: borde verde oliva, fondo verde muy suave y texto verde (como la etiqueta del precio).
+   --marco es el verde que toca segun el fondo: claro sobre fotos y fondos oscuros, oscuro sobre crema. */
+.boton-marco,
+.boton-claro,
+.boton-acento,
+.boton-borde {
+  --marco: var(--c-primario);
+  border-color: var(--marco);
+  background-color: color-mix(in srgb, var(--marco) 12%, transparent);
+  color: var(--marco);
+}
+
+.boton-claro,
+.boton-acento {
+  --marco: var(--oliva-claro);
+  background-color: rgba(13, 13, 12, 0.45);
+}
+
+/* Al pasar el raton se rellena, sube un poco y echa sombra: como si ya lo fueras a pulsar.
+   Al pulsar (:active) baja y se hunde. Solo en ordenador. */
+@media (hover: hover) and (pointer: fine) {
+  .boton-principal,
+  .boton-marco,
+  .boton-claro,
+  .boton-acento,
+  .boton-borde {
+    transition:
+      transform 220ms var(--curva-salida),
+      box-shadow 220ms ease,
+      background-color 220ms ease,
+      color 220ms ease,
+      border-color 220ms ease;
+  }
+
+  .boton-principal:hover,
+  .boton-marco:hover,
+  .boton-claro:hover,
+  .boton-acento:hover,
+  .boton-borde:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .boton-principal:hover {
+    background-color: var(--c-primario-hover);
+    border-color: var(--c-primario-hover);
+  }
+
+  .boton-marco:hover,
+  .boton-claro:hover,
+  .boton-acento:hover,
+  .boton-borde:hover {
+    background-color: var(--marco);
+    color: var(--negro);
+  }
+
+  .boton-borde:hover {
+    color: var(--c-sobre-primario);
+  }
+  .boton-peligro:hover {
+    background-color: var(--rojo);
+    color: var(--blanco);
+  }
+  .boton .icono {
+    transition: transform 200ms var(--curva-salida);
+  }
+  .boton:hover .icono-flecha {
+    transform: translateX(3px);
+  }
+}
+
+.boton-principal:active,
+.boton-marco:active,
+.boton-claro:active,
+.boton-acento:active,
+.boton-borde:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: none;
+}
+
+/* ---------- Navbar ----------
+   Arriba del todo es transparente. El JS (componentes.js) le pone:
+   .con-fondo al bajar un poco y .oculta al bajar mas (se esconde hacia arriba y vuelve al subir). */
+
+.cabecera-publica {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--alto-navbar);
+  padding-inline: 1.25rem;
+  color: #ffffff;
+  transition:
+    transform 400ms var(--curva-suave),
+    background-color 300ms ease,
+    color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.cabecera-publica.con-fondo {
+  background-color: var(--c-fondo);
+  color: var(--c-texto);
+  box-shadow: 0 1px 0 var(--c-borde);
+}
+
+.cabecera-publica.oculta:not(:focus-within) {
+  transform: translateY(-100%);
+}
+
+/* Navbar en tres zonas: logo en la esquina izquierda, paginas en el centro exacto,
+   y reservar + tema en la esquina derecha. La rejilla 1fr auto 1fr hace que el centro quede centrado
+   aunque la izquierda y la derecha midan distinto. */
+.navbar {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding-inline: 0.75rem;
+}
+
+.navbar .logo {
+  justify-self: start;
+}
+
+.navbar-panel {
+  display: contents;
+}
+
+.navbar-acciones {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  justify-self: end;
+}
+
+.navbar-ajuste {
+  display: flex;
+  align-items: center;
+}
+
+/* Bandera del selector de idioma: rectangulo pequeno con un filo para que el blanco no se pierda en fondo claro */
+.bandera {
+  width: 1.375rem;
+  height: 0.9375rem;
+  flex-shrink: 0;
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+
+/* Mientras llegan los textos en ingles la pagina no se ensena (preferencias-inicio.js e idioma.js) */
+.traduciendo body {
+  visibility: hidden;
+}
+
+/* Logo de texto: nitido a cualquier tamano y cambia de color con el tema */
+.logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logo-nombre {
+  font-family: var(--playfair);
+  font-size: 1.625rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.logo-lema {
+  font-family: var(--playfair);
+  font-size: 0.75rem;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.navbar-enlaces {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.navbar-enlace {
+  position: relative;
+  padding-block: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Rayita debajo del enlace de la pagina actual */
+.navbar-enlace::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms var(--curva-salida);
+}
+
+.navbar-enlace.activo::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .navbar-enlace:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+.navbar-reservas {
+  --marco: var(--oliva-claro);
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid var(--marco);
+  border-radius: var(--radio);
+  background-color: rgba(13, 13, 12, 0.35);
+  color: var(--marco);
+  transition:
+    transform 220ms var(--curva-salida),
+    box-shadow 220ms ease,
+    background-color 220ms ease,
+    color 220ms ease;
+}
+
+.con-fondo .navbar-reservas {
+  --marco: var(--c-primario);
+  background-color: color-mix(in srgb, var(--marco) 12%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .navbar-reservas:hover {
+    background-color: var(--marco);
+    color: var(--negro);
+  }
+
+  .con-fondo .navbar-reservas:hover {
+    color: var(--c-sobre-primario);
+  }
+}
+
+/* Al pulsar: baja y se encoge un poco, como un boton fisico que se hunde */
+.navbar-reservas:active,
+.navbar-reservas:hover:active {
+  transform: translateY(1px) scale(0.95);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25) inset;
+  transition-duration: 80ms;
+}
+
+.navbar-reservas::after {
+  display: none;
+}
+
+/* Selectores de idioma y tema: un boton suelto en la esquina derecha (bandera o icono del tema).
+   Al pulsarlo se despliega un menu pequeno que nace del propio boton (crece desde su esquina). */
+.selector {
+  position: relative;
+}
+
+.selector-boton {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: var(--radio);
+  background: none;
+  color: inherit;
+  transition:
+    background-color 200ms ease,
+    transform 160ms var(--curva-salida);
+}
+
+.selector-boton:active {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .selector-boton:hover {
+    background-color: rgba(127, 127, 127, 0.18);
+  }
+}
+
+.menu-selector {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  min-width: 170px;
+  padding: 0.375rem;
+  border: 1px solid var(--c-borde);
+  border-radius: var(--radio-tarjeta);
+  background-color: var(--c-superficie);
+  color: var(--c-texto);
+  box-shadow: var(--sombra);
+  transform-origin: top right;
+  transition:
+    opacity 180ms var(--curva-salida),
+    transform 180ms var(--curva-salida),
+    visibility 180ms;
+}
+
+.menu-selector:not(.abierto) {
+  opacity: 0;
+  transform: scale(0.97) translateY(-4px);
+  visibility: hidden;
+}
+
+.menu-selector button {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 0.75rem;
+  border: none;
+  border-radius: var(--radio);
+  background: none;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-align: left;
+  transition: background-color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .menu-selector button:hover {
+    background-color: var(--c-hover);
+  }
+}
+
+/* La opcion elegida: en verde y con un punto al final */
+.menu-selector button[aria-checked='true'] {
+  color: var(--c-primario);
+}
+
+.menu-selector button[aria-checked='true']::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin-left: auto;
+  border-radius: 999px;
+  background-color: currentColor;
+}
+
+.navbar-menu {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: none;
+  place-items: center;
+}

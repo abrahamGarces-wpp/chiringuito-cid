@@ -1,0 +1,187 @@
+/* Estilos del Chiringuito CID, partidos en ficheros que se cargan en este orden (01 a 09):
+   01 Paleta y temas: los colores de la casa y como cambian en modo oscuro y en alto contraste.
+   02 Base: lo que llevan todas las paginas.
+   03 Utilidades: clases cortas que hacen una sola cosa y se combinan en el HTML (Tailwind casero).
+   04-08 Componentes: botones y navbar, inicio, conciertos, footer y accesibilidad, formularios y panel.
+   09 Tablet y movil.
+   El orden importa: si dos reglas chocan, gana la del fichero que va despues.
+   Dos tipos de letra y nada mas: Playfair Display (titulos) y Poppins (texto).
+   Los tamanos van en rem para que el panel de accesibilidad pueda agrandar toda la letra a la vez. */
+
+/* ============ 1. Paleta y temas ============ */
+
+/* La paleta: cinco colores de la casa. No se usa ningun color fuera de aqui. */
+:root {
+  --verde: #6b7a28;
+  --verde-oscuro: #56621f;
+  --oliva-claro: #b3c25c;
+  --arena: #f5edd8;
+  --crema: #fffdf5;
+  --negro: #1c1c1c;
+  --gris: #4a4a3a;
+  --gris-claro: #e8e1cf;
+  --blanco: #ffffff;
+  --rojo: #a4281e;
+
+  /* Tokens: lo que usa la web. Cada tema cambia estos y no los de arriba. */
+  --c-fondo: var(--crema);
+  --c-superficie: var(--blanco);
+  --c-suave: var(--arena);
+  --c-texto: var(--negro);
+  --c-texto-suave: var(--gris);
+  --c-primario: var(--verde);
+  --c-primario-hover: var(--verde-oscuro);
+  --c-sobre-primario: var(--blanco);
+  --c-acento: var(--oliva-claro);
+  --c-borde: var(--gris-claro);
+  --c-hover: #e9eed3;
+  --c-oscuro: var(--negro);
+  --c-sobre-oscuro: var(--arena);
+  --c-sobre-oscuro-suave: #c9c2ad;
+  --sombra: 0 1px 2px rgba(28, 28, 28, 0.06), 0 8px 24px rgba(28, 28, 28, 0.08);
+
+  --playfair: 'Playfair Display', serif;
+  --sans: 'Poppins', sans-serif;
+
+  /* Curvas de movimiento: salida rapida y frenada para lo que entra, y una suave para lo que se mueve */
+  --curva-salida: cubic-bezier(0.23, 1, 0.32, 1);
+  --curva-suave: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --espacio-xs: 0.5rem;
+  --espacio-s: 1rem;
+  --espacio-m: 2rem;
+  --espacio-l: 4rem;
+  --espacio-xl: 6rem;
+  --alto-navbar: 76px;
+  --radio: 3px;
+  --radio-tarjeta: 3px;
+
+  color-scheme: light;
+}
+
+/* Modo oscuro: lo pone js/preferencias-inicio.js en <html data-tema="oscuro"> */
+:root[data-tema='oscuro'] {
+  --c-fondo: #141412;
+  --c-superficie: #1d1c19;
+  --c-suave: #24231e;
+  --c-texto: var(--arena);
+  --c-texto-suave: #c9c2ad;
+  --c-primario: #a9b85a;
+  --c-primario-hover: #bccb6d;
+  --c-sobre-primario: #141412;
+  --c-acento: var(--oliva-claro);
+  --c-borde: #34322b;
+  --c-hover: #2a3213;
+  --c-oscuro: #0d0d0c;
+  --sombra: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+/* Alto contraste: textos al maximo, bordes marcados y enlaces subrayados */
+:root[data-contraste='alto'] {
+  --c-texto: #000000;
+  --c-texto-suave: #000000;
+  --c-primario: #3c4710;
+  --c-primario-hover: #2a320a;
+  --c-borde: #000000;
+  --c-sobre-oscuro-suave: #ffffff;
+  --c-sobre-oscuro: #ffffff;
+}
+
+:root[data-contraste='alto'][data-tema='oscuro'] {
+  --c-fondo: #000000;
+  --c-superficie: #000000;
+  --c-suave: #000000;
+  --c-texto: #ffffff;
+  --c-texto-suave: #ffffff;
+  --c-primario: #d4e27a;
+  --c-primario-hover: #e6f19c;
+  --c-borde: #ffffff;
+}
+
+:root[data-contraste='alto'] main p a {
+  text-decoration: underline;
+}
+
+/* En alto contraste las fotos se oscurecen mas, para que el texto blanco se lea siempre */
+:root[data-contraste='alto'] .hero::before,
+:root[data-contraste='alto'] .banner::before,
+:root[data-contraste='alto'] .diapositiva::before {
+  background: rgba(0, 0, 0, 0.78);
+}
+
+:root[data-contraste='alto'] .dato-foto {
+  text-shadow: none;
+}
+
+/* Todos los controles con borde visible de 2px */
+:root[data-contraste='alto'] .boton,
+:root[data-contraste='alto'] .chip,
+:root[data-contraste='alto'] .tarjeta-evento,
+:root[data-contraste='alto'] .proximo,
+:root[data-contraste='alto'] .accesibilidad-panel {
+  border-width: 2px;
+  border-color: currentColor;
+}
+
+:root[data-contraste='alto'] .segmentado {
+  background: none;
+  padding: 0;
+  gap: 0.5rem;
+}
+
+:root[data-contraste='alto'] .segmentado button {
+  border: 2px solid var(--c-texto);
+}
+
+:root[data-contraste='alto'] .segmentado button[aria-pressed='true'] {
+  background-color: var(--c-texto);
+  color: var(--c-fondo);
+  box-shadow: none;
+}
+
+:root[data-contraste='alto'] .interruptor-pista {
+  outline: 2px solid var(--c-texto);
+  outline-offset: 1px;
+  background-color: var(--c-fondo);
+}
+
+/* El circulito del interruptor, del color del texto: se ve encendido o apagado sin depender del verde */
+:root[data-contraste='alto'] .interruptor-pista::after {
+  background-color: var(--c-texto);
+  box-shadow: none;
+}
+
+:root[data-contraste='alto'] .interruptor[aria-checked='true'] .interruptor-pista {
+  background-color: var(--c-texto);
+}
+
+:root[data-contraste='alto'] .interruptor[aria-checked='true'] .interruptor-pista::after {
+  background-color: var(--c-fondo);
+}
+
+/* Tamano de letra: toda la web esta en rem, asi que basta con cambiar el tamano de <html> */
+:root[data-letra='grande'] {
+  font-size: 112.5%;
+}
+:root[data-letra='muy-grande'] {
+  font-size: 125%;
+}
+
+/* Lo que si es redondo: iconos sueltos, el boton de accesibilidad, interruptores y puntitos */
+.accesibilidad-boton,
+.rasgo-icono,
+.redes a,
+.footer-redes a,
+.interruptor-pista,
+.interruptor-pista::after,
+.carrusel .swiper-pagination-bullet {
+  border-radius: 999px !important;
+}
+
+/* Mientras cambia el tema, nada hace transicion: todo cambia a la vez, sin parpadeos */
+.cambiando-tema *,
+.cambiando-tema *::before,
+.cambiando-tema *::after {
+  transition: none !important;
+}
