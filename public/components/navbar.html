@@ -1,11 +1,12 @@
 <!-- Componente navbar: se inserta en el <header id="navbar"> de cada pagina publica -->
-<nav class="navbar">
-  <a href="index.html" class="navbar-logo">
-    <img src="img/logo.svg" alt="Chiringuito CID">
+<nav class="navbar contenedor flex items-center justify-between">
+  <a href="index.html" class="navbar-logo flex items-center gap-xs">
+    <img src="img/logo.svg" alt="">
+    <span class="serif fs-lg fw-bold oculto-movil">Chiringuito CID</span>
   </a>
-  <ul class="navbar-enlaces">
+  <ul class="navbar-enlaces flex items-center gap-m fs-xs mayusculas">
     <li><a href="index.html">Inicio</a></li>
     <li><a href="index.html#proximos">Conciertos</a></li>
-    <li><a href="https://wa.me/34910000000" target="_blank" rel="noopener">Reservas</a></li>
+    <li><a href="https://wa.me/34910000000" target="_blank" rel="noopener" class="navbar-reservas">Reservas</a></li>
   </ul>
 </nav>
