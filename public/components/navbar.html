@@ -1,13 +1,14 @@
-<!-- Componente navbar: se inserta en el <header id="navbar"> de cada pagina publica -->
-<nav class="navbar" aria-label="Navegación principal">
+<!-- Componente navbar: se inserta en el <header id="navbar"> de cada pagina publica.
+     Los textos llevan data-i18n con su clave de i18n/es.json y i18n/en.json -->
+<nav class="navbar" aria-label="Navegación principal" data-i18n-attr="aria-label:nav.aria">
   <!-- Zona izquierda: el logo, pegado a la esquina -->
-  <a href="index.html" class="logo" aria-label="El CiD, inicio">
+  <a href="index.html" class="logo" aria-label="El CiD, inicio" data-i18n-attr="aria-label:nav.logo_aria">
     <span class="logo-nombre">el CiD</span>
-    <span class="logo-lema">la buena vida</span>
+    <span class="logo-lema" data-i18n="nav.logo_lema">la buena vida</span>
   </a>
 
   <!-- Boton de hamburguesa: solo se ve en el movil y abre el panel -->
-  <button type="button" id="navbar-menu" class="navbar-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="navbar-enlaces">
+  <button type="button" id="navbar-menu" class="navbar-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="navbar-enlaces" data-i18n-attr="aria-label:nav.abrir_menu">
     <svg class="icono" aria-hidden="true"><use href="img/iconos.svg#menu"/></svg>
   </button>
 
@@ -16,25 +17,44 @@
   <div id="navbar-enlaces" class="navbar-panel">
     <!-- Zona central: las paginas y el boton de reservar -->
     <ul class="navbar-enlaces">
-      <li><a href="index.html" class="navbar-enlace">Inicio</a></li>
-      <li><a href="conciertos.html" class="navbar-enlace">Conciertos</a></li>
-      <li class="navbar-reservar-item"><a href="https://wa.me/34910000000" target="_blank" rel="noopener" class="navbar-reservas">Reservar</a></li>
+      <li><a href="index.html" class="navbar-enlace" data-i18n="nav.inicio">Inicio</a></li>
+      <li><a href="conciertos.html" class="navbar-enlace" data-i18n="nav.conciertos">Conciertos</a></li>
+      <li class="navbar-reservar-item"><a href="https://wa.me/34910000000" target="_blank" rel="noopener" class="navbar-reservas" data-i18n="nav.reservar">Reservar</a></li>
     </ul>
 
-    <!-- Zona derecha: el tema. En el movil lleva delante la palabra "Tema" -->
+    <!-- Zona derecha: idioma y tema. En el movil cada uno va en su fila con su nombre delante -->
     <div class="navbar-acciones">
-      <span class="solo-movil fw-medio">Tema</span>
-    <!-- Tema: un boton con el icono del tema elegido; al pulsarlo se despliega el menu. Lo maneja js/preferencias.js -->
-    <div class="selector-tema">
-      <button type="button" class="selector-tema-boton" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-tema" aria-label="Cambiar tema">
-        <svg class="icono" aria-hidden="true"><use href="img/iconos.svg#pantalla"/></svg>
-      </button>
-      <div id="menu-tema" class="menu-tema" role="menu" aria-label="Tema de color">
-        <button type="button" role="menuitemradio" aria-checked="false" data-tema="claro"><svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#sol"/></svg>Claro</button>
-        <button type="button" role="menuitemradio" aria-checked="false" data-tema="oscuro"><svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#luna"/></svg>Oscuro</button>
-        <button type="button" role="menuitemradio" aria-checked="false" data-tema="sistema"><svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#pantalla"/></svg>Sistema</button>
+
+      <!-- Idioma: boton con la bandera del idioma actual; despliega Espanol / English. Lo maneja js/idioma.js -->
+      <div class="navbar-ajuste">
+        <span class="solo-movil fw-medio" data-i18n="nav.idioma">Idioma</span>
+        <div id="selector-idioma" class="selector">
+          <button type="button" class="selector-boton" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-idioma" aria-label="Cambiar idioma" data-i18n-attr="aria-label:idioma.cambiar">
+            <svg class="bandera" aria-hidden="true"><use href="img/iconos.svg#bandera-es"/></svg>
+          </button>
+          <!-- Cada idioma se escribe en su propio idioma, por eso no se traduce -->
+          <div id="menu-idioma" class="menu-selector" role="menu" aria-label="Idioma" data-i18n-attr="aria-label:idioma.menu">
+            <button type="button" role="menuitemradio" aria-checked="false" data-valor="es" lang="es"><svg class="bandera" aria-hidden="true"><use href="img/iconos.svg#bandera-es"/></svg>Español</button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-valor="en" lang="en"><svg class="bandera" aria-hidden="true"><use href="img/iconos.svg#bandera-en"/></svg>English</button>
+          </div>
+        </div>
       </div>
-    </div>
+
+      <!-- Tema: boton con el icono del tema elegido; despliega Claro / Oscuro / Sistema. Lo maneja js/preferencias.js -->
+      <div class="navbar-ajuste">
+        <span class="solo-movil fw-medio" data-i18n="nav.tema">Tema</span>
+        <div id="selector-tema" class="selector">
+          <button type="button" class="selector-boton" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-tema" aria-label="Cambiar tema">
+            <svg class="icono" aria-hidden="true"><use href="img/iconos.svg#pantalla"/></svg>
+          </button>
+          <div id="menu-tema" class="menu-selector" role="menu" aria-label="Tema de color" data-i18n-attr="aria-label:tema.menu">
+            <button type="button" role="menuitemradio" aria-checked="false" data-valor="claro"><svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#sol"/></svg><span data-i18n="tema.claro">Claro</span></button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-valor="oscuro"><svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#luna"/></svg><span data-i18n="tema.oscuro">Oscuro</span></button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-valor="sistema"><svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#pantalla"/></svg><span data-i18n="tema.sistema">Sistema</span></button>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 </nav>

@@ -70,5 +70,17 @@
     <symbol id="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/>
     </symbol>
+    <!-- Banderas del selector de idioma (dibujadas aqui, a color: no toman el color del texto) -->
+    <symbol id="bandera-es" viewBox="0 0 750 500">
+      <rect width="750" height="500" fill="#c60b1e"/>
+      <rect y="125" width="750" height="250" fill="#ffc400"/>
+    </symbol>
+    <symbol id="bandera-en" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice">
+      <rect width="60" height="30" fill="#012169"/>
+      <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
+      <path d="M0,0 L60,30 M60,0 L0,30" stroke="#c8102e" stroke-width="2"/>
+      <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/>
+      <path d="M30,0 v30 M0,15 h60" stroke="#c8102e" stroke-width="6"/>
+    </symbol>
   </defs>
 </svg>

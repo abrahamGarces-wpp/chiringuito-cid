@@ -3,6 +3,8 @@
 
 const TELEFONO_WHATSAPP = '34910000000';
 let proximosConciertos = [];
+let filtroActual = 'todos';
+let carruselSwiper = null;
 
 function fechaDeHoy() {
     const hoy = new Date();
@@ -17,28 +19,35 @@ function aFecha(concierto) {
 }
 
 function formatearFecha(concierto) {
-    return aFecha(concierto).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+    return aFecha(concierto).toLocaleDateString(localeActual(), { weekday: 'long', day: 'numeric', month: 'long' });
 }
 
-// 25 -> "25 €", 8.5 -> "8,50 €", 0 -> "Entrada libre"
+// "21:30:00" -> "21:30 h" en espanol, "21:30" en ingles
+function formatearHora(concierto) {
+    return t('comun.hora', { hora: concierto.hora.slice(0, 5) });
+}
+
+// 25 -> "25 €", 8.5 -> "8,50 €" (8.50 € en ingles), 0 -> "Entrada libre"
 function formatearPrecio(concierto) {
     const precio = Number(concierto.precio);
-    if (precio === 0) return 'Entrada libre';
-    return `${precio.toLocaleString('es-ES', { minimumFractionDigits: Number.isInteger(precio) ? 0 : 2 })} €`;
+    if (precio === 0) return t('conciertos.entrada_libre');
+    return `${precio.toLocaleString(localeActual(), { minimumFractionDigits: Number.isInteger(precio) ? 0 : 2 })} €`;
 }
 
 // Enlace de WhatsApp con el mensaje ya escrito para reservar en ese concierto
 function enlaceReserva(concierto) {
-    const mensaje = `Hola, quiero reservar mesa para el concierto de ${concierto.artista} (${formatearFecha(concierto)}).`;
+    const mensaje = t('conciertos.mensaje_reserva', { artista: concierto.artista, fecha: formatearFecha(concierto) });
     return `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
 }
+
+const NOMBRE_RED = { instagram: 'Instagram', facebook: 'Facebook', youtube: 'YouTube' };
 
 function pintarRedes(concierto) {
     const redes = { instagram: concierto.instagram, facebook: concierto.facebook, youtube: concierto.youtube };
     let html = '';
     for (const [nombre, enlace] of Object.entries(redes)) {
         if (enlace) {
-            html += `<a href="${enlace}" target="_blank" rel="noopener" aria-label="${concierto.artista} en ${nombre}"><svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#${nombre}"/></svg></a>`;
+            html += `<a href="${enlace}" target="_blank" rel="noopener" aria-label="${t('conciertos.red_aria', { artista: concierto.artista, red: NOMBRE_RED[nombre] })}"><svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#${nombre}"/></svg></a>`;
         }
     }
     return `<div class="redes">${html}</div>`;
@@ -48,17 +57,20 @@ function pintarRedes(concierto) {
 function pintarCarrusel(destacados) {
     const carrusel = document.getElementById('carrusel-destacados');
 
+    // Sin destacados el aviso lleva data-i18n: al cambiar de idioma lo traduce idioma.js sin repintar
     if (destacados.length === 0) {
         document.querySelector('.carrusel').innerHTML = `
             <div class="sin-destacados">
-                <p class="playfair fs-xxl">Pronto anunciamos los destacados</p>
-                <a href="#proximos" class="boton boton-claro">Ver toda la agenda</a>
+                <p class="playfair fs-xxl" data-i18n="conciertos.sin_destacados">${t('conciertos.sin_destacados')}</p>
+                <a href="#proximos" class="boton boton-claro" data-i18n="conciertos.ver_agenda">${t('conciertos.ver_agenda')}</a>
             </div>
         `;
         document.querySelectorAll('.carrusel-boton').forEach(boton => (boton.hidden = true));
         return;
     }
 
+    // Al repintar (cambio de idioma) se quita el carrusel anterior antes de montar el nuevo
+    if (carruselSwiper) carruselSwiper.destroy(true, true);
     carrusel.innerHTML = '';
     for (const original of destacados) {
         const concierto = conciertoSeguro(original);
@@ -71,18 +83,18 @@ function pintarCarrusel(destacados) {
                     <span class="etiqueta etiqueta-acento">${concierto.estilo}</span>
                     <span class="etiqueta etiqueta-cristal">
                         <svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#estrella"/></svg>
-                        Destacado
+                        ${t('conciertos.destacado')}
                     </span>
                 </div>
                 <h3 class="titulo-seccion">${concierto.artista}</h3>
                 <p class="fs-lg texto-banner">${concierto.descripcion}</p>
                 <div class="flex flex-wrap items-center gap-m fs-sm mt-xs">
                     <span class="dato capitalizar"><svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#calendario"/></svg>${escapar(formatearFecha(original))}</span>
-                    <span class="dato"><svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#reloj"/></svg>${concierto.hora.slice(0, 5)} h</span>
+                    <span class="dato"><svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#reloj"/></svg>${formatearHora(concierto)}</span>
                     <span class="etiqueta-precio">${formatearPrecio(original)}</span>
                 </div>
                 <a href="${escapar(enlaceReserva(original))}" target="_blank" rel="noopener" class="boton boton-acento w-ajustado mt-s">
-                    Reservar para este concierto
+                    ${t('conciertos.reservar_este')}
                     <svg class="icono icono-s icono-flecha" aria-hidden="true"><use href="img/iconos.svg#flecha"/></svg>
                 </a>
             </div>
@@ -93,13 +105,13 @@ function pintarCarrusel(destacados) {
     // Swiper convierte el .swiper en carrusel: se desliza con el dedo, con las flechas, el teclado y los puntitos
     const hayVarias = destacados.length > 1;
     document.querySelectorAll('.carrusel-boton').forEach(boton => (boton.hidden = !hayVarias));
-    new Swiper('.carrusel', {
+    carruselSwiper = new Swiper('.carrusel', {
         slidesPerView: 1,
         loop: hayVarias,          // al llegar al final vuelve al principio
         speed: 700,               // lo que tarda en pasar de una diapositiva a otra, en milisegundos
         grabCursor: true,
         keyboard: { enabled: true },
-        a11y: { prevSlideMessage: 'Concierto anterior', nextSlideMessage: 'Concierto siguiente', paginationBulletMessage: 'Ir al concierto {{index}}' },
+        a11y: { prevSlideMessage: t('conciertos.anterior'), nextSlideMessage: t('conciertos.siguiente'), paginationBulletMessage: t('conciertos.ir_a') },
         navigation: { prevEl: '.carrusel-anterior', nextEl: '.carrusel-siguiente' },
         pagination: { el: '.swiper-pagination', clickable: true }
     });
@@ -115,7 +127,7 @@ function crearTarjeta(original) {
         <div class="tarjeta-evento-imagen">
             <img src="${concierto.imagen_url}" alt="" loading="lazy" width="600" height="375">
             <div class="tarjeta-evento-insignias">
-                ${concierto.destacado ? '<span class="etiqueta-estilo"><svg class="icono icono-s estrella" aria-hidden="true"><use href="img/iconos.svg#estrella"/></svg>Destacado</span>' : ''}
+                ${concierto.destacado ? `<span class="etiqueta-estilo"><svg class="icono icono-s estrella" aria-hidden="true"><use href="img/iconos.svg#estrella"/></svg>${t('conciertos.destacado')}</span>` : ''}
                 <span class="etiqueta-precio">${formatearPrecio(original)}</span>
             </div>
         </div>
@@ -127,13 +139,13 @@ function crearTarjeta(original) {
             </p>
             <p class="fecha-y-hora fs-sm fw-bold">
                 <span class="dato capitalizar"><svg class="icono icono-s c-primario" aria-hidden="true"><use href="img/iconos.svg#calendario"/></svg>${escapar(formatearFecha(original))}</span>
-                <span class="dato"><svg class="icono icono-s c-primario" aria-hidden="true"><use href="img/iconos.svg#reloj"/></svg>${concierto.hora.slice(0, 5)} h</span>
+                <span class="dato"><svg class="icono icono-s c-primario" aria-hidden="true"><use href="img/iconos.svg#reloj"/></svg>${formatearHora(concierto)}</span>
             </p>
             <p class="descripcion c-suave">${concierto.descripcion}</p>
             <div class="tarjeta-evento-pie">
                 ${pintarRedes(concierto)}
                 <a href="${escapar(enlaceReserva(original))}" target="_blank" rel="noopener" class="enlace-reservar">
-                    Reservar
+                    ${t('comun.reservar')}
                     <svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#flecha"/></svg>
                 </a>
             </div>
@@ -142,7 +154,8 @@ function crearTarjeta(original) {
     return tarjeta;
 }
 
-function pintarProximos(filtro = 'todos') {
+function pintarProximos(filtro = filtroActual) {
+    filtroActual = filtro;
     const lista = document.getElementById('lista-proximos');
     const conciertos = proximosConciertos.filter(concierto => {
         if (filtro === 'gratis') return Number(concierto.precio) === 0;
@@ -156,8 +169,8 @@ function pintarProximos(filtro = 'todos') {
     if (conciertos.length === 0) {
         lista.innerHTML = `
             <div class="vacio">
-                <p class="playfair fs-xl mb-xs">No hay conciertos con este filtro</p>
-                <p class="c-suave">Prueba con "Todos" para ver la agenda completa.</p>
+                <p class="playfair fs-xl mb-xs">${t('conciertos.vacio_titulo')}</p>
+                <p class="c-suave">${escapar(t('conciertos.vacio_texto'))}</p>
             </div>
         `;
         return;
@@ -197,17 +210,21 @@ document.getElementById('formulario-suscripcion').addEventListener('submit', eve
     const aviso = document.getElementById('aviso-suscripcion');
     aviso.hidden = false;
     if (!campo.checkValidity()) {
-        aviso.textContent = 'Revisa el correo: parece que le falta algo (por ejemplo, la @).';
+        // La clave se guarda en data-i18n: si cambias de idioma con el aviso a la vista, se traduce solo
+        aviso.dataset.i18n = 'suscripcion.error';
+        aviso.textContent = t('suscripcion.error');
         campo.focus();
         return;
     }
-    aviso.textContent = 'Gracias. Los avisos por correo estarán disponibles muy pronto; mientras tanto, síguenos en redes.';
+    aviso.dataset.i18n = 'suscripcion.gracias';
+    aviso.textContent = t('suscripcion.gracias');
 });
 
 // Carga
 async function cargarPagina() {
     const lista = document.getElementById('lista-proximos');
     try {
+        await idiomaListo; // fechas, precios y botones salen ya en el idioma elegido
         const respuesta = await fetch('/api/conciertos');
         if (!respuesta.ok) throw new Error('La agenda no ha respondido');
         const conciertos = await respuesta.json();
@@ -224,11 +241,19 @@ async function cargarPagina() {
         lista.setAttribute('aria-busy', 'false');
         lista.innerHTML = `
             <div class="vacio">
-                <p class="playfair fs-xl mb-xs">No hemos podido cargar la agenda</p>
-                <p class="c-suave">Recarga la página en un momento o escríbenos por WhatsApp.</p>
+                <p class="playfair fs-xl mb-xs" data-i18n="conciertos.error_titulo">${t('conciertos.error_titulo')}</p>
+                <p class="c-suave" data-i18n="conciertos.error_texto">${t('conciertos.error_texto')}</p>
             </div>
         `;
     }
 }
+
+// Al cambiar de idioma se repintan el carrusel y las tarjetas (fechas, precios y botones cambian)
+document.addEventListener('cambio-idioma', () => {
+    if (proximosConciertos.length === 0) return;
+    const destacados = proximosConciertos.filter(concierto => concierto.destacado);
+    if (destacados.length > 0) pintarCarrusel(destacados);
+    pintarProximos();
+});
 
 cargarPagina();

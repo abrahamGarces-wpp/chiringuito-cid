@@ -4,7 +4,11 @@ async function cargarComponente(id, ruta) {
     const hueco = document.getElementById(id);
     if (!hueco) return false;
     const respuesta = await fetch(ruta);
-    hueco.innerHTML = await respuesta.text();
+    const html = await respuesta.text();
+    // Se espera a tener los textos del idioma para meterlo ya traducido (sin parpadeo)
+    await idiomaListo;
+    hueco.innerHTML = html;
+    traducir(hueco);
     return true;
 }
 
@@ -56,13 +60,16 @@ function activarMenuMovil() {
     function ponerMenu(abierto) {
         menu.classList.toggle('abierto', abierto);
         boton.setAttribute('aria-expanded', abierto);
-        boton.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+        boton.setAttribute('aria-label', t(abierto ? 'nav.cerrar_menu' : 'nav.abrir_menu'));
         icono.setAttribute('href', `img/iconos.svg#${abierto ? 'cerrar' : 'menu'}`);
         document.body.style.overflow = abierto ? 'hidden' : '';
         document.body.classList.toggle('menu-abierto', abierto);
     }
 
     boton.addEventListener('click', () => ponerMenu(!menu.classList.contains('abierto')));
+    document.addEventListener('cambio-idioma', () => {
+        boton.setAttribute('aria-label', t(menu.classList.contains('abierto') ? 'nav.cerrar_menu' : 'nav.abrir_menu'));
+    });
     menu.querySelectorAll('a').forEach(enlace => enlace.addEventListener('click', () => ponerMenu(false)));
     document.addEventListener('keydown', evento => {
         if (evento.key === 'Escape' && menu.classList.contains('abierto')) {
@@ -78,5 +85,6 @@ cargarComponente('navbar', 'components/navbar.html').then(cargada => {
     marcarEnlaceActivo();
     activarMenuMovil();
     conectarSelectorTema(); // esta en preferencias.js
+    conectarSelectorIdioma(); // esta en idioma.js
 });
 cargarComponente('footer', 'components/footer.html');
