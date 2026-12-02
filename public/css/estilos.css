@@ -1912,15 +1912,18 @@ em {
   cursor: pointer;
 }
 
-/* Avisos de exito: salen arriba a la derecha y se van solos */
+/* Avisos de exito: salen abajo en el centro (asi no tapan la cabecera ni sus botones) y se van solos */
 .avisos {
   position: fixed;
-  top: var(--espacio-s);
-  right: var(--espacio-s);
+  bottom: var(--espacio-s);
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 200;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: var(--espacio-xs);
+  pointer-events: none;
 }
 
 .aviso {
@@ -1932,7 +1935,7 @@ em {
 
 .aviso-saliendo {
   opacity: 0;
-  transform: translateX(20px);
+  transform: translateY(12px);
 }
 
 
