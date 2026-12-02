@@ -38,7 +38,12 @@ router.post('/', async (req, res, next) => {
         if(error) return next(error);
         req.session.usuario = usuario.trim();
         renovarSesion(req, res);
-        res.json({usuario: req.session.usuario, restanteMs: INACTIVIDAD_MS});
+        // Se espera a que la sesion este guardada en MySQL antes de contestar: si no, el navegador
+        // salta al panel antes de que exista y el panel lo devuelve al login
+        req.session.save(errorGuardado => {
+            if(errorGuardado) return next(errorGuardado);
+            res.json({usuario: req.session.usuario, restanteMs: INACTIVIDAD_MS});
+        });
     });
     }catch(error){
         next(error);

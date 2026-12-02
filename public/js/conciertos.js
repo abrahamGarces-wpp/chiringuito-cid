@@ -136,9 +136,32 @@ async function iniciarSesionPanel() {
 
 // ---------- Conciertos ----------
 
+// Lo que se ve cuando no hay nada que ensenar: o no hay conciertos, o la busqueda/filtro no encuentra ninguno
+function crearListaVacia() {
+    const vacio = document.createElement('div');
+    vacio.className = 'vacio';
+    const titulo = document.createElement('p');
+    titulo.className = 'playfair fs-xl mb-xs';
+    const texto = document.createElement('p');
+    texto.className = 'c-suave';
+    if (todosLosConciertos.length === 0) {
+        titulo.textContent = 'Todavía no hay conciertos';
+        texto.textContent = 'Crea el primero con el botón «+ Nuevo concierto».';
+    } else {
+        titulo.textContent = 'Ningún concierto coincide';
+        texto.textContent = 'Prueba con otra búsqueda o con el filtro «Todos».';
+    }
+    vacio.append(titulo, texto);
+    return vacio;
+}
+
 function pintarConciertos(conciertos) {
     const listaConciertos = document.getElementById('lista-conciertos');
     listaConciertos.innerHTML = '';
+    if (conciertos.length === 0) {
+        listaConciertos.append(crearListaVacia());
+        return;
+    }
     for (const concierto of conciertos) {
         const tarjeta = document.createElement('article');
         tarjeta.classList.add('tarjeta-concierto');
