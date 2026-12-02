@@ -1,4 +1,4 @@
-// Logica de la pagina publica: pedira los conciertos a la API y pintara el carrusel de destacados y los proximos eventos.
+// Logica de la pagina de conciertos: pide los conciertos a la API y pinta el carrusel de destacados y los proximos eventos.
 
 function fechaDeHoy() {
     const hoy = new Date();
@@ -12,30 +12,32 @@ function formatearFecha(concierto) {
     return new Date(anio, mes - 1, dia).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 }
 
+// 25 -> "25 €", 8.5 -> "8,50 €", 0 -> "Entrada libre"
 function formatearPrecio(concierto) {
-    return Number(concierto.precio) === 0 ? 'Entrada libre' : `${concierto.precio} €`;
+    const precio = Number(concierto.precio);
+    if (precio === 0) return 'Entrada libre';
+    return `${precio.toLocaleString('es-ES', { minimumFractionDigits: Number.isInteger(precio) ? 0 : 2 })} €`;
 }
 
 function pintarRedes(concierto) {
-    const redes = { Instagram: concierto.instagram, Facebook: concierto.facebook, YouTube: concierto.youtube };
+    const redes = { youtube: concierto.youtube, instagram: concierto.instagram, facebook: concierto.facebook };
     let html = '';
     for (const [nombre, enlace] of Object.entries(redes)) {
-        if (enlace) html += `<li><a href="${enlace}" target="_blank" rel="noopener">${nombre}</a></li>`;
+        if (enlace) {
+            html += `<a href="${enlace}" target="_blank" rel="noopener" aria-label="${nombre}"><img src="img/iconos/${nombre}.png" alt="" class="icono-xs"></a>`;
+        }
     }
-    return html ? `<ul class="redes flex gap-s">${html}</ul>` : '';
+    return html ? `<div class="redes flex gap-xs">${html}</div>` : '';
 }
 
 function pintarCarrusel(destacados) {
     const carrusel = document.getElementById('carrusel-destacados');
-    const hayVarias = destacados.length > 1;
-    document.getElementById('carrusel-anterior').hidden = !hayVarias;
-    document.getElementById('carrusel-siguiente').hidden = !hayVarias;
 
     if (destacados.length === 0) {
-        carrusel.innerHTML = `
+        document.querySelector('.carrusel').innerHTML = `
             <div class="sin-destacados">
-                <p>¡No hay conciertos destacados por el momento!</p>
-                <a href="#proximos" class="sin-destacados-enlace">Conoce nuestros próximos eventos</a>
+                <p class="playfair c-blanco fs-xl">¡No hay conciertos destacados por el momento!</p>
+                <a href="#proximos" class="lato c-dorado fs-md">Conoce nuestros próximos eventos</a>
             </div>
         `;
         return;
@@ -45,33 +47,44 @@ function pintarCarrusel(destacados) {
     for (const concierto of destacados) {
         const diapositiva = document.createElement('article');
         diapositiva.classList.add('swiper-slide', 'diapositiva');
+        diapositiva.style.backgroundImage = `url("${concierto.imagen_url}")`;
         diapositiva.innerHTML = `
-            <img src="${concierto.imagen_url}" alt="${concierto.artista}" class="diapositiva-imagen">
-            <div class="diapositiva-texto contenedor c-blanco">
-                <div class="flex gap-xs mb-s">
-                    <span class="etiqueta bg-dorado c-negro">${concierto.estilo}</span>
-                    <span class="etiqueta bg-verde c-blanco">★ Destacado</span>
+            <div class="diapositiva-texto">
+                <ul class="flex flex-wrap gap-xs mb-s">
+                    <li class="etiqueta bg-dorado c-negro lato">${concierto.estilo}</li>
+                    <li class="etiqueta bg-verde c-blanco lato">
+                        <img src="img/iconos/estrella-blanca.png" alt="" class="icono-xs">
+                        Destacado
+                    </li>
+                </ul>
+                <h3 class="playfair c-blanco fs-titulo-seccion mb-s">${concierto.artista}</h3>
+                <p class="lato c-blanco fs-mdg mb-m texto-suave">${concierto.descripcion}</p>
+                <div class="flex flex-wrap items-center gap-m lato c-blanco fs-sm">
+                    <p class="flex items-center gap-xs">
+                        <img src="img/iconos/calendario-blanco.png" alt="Fecha" class="icono-s">
+                        <span class="capitalizar">${formatearFecha(concierto)}</span>
+                    </p>
+                    <p class="flex items-center gap-xs">
+                        <img src="img/iconos/reloj-blanco.png" alt="Hora" class="icono-s">
+                        ${concierto.hora.slice(0, 5)}
+                    </p>
+                    <p class="precio-borde c-dorado fw-bold">${formatearPrecio(concierto)}</p>
                 </div>
-                <h2 class="fs-xxl mb-s">${concierto.artista}</h2>
-                <p class="fs-lg fw-light mb-m">${concierto.descripcion}</p>
-                <p class="flex flex-wrap items-center gap-s fs-sm">
-                    <span>${formatearFecha(concierto)}</span>
-                    <span>${concierto.hora.slice(0, 5)} h</span>
-                    <span class="etiqueta-borde">${formatearPrecio(concierto)}</span>
-                </p>
             </div>
         `;
         carrusel.append(diapositiva);
     }
 
     // Swiper convierte el .swiper en carrusel: se desliza con el dedo, con las flechas y con los puntitos
+    const hayVarias = destacados.length > 1;
     new Swiper('.carrusel', {
         slidesPerView: 1,
+        spaceBetween: 24,
         loop: hayVarias,       // al llegar al final vuelve al principio (con una sola diapositiva no hace falta)
         speed: 1500,           // lo que tarda en pasar de una diapositiva a otra, en milisegundos
         navigation: {
-            prevEl: '#carrusel-anterior',
-            nextEl: '#carrusel-siguiente'
+            prevEl: '.swiper-button-prev',
+            nextEl: '.swiper-button-next'
         },
         pagination: {
             el: '.swiper-pagination',
@@ -83,7 +96,7 @@ function pintarCarrusel(destacados) {
 function pintarProximos(proximos) {
     const lista = document.getElementById('lista-proximos');
     if (proximos.length === 0) {
-        lista.innerHTML = '<p class="c-gris">No hay conciertos programados. Vuelve pronto.</p>';
+        lista.innerHTML = '<p class="lato c-gris">No hay conciertos programados. Vuelve pronto.</p>';
         return;
     }
     lista.innerHTML = '';
@@ -91,21 +104,48 @@ function pintarProximos(proximos) {
         const tarjeta = document.createElement('article');
         tarjeta.classList.add('tarjeta-evento');
         tarjeta.innerHTML = `
+            <div class="tarjeta-evento-insignias flex gap-xs">
+                <span class="etiqueta bg-dorado c-negro lato fw-bold">${formatearPrecio(concierto)}</span>
+                ${concierto.destacado ? `
+                    <span class="etiqueta bg-verde c-blanco lato">
+                        <img src="img/iconos/estrella-blanca.png" alt="" class="icono-xs">
+                        Destacado
+                    </span>` : ''}
+            </div>
             <div class="tarjeta-evento-imagen">
-                <img src="${concierto.imagen_url}" alt="${concierto.artista}" loading="lazy">
-                <span class="tarjeta-evento-precio etiqueta bg-dorado c-negro fw-bold">${formatearPrecio(concierto)}</span>
+                <img src="${concierto.imagen_url}" alt="" loading="lazy">
             </div>
             <div class="tarjeta-evento-texto">
-                <p class="fs-xs c-verde mayusculas">${concierto.estilo}</p>
-                <h3 class="fs-lg">${concierto.artista}</h3>
-                <p class="fs-sm c-gris">${formatearFecha(concierto)} - ${concierto.hora.slice(0, 5)} h</p>
-                <p>${concierto.descripcion}</p>
+                <p class="flex items-center gap-xs mb-s lato c-verde fs-xs">
+                    <img src="img/iconos/calendario-verde.png" alt="Fecha" class="icono-xs">
+                    ${formatearFecha(concierto)}
+                </p>
+                <h3 class="playfair fw-medio fs-lg mb-xs">${concierto.artista}</h3>
+                <p class="lato c-gris fs-md mb-s">${concierto.descripcion}</p>
+                <div class="flex items-center justify-between gap-m mb-s lato c-arena-oscuro fs-xs">
+                    <p class="flex items-center gap-xs">
+                        <img src="img/iconos/reloj-gris.png" alt="Hora" class="icono-xs">
+                        ${concierto.hora.slice(0, 5)} h
+                    </p>
+                    <p class="flex items-center gap-xs">
+                        <img src="img/iconos/etiqueta-gris.png" alt="Género" class="icono-xs">
+                        ${concierto.estilo}
+                    </p>
+                </div>
                 ${pintarRedes(concierto)}
             </div>
         `;
         lista.append(tarjeta);
     }
 }
+
+// El formulario de suscripcion aun no guarda nada: de momento solo avisa
+document.getElementById('formulario-suscripcion').addEventListener('submit', evento => {
+    evento.preventDefault();
+    const aviso = document.getElementById('aviso-suscripcion');
+    aviso.textContent = 'La suscripción por correo estará disponible muy pronto. ¡Síguenos en redes mientras tanto!';
+    aviso.hidden = false;
+});
 
 async function cargarPagina() {
     const respuesta = await fetch('/api/conciertos');
@@ -118,8 +158,7 @@ async function cargarPagina() {
     pintarCarrusel(destacados);
     pintarProximos(proximos);
 
-    // Las animaciones van despues de pintar, porque necesitan que las tarjetas ya existan
-    animarSecciones();
+    // Las tarjetas se animan despues de pintarlas, porque antes no existen
     animarTarjetas();
 }
 
