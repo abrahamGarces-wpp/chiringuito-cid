@@ -1444,6 +1444,11 @@ em {
   .footer a:hover { color: var(--c-sobre-oscuro); }
 }
 
+.footer-gestion {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .footer-redes a {
   display: grid;
   place-items: center;
