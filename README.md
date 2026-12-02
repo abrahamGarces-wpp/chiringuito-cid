@@ -14,7 +14,8 @@ CRUD de los conciertos del Chiringuito CID.
 
 ```
 chiringuito-cid/
-├── index.js         # Punto de entrada del servidor
+├── index.js         # Punto de entrada: arranca el servidor
+├── app.js           # Monta la app de Express (middlewares y rutas)
 ├── config/          # Configuracion (conexion a la base de datos)
 ├── middlewares/     # Middlewares de Express (errores, 404)
 ├── routes/          # Rutas de la API
@@ -22,7 +23,8 @@ chiringuito-cid/
 ├── datos/           # Consultas SQL
 ├── db/              # Script SQL de la base de datos
 ├── docs/            # Documentacion
-└── public/          # Front (HTML, CSS, JS, imagenes)
+├── public/          # Front (HTML, CSS, JS, imagenes)
+└── test/            # Pruebas automaticas (npm test)
 ```
 
 ## Instalacion
@@ -56,6 +58,14 @@ chiringuito-cid/
    ```
 
    La web publica esta en http://localhost:3000 y el panel en http://localhost:3000/admin.html (pide iniciar sesion).
+
+## Pruebas
+
+```bash
+npm test
+```
+
+Comprueban las reglas de los conciertos, el login (credenciales, bloqueo por intentos, redirecciones) y la API de punta a punta. No necesitan MySQL: la base de datos y las sesiones se sustituyen por versiones en memoria (`test/apoyo.js`). GitHub las lanza solo en cada PR.
 
 ## Publicar (Render + Aiven)
 
