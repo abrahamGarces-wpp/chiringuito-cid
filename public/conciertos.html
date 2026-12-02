@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <title>Conciertos | El CiD, Mojácar Playa</title>
-  <meta name="description" content="Agenda de conciertos en El CiD, Mojácar Playa: directos cada semana frente al mar.">
+  <title data-i18n="conciertos.meta_titulo">Conciertos | El CiD, Mojácar Playa</title>
+  <meta name="description" data-i18n-attr="content:conciertos.meta_descripcion" content="Agenda de conciertos en El CiD, Mojácar Playa: directos cada semana frente al mar.">
 
   <!-- Preferencias guardadas (tema, contraste, letra): van antes que nada para que la pagina no parpadee -->
   <script src="js/preferencias-inicio.js"></script>
@@ -25,6 +25,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous" defer></script>
 
   <script src="js/preferencias.js" defer></script>
+  <script src="js/idioma.js" defer></script>
   <script src="js/componentes.js" defer></script>
   <script src="js/animaciones.js" defer></script>
   <script src="js/seguro.js" defer></script>
@@ -32,7 +33,7 @@
 </head>
 <body>
 
-  <a href="#contenido" class="saltar">Saltar al contenido</a>
+  <a href="#contenido" class="saltar" data-i18n="comun.saltar">Saltar al contenido</a>
 
   <!-- Hueco para el componente navbar (components/navbar.html) -->
   <header id="navbar" class="cabecera-publica"></header>
@@ -44,10 +45,10 @@
       <div class="contenedor contenedor-l flex flex-col gap-s">
         <p class="dato-foto antetitulo fs-xs hero-entrada">
           <svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#musica"/></svg>
-          Agenda de verano
+          <span data-i18n="conciertos.antetitulo">Agenda de verano</span>
         </p>
-        <h1 class="titulo-banner hero-entrada">Conciertos <em>junto al mar</em></h1>
-        <p class="entradilla sin-limite texto-banner hero-entrada">Un directo distinto cada semana en la terraza del CiD. Pide algo, busca sitio y deja que suene.</p>
+        <h1 class="titulo-banner hero-entrada" data-i18n-html="conciertos.titulo">Conciertos <em>junto al mar</em></h1>
+        <p class="entradilla sin-limite texto-banner hero-entrada" data-i18n="conciertos.entradilla">Un directo distinto cada semana en la terraza del CiD. Pide algo, busca sitio y deja que suene.</p>
       </div>
     </section>
 
@@ -56,20 +57,20 @@
       <div class="contenedor contenedor-l">
         <div class="flex items-end justify-between gap-m mb-m columna-movil revelar">
           <div>
-            <p class="antetitulo c-acento mb-xs">Destacados</p>
-            <h2 id="titulo-destacados" class="titulo-seccion">Los imprescindibles <em>del verano</em></h2>
+            <p class="antetitulo c-acento mb-xs" data-i18n="conciertos.destacados_antetitulo">Destacados</p>
+            <h2 id="titulo-destacados" class="titulo-seccion" data-i18n-html="conciertos.destacados_titulo">Los imprescindibles <em>del verano</em></h2>
           </div>
         </div>
 
         <div class="relativo revelar">
-          <div class="swiper carrusel" aria-label="Conciertos destacados">
+          <div class="swiper carrusel" aria-label="Conciertos destacados" data-i18n-attr="aria-label:conciertos.destacados_aria">
             <div id="carrusel-destacados" class="swiper-wrapper"></div>
             <div class="swiper-pagination"></div>
           </div>
-          <button type="button" class="carrusel-boton carrusel-anterior" aria-label="Concierto anterior">
+          <button type="button" class="carrusel-boton carrusel-anterior" aria-label="Concierto anterior" data-i18n-attr="aria-label:conciertos.anterior">
             <svg class="icono" aria-hidden="true"><use href="img/iconos.svg#flecha"/></svg>
           </button>
-          <button type="button" class="carrusel-boton carrusel-siguiente" aria-label="Concierto siguiente">
+          <button type="button" class="carrusel-boton carrusel-siguiente" aria-label="Concierto siguiente" data-i18n-attr="aria-label:conciertos.siguiente">
             <svg class="icono" aria-hidden="true"><use href="img/iconos.svg#flecha"/></svg>
           </button>
         </div>
@@ -81,13 +82,13 @@
       <div class="contenedor contenedor-l">
         <div class="flex items-end justify-between gap-m mb-m columna-movil revelar">
           <div>
-            <p class="antetitulo c-primario mb-xs">Agenda</p>
-            <h2 id="titulo-proximos" class="titulo-seccion">Próximos <em>conciertos</em></h2>
+            <p class="antetitulo c-primario mb-xs" data-i18n="conciertos.agenda_antetitulo">Agenda</p>
+            <h2 id="titulo-proximos" class="titulo-seccion" data-i18n-html="conciertos.agenda_titulo">Próximos <em>conciertos</em></h2>
           </div>
-          <div class="filtros-publicos" role="group" aria-label="Filtrar conciertos">
-            <button type="button" class="chip" data-filtro="todos" aria-pressed="true">Todos</button>
-            <button type="button" class="chip" data-filtro="gratis" aria-pressed="false">Entrada libre</button>
-            <button type="button" class="chip" data-filtro="destacados" aria-pressed="false">Destacados</button>
+          <div class="filtros-publicos" role="group" aria-label="Filtrar conciertos" data-i18n-attr="aria-label:conciertos.filtrar">
+            <button type="button" class="chip" data-filtro="todos" aria-pressed="true" data-i18n="conciertos.filtro_todos">Todos</button>
+            <button type="button" class="chip" data-filtro="gratis" aria-pressed="false" data-i18n="conciertos.filtro_gratis">Entrada libre</button>
+            <button type="button" class="chip" data-filtro="destacados" aria-pressed="false" data-i18n="conciertos.filtro_destacados">Destacados</button>
           </div>
         </div>
 
@@ -103,12 +104,12 @@
     <!-- Suscripcion a la agenda -->
     <section class="bg-primario c-sobre-primario py-m">
       <div class="contenedor contenedor-s centrado revelar">
-        <h2 class="titulo-bloque mb-xs">Que no se te escape <em>ninguno</em></h2>
-        <p class="mb-m">Déjanos tu correo y te avisamos cuando salga la agenda del mes.</p>
+        <h2 class="titulo-bloque mb-xs" data-i18n-html="suscripcion.titulo">Que no se te escape <em>ninguno</em></h2>
+        <p class="mb-m" data-i18n="suscripcion.texto">Déjanos tu correo y te avisamos cuando salga la agenda del mes.</p>
         <form id="formulario-suscripcion" class="suscripcion flex gap-s mx-auto columna-movil" novalidate>
-          <label for="email-suscripcion" class="solo-lector">Correo electrónico</label>
-          <input type="email" id="email-suscripcion" placeholder="tu@correo.com" autocomplete="email" required>
-          <button type="submit" class="boton boton-acento">Avisadme</button>
+          <label for="email-suscripcion" class="solo-lector" data-i18n="suscripcion.etiqueta">Correo electrónico</label>
+          <input type="email" id="email-suscripcion" placeholder="tu@correo.com" data-i18n-attr="placeholder:suscripcion.placeholder" autocomplete="email" required>
+          <button type="submit" class="boton boton-acento" data-i18n="suscripcion.boton">Avisadme</button>
         </form>
         <p id="aviso-suscripcion" class="fs-sm mt-s" role="status" hidden></p>
       </div>

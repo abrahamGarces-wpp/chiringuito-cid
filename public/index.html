@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <title>El CiD | Chiringuito en Mojácar Playa</title>
-  <meta name="description" content="Chiringuito en Mojácar Playa: arroces al momento, conciertos cada semana y la caña más fría de la costa.">
+  <title data-i18n="inicio.meta_titulo">El CiD | Chiringuito en Mojácar Playa</title>
+  <meta name="description" data-i18n-attr="content:inicio.meta_descripcion" content="Chiringuito en Mojácar Playa: arroces al momento, conciertos cada semana y la caña más fría de la costa.">
 
   <!-- Preferencias guardadas (tema, contraste, letra): van antes que nada para que la pagina no parpadee -->
   <script src="js/preferencias-inicio.js"></script>
@@ -23,6 +23,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous" defer></script>
 
   <script src="js/preferencias.js" defer></script>
+  <script src="js/idioma.js" defer></script>
   <script src="js/componentes.js" defer></script>
   <script src="js/animaciones.js" defer></script>
   <script src="js/seguro.js" defer></script>
@@ -30,7 +31,7 @@
 </head>
 <body>
 
-  <a href="#contenido" class="saltar">Saltar al contenido</a>
+  <a href="#contenido" class="saltar" data-i18n="comun.saltar">Saltar al contenido</a>
 
   <!-- Hueco para el componente navbar (components/navbar.html) -->
   <header id="navbar" class="cabecera-publica"></header>
@@ -46,13 +47,13 @@
             Mojácar Playa, Almería
           </p>
           <h1 class="playfair titulo-hero hero-entrada">el CiD</h1>
-          <p class="lema-hero hero-entrada">Arena, arroz y música frente al Mediterráneo.</p>
+          <p class="lema-hero hero-entrada" data-i18n="inicio.lema">Arena, arroz y música frente al Mediterráneo.</p>
           <div class="flex flex-wrap gap-s mt-s columna-movil hero-entrada">
             <a href="conciertos.html" class="boton boton-principal">
-              Ver conciertos
+              <span data-i18n="inicio.ver_conciertos">Ver conciertos</span>
               <svg class="icono icono-s icono-flecha" aria-hidden="true"><use href="img/iconos.svg#flecha"/></svg>
             </a>
-            <a href="https://wa.me/34910000000" target="_blank" rel="noopener" class="boton boton-claro">Reservar mesa</a>
+            <a href="https://wa.me/34910000000" target="_blank" rel="noopener" class="boton boton-claro" data-i18n="comun.reservar_mesa">Reservar mesa</a>
           </div>
         </div>
 
@@ -64,30 +65,30 @@
     <!-- Bienvenida -->
     <section class="bg-fondo py-l">
       <div class="contenedor contenedor-m revelar">
-        <p class="frase-grande c-texto centrado mx-auto">
+        <p class="frase-grande c-texto centrado mx-auto" data-i18n-html="inicio.bienvenida">
           Abrimos por la mañana con café y salitre, y cerramos por la noche con guitarras. El CiD es ese sitio al que vuelves <em class="c-primario">cada verano</em>.
         </p>
       </div>
     </section>
 
     <!-- Cuatro rasgos de la casa. En el movil se deslizan con el dedo -->
-    <section class="bg-primario c-sobre-primario py-s" aria-label="Lo que encontrarás">
+    <section class="bg-primario c-sobre-primario py-s" aria-label="Lo que encontrarás" data-i18n-attr="aria-label:inicio.rasgos_aria">
       <ul class="rasgos contenedor contenedor-m revelar-grupo">
         <li class="rasgo">
           <span class="rasgo-icono"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#olas"/></svg></span>
-          <span class="antetitulo fs-xs">Pies en la arena</span>
+          <span class="antetitulo fs-xs" data-i18n="inicio.rasgo_arena">Pies en la arena</span>
         </li>
         <li class="rasgo">
           <span class="rasgo-icono"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#cubiertos"/></svg></span>
-          <span class="antetitulo fs-xs">Arroces al momento</span>
+          <span class="antetitulo fs-xs" data-i18n="inicio.rasgo_arroces">Arroces al momento</span>
         </li>
         <li class="rasgo">
           <span class="rasgo-icono"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#cerveza"/></svg></span>
-          <span class="antetitulo fs-xs">Caña bien fría</span>
+          <span class="antetitulo fs-xs" data-i18n="inicio.rasgo_cana">Caña bien fría</span>
         </li>
         <li class="rasgo">
           <span class="rasgo-icono"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#musica"/></svg></span>
-          <span class="antetitulo fs-xs">Directos cada semana</span>
+          <span class="antetitulo fs-xs" data-i18n="inicio.rasgo_directos">Directos cada semana</span>
         </li>
       </ul>
     </section>
@@ -97,14 +98,14 @@
       <div class="contenedor contenedor-l flex items-center gap-xl fila-inversa columna-movil">
         <div class="bloque-foto">
           <div class="foto foto-vertical foto-revelar">
-            <img src="img/playa.webp" alt="Agua turquesa y rocas de una cala del Mediterráneo" class="parallax" loading="lazy" width="760" height="950">
+            <img src="img/playa.webp" alt="Agua turquesa y rocas de una cala del Mediterráneo" data-i18n-attr="alt:playa.alt" class="parallax" loading="lazy" width="760" height="950">
           </div>
         </div>
         <div class="bloque-texto flex flex-col gap-s revelar">
-          <p class="antetitulo c-primario">La playa</p>
-          <h2 class="titulo-seccion">Mojácar, <em>a un paso</em></h2>
-          <p class="entradilla c-suave">Agua clara, calas tranquilas y una luz que cambia cada hora. La terraza está sobre la arena: hamacas por la mañana y mesas largas cuando cae la tarde.</p>
-          <p class="c-suave ancho-lectura">Trae la toalla. La sombra y algo fresquito lo ponemos nosotros.</p>
+          <p class="antetitulo c-primario" data-i18n="playa.antetitulo">La playa</p>
+          <h2 class="titulo-seccion" data-i18n-html="playa.titulo">Mojácar, <em>a un paso</em></h2>
+          <p class="entradilla c-suave" data-i18n="playa.entradilla">Agua clara, calas tranquilas y una luz que cambia cada hora. La terraza está sobre la arena: hamacas por la mañana y mesas largas cuando cae la tarde.</p>
+          <p class="c-suave ancho-lectura" data-i18n="playa.texto">Trae la toalla. La sombra y algo fresquito lo ponemos nosotros.</p>
         </div>
       </div>
     </section>
@@ -114,19 +115,19 @@
       <div class="contenedor contenedor-l flex items-center gap-xl columna-movil">
         <div class="bloque-foto">
           <div class="foto foto-horizontal foto-revelar">
-            <img src="img/cocina.webp" alt="Paella de marisco recién hecha en una mesa al aire libre" class="parallax" loading="lazy" width="1100" height="825">
+            <img src="img/cocina.webp" alt="Paella de marisco recién hecha en una mesa al aire libre" data-i18n-attr="alt:cocina.alt_paella" class="parallax" loading="lazy" width="1100" height="825">
           </div>
           <div class="foto foto-encima">
-            <img src="img/paella.webp" alt="Paellera al fuego vista desde arriba" class="parallax parallax-rapido" loading="lazy" width="500" height="675">
+            <img src="img/paella.webp" alt="Paellera al fuego vista desde arriba" data-i18n-attr="alt:cocina.alt_paellera" class="parallax parallax-rapido" loading="lazy" width="500" height="675">
           </div>
         </div>
         <div class="bloque-texto flex flex-col gap-s revelar">
-          <p class="antetitulo c-primario">Nuestra cocina</p>
-          <h2 class="titulo-seccion">Arroces que <em>huelen a mar</em></h2>
-          <p class="entradilla c-suave">Cada paella se hace al momento, con marisco de la lonja de Garrucha y verdura de la vega almeriense.</p>
-          <p class="c-suave ancho-lectura">Para picar mientras tanto: frituras, pulpo a la brasa, ensaladas de temporada y postres de la casa.</p>
+          <p class="antetitulo c-primario" data-i18n="cocina.antetitulo">Nuestra cocina</p>
+          <h2 class="titulo-seccion" data-i18n-html="cocina.titulo">Arroces que <em>huelen a mar</em></h2>
+          <p class="entradilla c-suave" data-i18n="cocina.entradilla">Cada paella se hace al momento, con marisco de la lonja de Garrucha y verdura de la vega almeriense.</p>
+          <p class="c-suave ancho-lectura" data-i18n="cocina.texto">Para picar mientras tanto: frituras, pulpo a la brasa, ensaladas de temporada y postres de la casa.</p>
           <a href="https://wa.me/34910000000" target="_blank" rel="noopener" class="boton boton-principal w-ajustado mt-s">
-            Reservar mesa
+            <span data-i18n="comun.reservar_mesa">Reservar mesa</span>
             <svg class="icono icono-s icono-flecha" aria-hidden="true"><use href="img/iconos.svg#flecha"/></svg>
           </a>
         </div>
@@ -138,17 +139,17 @@
       <div class="contenedor contenedor-l flex items-center gap-xl fila-inversa columna-movil">
         <div class="bloque-foto">
           <div class="foto foto-vertical foto-revelar">
-            <img src="img/canero.webp" alt="Caña de cerveza llenándose en el grifo" class="parallax" loading="lazy" width="900" height="1200">
+            <img src="img/canero.webp" alt="Caña de cerveza llenándose en el grifo" data-i18n-attr="alt:canero.alt" class="parallax" loading="lazy" width="900" height="1200">
           </div>
         </div>
         <div class="bloque-texto flex flex-col gap-s revelar">
-          <p class="antetitulo c-acento">El cañero</p>
-          <h2 class="titulo-seccion">Caña helada, <em class="c-acento">sin prisa</em></h2>
-          <p class="entradilla c-sobre-oscuro-suave">La tiramos a 2 ºC, en copa enfriada y con dos dedos de espuma. Si no eres de cerveza: vermut de grifo, vinos de la tierra y limonada casera.</p>
+          <p class="antetitulo c-acento" data-i18n="canero.antetitulo">El cañero</p>
+          <h2 class="titulo-seccion" data-i18n-html="canero.titulo">Caña helada, <em class="c-acento">sin prisa</em></h2>
+          <p class="entradilla c-sobre-oscuro-suave" data-i18n="canero.entradilla">La tiramos a 2 ºC, en copa enfriada y con dos dedos de espuma. Si no eres de cerveza: vermut de grifo, vinos de la tierra y limonada casera.</p>
           <dl class="cifras mt-s">
-            <div><dt class="solo-lector">Temperatura</dt><dd><span class="cifra">2 ºC</span><span class="fs-xs antetitulo c-sobre-oscuro-suave">La temperatura justa</span></dd></div>
-            <div><dt class="solo-lector">Tamaño</dt><dd><span class="cifra">40 cl</span><span class="fs-xs antetitulo c-sobre-oscuro-suave">La caña de la casa</span></dd></div>
-            <div><dt class="solo-lector">Apertura</dt><dd><span class="cifra">7 días</span><span class="fs-xs antetitulo c-sobre-oscuro-suave">Abierto toda la semana</span></dd></div>
+            <div><dt class="solo-lector" data-i18n="canero.temperatura">Temperatura</dt><dd><span class="cifra">2 ºC</span><span class="fs-xs antetitulo c-sobre-oscuro-suave" data-i18n="canero.temperatura_texto">La temperatura justa</span></dd></div>
+            <div><dt class="solo-lector" data-i18n="canero.tamano">Tamaño</dt><dd><span class="cifra">40 cl</span><span class="fs-xs antetitulo c-sobre-oscuro-suave" data-i18n="canero.tamano_texto">La caña de la casa</span></dd></div>
+            <div><dt class="solo-lector" data-i18n="canero.apertura">Apertura</dt><dd><span class="cifra" data-i18n="canero.apertura_cifra">7 días</span><span class="fs-xs antetitulo c-sobre-oscuro-suave" data-i18n="canero.apertura_texto">Abierto toda la semana</span></dd></div>
           </dl>
         </div>
       </div>
@@ -157,11 +158,11 @@
     <!-- Banner de musica con foto de fondo -->
     <section class="banner banner-musica py-xl">
       <div class="contenedor contenedor-s flex flex-col items-center gap-s centrado revelar">
-        <p class="antetitulo c-acento">Música en directo</p>
-        <h2 class="titulo-banner">Cuando cae el sol, <em>suena el CiD</em></h2>
-        <p class="entradilla texto-banner mx-auto">Flamenco, rock, jazz o rumba: cada semana un directo distinto con la playa de fondo.</p>
+        <p class="antetitulo c-acento" data-i18n="musica.antetitulo">Música en directo</p>
+        <h2 class="titulo-banner" data-i18n-html="musica.titulo">Cuando cae el sol, <em>suena el CiD</em></h2>
+        <p class="entradilla texto-banner mx-auto" data-i18n="musica.entradilla">Flamenco, rock, jazz o rumba: cada semana un directo distinto con la playa de fondo.</p>
         <a href="conciertos.html" class="boton boton-acento mt-s">
-          Ver la agenda
+          <span data-i18n="musica.boton">Ver la agenda</span>
           <svg class="icono icono-s icono-flecha" aria-hidden="true"><use href="img/iconos.svg#flecha"/></svg>
         </a>
       </div>
@@ -170,17 +171,17 @@
     <!-- Reservas -->
     <section class="bg-fondo py-l">
       <div class="contenedor contenedor-s flex flex-col items-center gap-s centrado revelar">
-        <p class="antetitulo c-primario">Reservas</p>
-        <h2 class="titulo-seccion">¿Te guardamos <em>mesa</em>?</h2>
-        <p class="entradilla c-suave mx-auto">Llámanos o escríbenos por WhatsApp y te confirmamos al momento.</p>
+        <p class="antetitulo c-primario" data-i18n="reservas.antetitulo">Reservas</p>
+        <h2 class="titulo-seccion" data-i18n-html="reservas.titulo">¿Te guardamos <em>mesa</em>?</h2>
+        <p class="entradilla c-suave mx-auto" data-i18n="reservas.entradilla">Llámanos o escríbenos por WhatsApp y te confirmamos al momento.</p>
         <div class="flex gap-s mt-s columna-movil w-full justify-center">
           <a href="tel:+34910000000" class="boton boton-principal">
             <svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#telefono"/></svg>
-            Llámanos
+            <span data-i18n="reservas.llamanos">Llámanos</span>
           </a>
           <a href="https://wa.me/34910000000" target="_blank" rel="noopener" class="boton boton-borde">
             <svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#mensaje"/></svg>
-            Reservar
+            <span data-i18n="comun.reservar">Reservar</span>
           </a>
         </div>
       </div>
