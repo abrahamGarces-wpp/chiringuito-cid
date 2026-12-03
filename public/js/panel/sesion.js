@@ -11,14 +11,14 @@ function programarCaducidad(restanteMs) {
 // Antes de avisar se pregunta al servidor: la sesion puede seguir viva por actividad en otra pestaña
 async function comprobarCaducidad() {
     const estado = await (await fetch('/api/sesion')).json();
-    if (estado.estado === 'ACTIVA') return programarCaducidad(estado.restanteMs);
+    if (estado.estado === ESTADO_SESION.ACTIVA) return programarCaducidad(estado.restanteMs);
     sesionPerdida(estado.estado, false);
 }
 
 // Hace la peticion y, si la sesion ya no vale (401), avisa y devuelve null
 async function peticion(url, opciones = {}) {
     if (!sesionActiva) {
-        sesionPerdida('SESION_CADUCADA', true);
+        sesionPerdida(ESTADO_SESION.SESION_CADUCADA, true);
         return null;
     }
     const respuesta = await fetch(url, opciones);
@@ -53,10 +53,10 @@ function sesionPerdida(codigo, alHacerAlgo) {
     }
     if (dialogoEliminar.open) dialogoEliminar.close();
 
-    const motivo = codigo === 'SIN_SESION' ? 'No has iniciado sesión' : 'Sesión caducada';
+    const motivo = codigo === ESTADO_SESION.SIN_SESION ? 'No has iniciado sesión' : 'Sesión caducada';
     const mensaje = alHacerAlgo ? `${motivo}, no se pudo completar la acción.` : `${motivo}.`;
     mostrarAlerta(mensaje, 'error', {
-        texto: codigo === 'SIN_SESION' ? '¿Quieres iniciar sesión?' : '¿Quieres volver a iniciar sesión?',
+        texto: codigo === ESTADO_SESION.SIN_SESION ? '¿Quieres iniciar sesión?' : '¿Quieres volver a iniciar sesión?',
         accion: volverAIniciarSesion
     });
 }
@@ -66,7 +66,7 @@ async function volverAIniciarSesion() {
     const borrador = borradorPendiente;
     const estado = await (await fetch('/api/sesion')).json();
 
-    if (estado.estado === 'ACTIVA') {
+    if (estado.estado === ESTADO_SESION.ACTIVA) {
         sesionActiva = true;
         botonCerrarSesion.hidden = false;
         programarCaducidad(estado.restanteMs);
@@ -97,7 +97,7 @@ botonCerrarSesion.addEventListener('click', async () => {
 
 async function iniciarSesionPanel() {
     const estado = await (await fetch('/api/sesion')).json();
-    if (estado.estado !== 'ACTIVA') return sesionPerdida(estado.estado, false);
+    if (estado.estado !== ESTADO_SESION.ACTIVA) return sesionPerdida(estado.estado, false);
     document.getElementById('usuario-sesion').textContent = estado.usuario;
     programarCaducidad(estado.restanteMs);
 

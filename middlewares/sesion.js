@@ -2,16 +2,23 @@
 
 const INACTIVIDAD_MS = (Number(process.env.SESION_MINUTOS) || 30) * 60 * 1000;
 
+// Los unicos estados posibles de la sesion. Viajan tal cual en la API ("estado" y "codigo")
+const ESTADO_SESION = Object.freeze({
+    ACTIVA: 'ACTIVA',
+    SIN_SESION: 'SIN_SESION',
+    // Hay sesion pero lleva mas de INACTIVIDAD_MS sin actividad
+    SESION_CADUCADA: 'SESION_CADUCADA'
+});
+
 const MENSAJES = {
-    SIN_SESION: 'No has iniciado sesión',
-    SESION_CADUCADA: 'Tu sesión ha caducado'
+    [ESTADO_SESION.SIN_SESION]: 'No has iniciado sesión',
+    [ESTADO_SESION.SESION_CADUCADA]: 'Tu sesión ha caducado'
 };
 
-// ACTIVA, SIN_SESION o SESION_CADUCADA (hay sesion pero lleva mas de INACTIVIDAD_MS sin actividad)
 function estadoSesion(req) {
-    if (!req.session.usuario) return 'SIN_SESION';
-    if (Date.now() - req.session.ultimaActividad > INACTIVIDAD_MS) return 'SESION_CADUCADA';
-    return 'ACTIVA';
+    if (!req.session.usuario) return ESTADO_SESION.SIN_SESION;
+    if (Date.now() - req.session.ultimaActividad > INACTIVIDAD_MS) return ESTADO_SESION.SESION_CADUCADA;
+    return ESTADO_SESION.ACTIVA;
 }
 
 function tiempoRestante(req) {
@@ -26,7 +33,7 @@ function renovarSesion(req, res) {
 
 function requiereSesion(req, res, next) {
     const estado = estadoSesion(req);
-    if (estado !== 'ACTIVA') return res.status(401).json({ codigo: estado, mensaje: MENSAJES[estado] });
+    if (estado !== ESTADO_SESION.ACTIVA) return res.status(401).json({ codigo: estado, mensaje: MENSAJES[estado] });
     renovarSesion(req, res);
     next();
 }
@@ -50,8 +57,8 @@ function paginaDeOrigen(req) {
 // Sin sesion activa, /admin.html manda al login. Con no-store el navegador no la guarda para el boton "atras"
 function protegerAdmin(req, res, next) {
     const estado = estadoSesion(req);
-    if (estado !== 'ACTIVA') {
-        const motivo = estado === 'SESION_CADUCADA' ? '&motivo=caducada' : '';
+    if (estado !== ESTADO_SESION.ACTIVA) {
+        const motivo = estado === ESTADO_SESION.SESION_CADUCADA ? '&motivo=caducada' : '';
         return res.redirect(`/login.html?volver=${encodeURIComponent(req.originalUrl)}${motivo}`);
     }
     renovarSesion(req, res);
@@ -61,11 +68,12 @@ function protegerAdmin(req, res, next) {
 
 // Con sesion activa no tiene sentido ver el login: vuelve a la pagina de la que venias
 function redirigirSiHaySesion(req, res, next) {
-    if (estadoSesion(req) === 'ACTIVA') return res.redirect(paginaDeOrigen(req));
+    if (estadoSesion(req) === ESTADO_SESION.ACTIVA) return res.redirect(paginaDeOrigen(req));
     next();
 }
 
 module.exports = {
+    ESTADO_SESION,
     INACTIVIDAD_MS,
     estadoSesion,
     tiempoRestante,
