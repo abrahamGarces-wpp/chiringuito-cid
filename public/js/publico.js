@@ -1,7 +1,7 @@
 // Logica de la pagina de conciertos: pide los conciertos a la API y pinta el carrusel de destacados,
 // las tarjetas de proximos conciertos (con filtros) y el aviso del formulario de suscripcion.
 
-const TELEFONO_WHATSAPP = '34910000000';
+const TELEFONO_WHATSAPP = '34950000000';
 let proximosConciertos = [];
 let filtroActual = 'todos';
 let carruselSwiper = null;
@@ -131,21 +131,18 @@ function crearTarjeta(original) {
         <div class="tarjeta-evento-imagen">
             <img src="${concierto.imagen_url}" alt="" loading="lazy" width="600" height="375">
             <div class="tarjeta-evento-insignias">
-                ${concierto.destacado ? `<span class="etiqueta-estilo"><svg class="icono icono-s estrella" aria-hidden="true"><use href="img/iconos.svg#estrella"/></svg>${t('conciertos.destacado')}</span>` : ''}
                 <span class="etiqueta-precio">${formatearPrecio(original)}</span>
+                ${concierto.destacado ? `<span class="etiqueta-estilo"><svg class="icono icono-s estrella" aria-hidden="true"><use href="img/iconos.svg#estrella"/></svg>${t('conciertos.destacado')}</span>` : ''}
             </div>
         </div>
         <div class="tarjeta-evento-texto">
+            <p class="dato capitalizar fs-sm fw-bold c-primario"><svg class="icono icono-s" aria-hidden="true"><use href="img/iconos.svg#calendario"/></svg>${escapar(formatearFecha(original))}</p>
             <h3 class="playfair fs-xl" title="${concierto.artista}">${concierto.artista}</h3>
-            <p class="estilo-musical">
-                <svg class="icono c-primario" aria-hidden="true"><use href="img/iconos.svg#musica"/></svg>
-                <span>${concierto.estilo}</span>
-            </p>
-            <p class="fecha-y-hora fs-sm fw-bold">
-                <span class="dato capitalizar"><svg class="icono icono-s c-primario" aria-hidden="true"><use href="img/iconos.svg#calendario"/></svg>${escapar(formatearFecha(original))}</span>
-                <span class="dato"><svg class="icono icono-s c-primario" aria-hidden="true"><use href="img/iconos.svg#reloj"/></svg>${formatearHora(concierto)}</span>
-            </p>
             <p class="descripcion c-suave">${concierto.descripcion}</p>
+            <p class="hora-y-estilo fs-sm">
+                <span class="dato"><svg class="icono icono-s c-primario" aria-hidden="true"><use href="img/iconos.svg#reloj"/></svg>${formatearHora(concierto)}</span>
+                <span class="dato estilo-musical"><svg class="icono icono-s c-primario" aria-hidden="true"><use href="img/iconos.svg#musica"/></svg><span>${concierto.estilo}</span></span>
+            </p>
             <div class="tarjeta-evento-pie">
                 ${pintarRedes(concierto)}
                 <a href="${escapar(enlaceReserva(original))}" target="_blank" rel="noopener" class="enlace-reservar">

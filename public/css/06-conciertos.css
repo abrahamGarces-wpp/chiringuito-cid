@@ -159,6 +159,7 @@
 .filtros-publicos {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.5rem;
 }
 
@@ -252,7 +253,7 @@
   left: 0.875rem;
   right: 0.875rem;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: flex-start;
   gap: 0.5rem;
 }
@@ -294,21 +295,19 @@
 
 .etiqueta-precio {
   flex-shrink: 0;
-  margin-left: auto;
 }
 
-/* Estilo musical en la tarjeta: con su icono, como la fecha y la hora, pero un poco mas grande */
-.estilo-musical {
+/* Fila de hora (izquierda) y estilo musical (derecha), debajo de la descripcion */
+.hora-y-estilo {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 1.0625rem;
-  font-weight: 600;
+  gap: 1rem;
+  color: var(--c-texto-suave);
 }
 
-.estilo-musical .icono {
-  width: 1.25rem;
-  height: 1.25rem;
+.estilo-musical {
+  min-width: 0;
 }
 
 .estilo-musical span {
@@ -374,12 +373,6 @@
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
-}
-
-.fecha-y-hora {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
 }
 
 .redes a {

@@ -141,6 +141,9 @@
   }
 
   .hero {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2.5rem;
     background-image: url('../img/portada-movil.webp');
   }
 
@@ -149,6 +152,8 @@
   }
 
   .proximo {
+    position: static;
+    width: 100%;
     max-width: none;
   }
 

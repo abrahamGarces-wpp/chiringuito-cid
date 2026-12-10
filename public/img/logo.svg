@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Sol -->
-  <circle cx="32" cy="26" r="14" fill="#f4a261"/>
-  <!-- Olas -->
-  <path d="M4 44c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 10 4 5-4 10-4 5 4 6 4v16H4z" fill="#ffffff" opacity="0.9"/>
-  <path d="M4 52c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 10 4 5-4 10-4 5 4 6 4v8H4z" fill="#e76f51"/>
-</svg>

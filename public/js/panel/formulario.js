@@ -177,7 +177,8 @@ function abrirFormulario(concierto) {
     formulario.reset();
     limpiarErrores();
     const titulo = document.getElementById('titulo-formulario');
-    titulo.textContent = concierto?.id ? 'Editar concierto' : 'Nuevo concierto';
+    titulo.textContent = concierto?.id ? 'Modificar Concierto' : 'Nuevo Concierto';
+    document.getElementById('boton-guardar').textContent = concierto?.id ? 'Actualizar Concierto' : 'Crear Concierto';
     fechaOriginal = concierto?.fechaOriginal ?? (concierto?.id ? concierto.fecha : null);
 
     if (concierto) {
