@@ -2,6 +2,8 @@
 
 Todas las respuestas son JSON. Las rutas que modifican datos piden sesión de admin: sin ella responden `401` con `{codigo, mensaje}`, donde `codigo` es `SIN_SESION` o `SESION_CADUCADA`.
 
+Toda la API (también leer) solo responde a las páginas de esta web: el navegador tiene que mandar `Sec-Fetch-Site: same-origin`, o, en navegadores antiguos, un `Origin` o `Referer` de esta misma web. Escribir la dirección en la barra del navegador, llamarla desde otra web o sin esas cabeceras (curl, Postman) responde `403 {"mensaje": "Acceso no permitido"}`. Para probarla a mano: `curl -H 'Sec-Fetch-Site: same-origin' http://localhost:3000/api/conciertos`.
+
 ## Conciertos
 
 | Método | Ruta | Sesión | Qué hace | Respuestas |

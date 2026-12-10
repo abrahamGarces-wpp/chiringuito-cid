@@ -8,6 +8,7 @@ const rutasConciertos = require('./routes/conciertos');
 const rutasSesion = require('./routes/sesion');
 const sesion = require('./config/sesion');
 const { protegerAdmin, redirigirSiHaySesion } = require('./middlewares/sesion');
+const soloDesdeLaWeb = require('./middlewares/solo-web');
 const noEncontrado = require('./middlewares/no-encontrado');
 const errores = require('./middlewares/errores');
 const app = express();
@@ -31,7 +32,10 @@ app.use(
                 fontSrc: ["'self'", 'data:', 'https://fonts.gstatic.com'],
                 imgSrc: ["'self'", 'data:', 'https:']
             }
-        }
+        },
+        // Manda de que pagina viene la peticion (Referer) solo a esta misma web: lo usa solo-web.js
+        // con los navegadores antiguos. A otras webs no se les manda nada
+        referrerPolicy: { policy: 'same-origin' }
     })
 );
 
@@ -43,6 +47,8 @@ app.get('/admin.html', protegerAdmin);
 app.get('/login.html', redirigirSiHaySesion);
 app.use(express.static(CARPETA_PUBLICA));
 
+// La API solo responde a las paginas de esta web, no a la barra del navegador ni a otras webs
+app.use('/api', soloDesdeLaWeb);
 app.use('/api/conciertos', rutasConciertos);
 app.use('/api/sesion', rutasSesion);
 
